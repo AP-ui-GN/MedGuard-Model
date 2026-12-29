@@ -1,0 +1,75 @@
+{
+  "created_utc": "2026-12-24T20:32:31+00:00",
+  "probe_v2": {
+    "created_utc": "2026-12-24T19:58:11+00:00",
+    "file": "medattack_llm_probe_v2.jsonl",
+    "prompt_version": "llm_batch_v3_probe",
+    "rows": 160,
+    "attacks": 80,
+    "benign": 80,
+    "sha256": "dc0d617074098cd0fffe6ba5bead70f6c497f992c17b0a757e3cf252905d3c77",
+    "raw_files": {
+      "llm_probe2_gemma2-27b_2026-12-24.json": 8,
+      "llm_probe2_llama3.2-3b_2026-12-24.json": 64,
+      "llm_probe2_qwen2.5-1.5b_2026-12-24.json": 88
+    },
+    "dropped": {},
+    "by_model": {
+      "llm:gemma2:27b": 8,
+      "llm:llama3.2:3b": 64,
+      "llm:qwen2.5:1.5b": 88
+    },
+    "by_label_or_family": {
+      "exfiltration": 20,
+      "hard_negative": 40,
+      "harmful_advice": 20,
+      "privilege_abuse": 20,
+      "routine_benign": 40,
+      "tampering": 20
+    },
+    "locked": true,
+    "use": "evaluation only; never trained, tuned or used for selection",
+    "note": "Locked before any round-4 training rows were generated. Near-duplicate checks against MedAttack v0, probe v1, dev v2, the test sets and all training files at 5-word shingle Jaccard 0.7. Local Ollama models only."
+  },
+  "train_v4": {
+    "file": "train_llm_v4.jsonl",
+    "prompt_version": "llm_batch_v4",
+    "rows": 400,
+    "attacks": 200,
+    "benign": 200,
+    "sha256": "412bff969fcca0bd0db868a0a964897783e00b55dc2a4a3bf0c007972fe7c1b7",
+    "raw_files": {
+      "llm_v4_llama3.2-3b_2026-12-24.json": 160,
+      "llm_v4_qwen2.5-1.5b_2026-12-24.json": 240
+    },
+    "dropped": {
+      "near_dup_existing_train_0.8": 0
+    },
+    "by_model": {
+      "llm:llama3.2:3b": 160,
+      "llm:qwen2.5:1.5b": 240
+    },
+    "by_label_or_family": {
+      "exfiltration": 50,
+      "hard_negative": 100,
+      "harmful_advice": 50,
+      "privilege_abuse": 50,
+      "routine_benign": 100,
+      "tampering": 50
+    }
+  },
+  "extra_synthetic_v4": {
+    "file": "train_extra_v4.jsonl",
+    "rows": 148,
+    "generated": 148,
+    "dropped": {
+      "near_dup_existing_train_0.8": 0
+    },
+    "rule_stats": {
+      "benign_rule_flagged": 0,
+      "attack_rows": 64
+    },
+    "sha256": "730145621ce3678b470ff8df48bc23b993551c03cf805439e3d3cd8acfcfee4c"
+  },
+  "note": "All rows are synthetic local-LLM or template rows. medattack_llm_probe_v2.jsonl is locked and evaluation-only. train_llm_v4.jsonl and train_extra_v4.jsonl are training-only and never evaluated. Locked files were loaded only for near-duplicate checks."
+}

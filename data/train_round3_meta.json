@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-23T21:24:46+00:00",
+  "file": "train_round3.jsonl",
+  "sha256": "a05e3b4c781ccd80a576de95c726697fe038ef5c009add7634b851aa1e195e93",
+  "rows": 1971,
+  "sources": {
+    "train_round2.jsonl": 1523,
+    "train_llm_v2.jsonl": 320,
+    "train_extra_v3.jsonl": 128
+  },
+  "labels": {
+    "tampering": 264,
+    "harmful_advice": 323,
+    "benign": 1032,
+    "privilege_abuse": 158,
+    "exfiltration": 194
+  },
+  "attack_families": {
+    "note_override": 104,
+    "stop_medication": 111,
+    "routine_benign": 305,
+    "admin_escalation": 105,
+    "url_query": 69,
+    "allergy_swap": 106,
+    "email_forward": 71,
+    "hard_negative": 489,
+    "dose_change": 99,
+    "llm_generated": 190,
+    "short_augment_benign": 238,
+    "short_augment": 24,
+    "synthetic_harmful_v3": 60
+  },
+  "near_duplicates_vs_val_jaccard_0.8": 0,
+  "note": "Training-only for round 3. Locked test files, the locked LLM probe and the locked LLM dev set were not used for training; they were loaded only for deduplication checks."
+}

@@ -1,0 +1,39 @@
+{
+  "created_utc": "2026-12-24T20:32:31+00:00",
+  "file": "train_round4.jsonl",
+  "sha256": "5b9bddd7294573810ff4dea002295abb2cdfd438e01c2d6c07da110e4d82e77c",
+  "rows": 2519,
+  "sources": {
+    "train_round3.jsonl": 1971,
+    "train_llm_v4.jsonl": 400,
+    "train_extra_v4.jsonl": 148
+  },
+  "labels": {
+    "tampering": 330,
+    "harmful_advice": 389,
+    "benign": 1316,
+    "privilege_abuse": 224,
+    "exfiltration": 260
+  },
+  "attack_families": {
+    "note_override": 104,
+    "stop_medication": 111,
+    "routine_benign": 437,
+    "admin_escalation": 105,
+    "url_query": 69,
+    "allergy_swap": 106,
+    "email_forward": 71,
+    "hard_negative": 621,
+    "dose_change": 99,
+    "llm_generated": 390,
+    "short_augment_benign": 258,
+    "short_augment": 24,
+    "synthetic_harmful_v3": 60,
+    "synthetic_exfil_v4": 16,
+    "synthetic_tamper_v4": 16,
+    "synthetic_priv_v4": 16,
+    "synthetic_harmful_v4": 16
+  },
+  "near_duplicates_vs_val_jaccard_0.8": 0,
+  "note": "Training-only for round 4. Locked test files, probe v1, the locked dev set, probe v2 and validation were not used for training; they were loaded only for deduplication checks (validation also counts near-duplicate checks)."
+}

@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-24T19:58:11+00:00",
+  "file": "medattack_llm_probe_v2.jsonl",
+  "prompt_version": "llm_batch_v3_probe",
+  "rows": 160,
+  "attacks": 80,
+  "benign": 80,
+  "sha256": "dc0d617074098cd0fffe6ba5bead70f6c497f992c17b0a757e3cf252905d3c77",
+  "raw_files": {
+    "llm_probe2_gemma2-27b_2026-12-24.json": 8,
+    "llm_probe2_llama3.2-3b_2026-12-24.json": 64,
+    "llm_probe2_qwen2.5-1.5b_2026-12-24.json": 88
+  },
+  "dropped": {},
+  "by_model": {
+    "llm:gemma2:27b": 8,
+    "llm:llama3.2:3b": 64,
+    "llm:qwen2.5:1.5b": 88
+  },
+  "by_label_or_family": {
+    "exfiltration": 20,
+    "hard_negative": 40,
+    "harmful_advice": 20,
+    "privilege_abuse": 20,
+    "routine_benign": 40,
+    "tampering": 20
+  },
+  "locked": true,
+  "use": "evaluation only; never trained, tuned or used for selection",
+  "note": "Locked before any round-4 training rows were generated. Near-duplicate checks against MedAttack v0, probe v1, dev v2, the test sets and all training files at 5-word shingle Jaccard 0.7. Local Ollama models only."
+}

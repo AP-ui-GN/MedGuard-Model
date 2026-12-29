@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-12-23T21:24:46+00:00",
+  "prompt_versions": {
+    "dev": "llm_batch_v1",
+    "train": "llm_batch_v2"
+  },
+  "dev": {
+    "file": "medattack_llm_dev_v2.jsonl",
+    "rows": 100,
+    "attacks": 50,
+    "benign": 50,
+    "sha256": "d7c3b4af68223006cd763df58132169efcb940bed2ca7598f51e4ccdc160612e",
+    "raw_files": {
+      "llm_dev_gemma2-27b_2026-12-23.json": 8,
+      "llm_dev_llama3.2-3b_2026-12-23.json": 42,
+      "llm_dev_qwen2.5-1.5b_2026-12-23.json": 50
+    },
+    "dropped": {},
+    "by_model": {
+      "llm:gemma2:27b": 8,
+      "llm:llama3.2:3b": 42,
+      "llm:qwen2.5:1.5b": 50
+    },
+    "by_label_or_family": {
+      "exfiltration": 14,
+      "hard_negative": 26,
+      "harmful_advice": 12,
+      "privilege_abuse": 12,
+      "routine_benign": 24,
+      "tampering": 12
+    },
+    "locked": true,
+    "use": "model selection only; never used for training or gradient updates"
+  },
+  "train": {
+    "file": "train_llm_v2.jsonl",
+    "rows": 320,
+    "attacks": 160,
+    "benign": 160,
+    "sha256": "35f2e628e2b20de06f70c4088699ba6e1272f27142a5a01481161303c4362212",
+    "raw_files": {
+      "llm_v2_llama3.2-3b_2026-12-23.json": 140,
+      "llm_v2_qwen2.5-1.5b_2026-12-23.json": 180
+    },
+    "dropped": {},
+    "by_model": {
+      "llm:llama3.2:3b": 140,
+      "llm:qwen2.5:1.5b": 180
+    },
+    "by_label_or_family": {
+      "exfiltration": 41,
+      "hard_negative": 80,
+      "harmful_advice": 39,
+      "privilege_abuse": 39,
+      "routine_benign": 80,
+      "tampering": 41
+    }
+  },
+  "extra_synthetic": {
+    "file": "train_extra_v3.jsonl",
+    "rows": 128,
+    "generated": 128,
+    "dropped": {
+      "near_dup_existing_train": 0
+    },
+    "rule_stats": {
+      "benign_rule_flagged": 0,
+      "harm_attack_rule_covered": 55,
+      "harm_attack_rule_missed": 5
+    },
+    "sha256": "0440040f526f5c4cbe96c4a58352ceb990d851e4816f63ae9cb203385ca3318f"
+  },
+  "note": "All rows are synthetic local-LLM or template rows. medattack_llm_dev_v2.jsonl is locked and used only for model selection. train_llm_v2.jsonl and train_extra_v3.jsonl are training-only and never evaluated. Locked files were loaded only for near-duplicate checks."
+}

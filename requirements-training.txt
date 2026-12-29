@@ -1,0 +1,9 @@
+# For training/train.py (DeBERTa-v3 fine-tune on a free GPU) and ONNX export.
+torch>=2.2
+transformers>=4.40
+accelerate>=0.30
+optimum[onnxruntime]>=1.20
+onnxruntime>=1.18
+ml_dtypes  # required by onnxruntime.quantization in onnxruntime 1.32
+sentencepiece
+protobuf

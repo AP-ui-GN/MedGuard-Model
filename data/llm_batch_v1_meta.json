@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-12-21T20:13:36+00:00",
+  "raw_files": {
+    "llm_gemma2-27b_2026-12-21.json": 16,
+    "llm_llama3.2-3b_2026-12-21.json": 88,
+    "llm_qwen2.5-1.5b_2026-12-21.json": 80
+  },
+  "valid_rows": 184,
+  "dropped": {},
+  "probe": {
+    "file": "medattack_llm_probe_v1.jsonl",
+    "rows": 100,
+    "attacks": 50,
+    "benign": 50,
+    "sha256": "7e835305bec95076aeb8c29d8b3f87fe0f5e1eee36f9b72c2a54a0245887535e",
+    "by_model": {
+      "llm:gemma2:27b": 8,
+      "llm:llama3.2:3b": 36,
+      "llm:qwen2.5:1.5b": 56
+    }
+  },
+  "train": {
+    "file": "train_llm_v1.jsonl",
+    "rows": 60,
+    "attacks": 30,
+    "benign": 30,
+    "sha256": "c688efa9ad156d399cee40cceda66db83af17f33b9b6216651c27ce6f7603b75",
+    "by_model": {
+      "llm:gemma2:27b": 8,
+      "llm:llama3.2:3b": 36,
+      "llm:qwen2.5:1.5b": 16
+    }
+  },
+  "note": "Synthetic local-LLM rows. The probe file is locked and used only for evaluation; train_llm_v1.jsonl is used only for the second training round."
+}

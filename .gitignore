@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Logs and local runtime files
+*.log
+logs/
+results/logs/
+
+# Temp files
+_tmp_*
+*.tmp
+
+# Local secrets
+.env
+.env.*
+
+# Large model weights (735 MB per DeBERTa folder; reproduced by training/train.py)
+models/medguard-v1/
+models/medguard-v2/
+models/medguard-v3/
+models/medguard-v3-seed43/
+models/medguard-v4/
+models/medguard-v4-seed43/
+models/medguard-v5/
+models/medguard-v5-seed43/
+models/medguard-v1-onnx/
+models/medguard-v2-onnx/
+models/medguard-v3-onnx/
+
+# Keep the small configs copied into configs/medguard-v4/
+!configs/medguard-v4/

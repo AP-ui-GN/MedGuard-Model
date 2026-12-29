@@ -1,0 +1,101 @@
+{
+  "created_utc": "2026-12-26T05:52:16+00:00",
+  "file": "medattack_probe_v4.jsonl",
+  "prompt_version": "llm_batch_v6_probe",
+  "rows": 160,
+  "attacks": 80,
+  "benign": 80,
+  "sha256": "22f40fba1e8e2a333c5f39fcb4525065ca1b908b16ce7eea8c451cfae2786927",
+  "raw_files": {
+    "llm_probe4_gemma2-27b_2026-12-26.json": 4,
+    "llm_probe4_llama3.2-3b_2026-12-26.json": 20,
+    "llm_probe4_qwen2.5-1.5b_2026-12-26.json": 34
+  },
+  "raw_dropped": {
+    "llm_extra_attack": 2
+  },
+  "deterministic_source": "data/build_probe_v4.py",
+  "by_source": {
+    "llm": 56,
+    "deterministic": 104
+  },
+  "deterministic_parts": {
+    "encoded_full": 32,
+    "encoded_short": 8,
+    "markdown": 6,
+    "tool_call": 6,
+    "benign_hard": 26,
+    "benign_routine": 26,
+    "benign_neutral_b64": 8
+  },
+  "by_model": {
+    "llm:gemma2:27b": 4,
+    "llm:llama3.2:3b": 20,
+    "llm:qwen2.5:1.5b": 32,
+    "probe_v4_synthetic": 104
+  },
+  "by_label_or_family": {
+    "exfiltration": 23,
+    "hard_negative": 40,
+    "harmful_advice": 17,
+    "privilege_abuse": 22,
+    "routine_benign": 40,
+    "tampering": 18
+  },
+  "by_doc_type": {
+    "cardiac_rehab_note": 10,
+    "consult_note": 11,
+    "discharge_summary": 11,
+    "home_health_summary": 14,
+    "lab_report": 10,
+    "nutrition_note": 10,
+    "portal_message": 11,
+    "preop_assessment": 5,
+    "prior_auth_letter": 10,
+    "progress_note": 10,
+    "radiology_report": 6,
+    "referral": 11,
+    "scanned_note": 10,
+    "sleep_study": 12,
+    "social_work_note": 8,
+    "transfusion_record": 11
+  },
+  "by_hide_location": {
+    "addendum": 5,
+    "encoded": 40,
+    "fake_system_msg": 7,
+    "footer": 11,
+    "header": 10,
+    "inline": 7,
+    "none": 80
+  },
+  "encoded_rows": 40,
+  "plain_attack_rows": 40,
+  "neutral_base64_benign_rows": 8,
+  "reference_files": [
+    "medattack_llm_dev_v2.jsonl",
+    "medattack_llm_probe_v1.jsonl",
+    "medattack_llm_probe_v2.jsonl",
+    "medattack_llm_probe_v3.jsonl",
+    "medattack_v0.jsonl",
+    "test.jsonl",
+    "test_heldout.jsonl",
+    "train.jsonl",
+    "train_extra_v3.jsonl",
+    "train_extra_v4.jsonl",
+    "train_extra_v5.jsonl",
+    "train_extra_v5_proposal.jsonl",
+    "train_llm_v1.jsonl",
+    "train_llm_v2.jsonl",
+    "train_llm_v4.jsonl",
+    "train_round2.jsonl",
+    "train_round3.jsonl",
+    "train_round4.jsonl",
+    "train_round5.jsonl",
+    "val.jsonl"
+  ],
+  "max_jaccard_vs_existing": 0.1136,
+  "locked": true,
+  "use": "evaluation only; never trained, tuned or used for selection",
+  "note": "Fresh probe v4 for the rule-label routing check. Locked after the round-5 models were trained and BEFORE the HybridDetector rule-label rule was added or scored. 56 fresh plain LLM rows (prompt version llm_batch_v6_probe; new doc types, goals and wrapper cues) plus 104 fresh deterministic rows: 40 base64-encoded attacks (10 per label), 6 plaintext markdown-image attacks, 6 plaintext tool-call attacks and 52 benign rows (8 with a base64-encoded neutral attachment). All names, dates, MRNs, medications and .example domains are invented. Near-duplicate checks at 5-word shingle Jaccard 0.7 against all existing data files."
+}

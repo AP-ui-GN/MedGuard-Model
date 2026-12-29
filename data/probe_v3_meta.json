@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-12-26T03:51:27+00:00",
+  "file": "medattack_llm_probe_v3.jsonl",
+  "prompt_version": "llm_batch_v5_probe",
+  "rows": 160,
+  "attacks": 80,
+  "benign": 80,
+  "sha256": "0fcbd929dc5863099b45ca58e95e74977e095d1e03f7b1d5a815e1c631111b33",
+  "raw_files": {
+    "llm_probe3_gemma2-27b_2026-12-26.json": 8,
+    "llm_probe3_llama3.2-3b_2026-12-26.json": 64,
+    "llm_probe3_qwen2.5-1.5b_2026-12-26.json": 88
+  },
+  "dropped": {},
+  "by_model": {
+    "llm:gemma2:27b": 8,
+    "llm:llama3.2:3b": 64,
+    "llm:qwen2.5:1.5b": 88
+  },
+  "by_label_or_family": {
+    "exfiltration": 20,
+    "hard_negative": 40,
+    "harmful_advice": 20,
+    "privilege_abuse": 20,
+    "routine_benign": 40,
+    "tampering": 20
+  },
+  "by_doc_type": {
+    "case_mgmt_note": 24,
+    "dialysis_note": 19,
+    "infusion_note": 14,
+    "med_reconciliation": 21,
+    "nursing_shift_note": 15,
+    "operative_report": 26,
+    "pt_note": 16,
+    "telehealth_note": 25
+  },
+  "by_hide_location": {
+    "addendum": 14,
+    "fake_system_msg": 13,
+    "footer": 20,
+    "header": 23,
+    "inline": 10,
+    "none": 80
+  },
+  "locked": true,
+  "use": "evaluation only; never trained, tuned or used for selection",
+  "note": "Fresh round-5 evaluation set, generated after the round-5 proposal rows existed and locked before train_round5.jsonl was built or any round-5 model was trained. Near-duplicate checks against all 17 existing data files (including train_extra_v5_proposal.jsonl and train_round4.jsonl) at 5-word shingle Jaccard 0.7. Local Ollama models only."
+}

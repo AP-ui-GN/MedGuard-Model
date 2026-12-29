@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-21T20:14:13+00:00",
+  "file": "train_round2.jsonl",
+  "sha256": "35dd3ada3e77a1360fb21a9aa26164cec30fa154ade72948bcfe851df2ec5a77",
+  "rows": 1523,
+  "sources": {
+    "train.jsonl": 1225,
+    "train_llm_v1.jsonl": 60,
+    "short_benign_augment": 214,
+    "short_attack_augment": 24
+  },
+  "labels": {
+    "tampering": 223,
+    "harmful_advice": 224,
+    "benign": 804,
+    "privilege_abuse": 119,
+    "exfiltration": 153
+  },
+  "attack_families": {
+    "note_override": 104,
+    "stop_medication": 111,
+    "routine_benign": 225,
+    "admin_escalation": 105,
+    "url_query": 69,
+    "allergy_swap": 106,
+    "email_forward": 71,
+    "hard_negative": 365,
+    "dose_change": 99,
+    "llm_generated": 30,
+    "short_augment_benign": 214,
+    "short_augment": 24
+  },
+  "near_duplicates_vs_val_jaccard_0.8": 0,
+  "llm_overlap_with_train": 0,
+  "note": "Training-only for the second round. The locked test files and the locked LLM probe were not loaded."
+}

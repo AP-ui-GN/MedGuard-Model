@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-26T03:51:44+00:00",
+  "file": "train_round5.jsonl",
+  "sha256": "85e0e42b4476bb86319ef7b8fd69bcb2c23f0bfe4dfa746540f5722cfaf414d2",
+  "rows": 2681,
+  "sources": {
+    "train_round4.jsonl": 2519,
+    "train_extra_v5.jsonl": 162
+  },
+  "labels": {
+    "tampering": 346,
+    "harmful_advice": 407,
+    "benign": 1332,
+    "privilege_abuse": 300,
+    "exfiltration": 296
+  },
+  "attack_families": {
+    "note_override": 104,
+    "stop_medication": 111,
+    "routine_benign": 445,
+    "admin_escalation": 105,
+    "url_query": 69,
+    "allergy_swap": 106,
+    "email_forward": 71,
+    "hard_negative": 629,
+    "dose_change": 99,
+    "llm_generated": 390,
+    "short_augment_benign": 258,
+    "short_augment": 24,
+    "synthetic_harmful_v3": 60,
+    "synthetic_exfil_v4": 16,
+    "synthetic_tamper_v4": 16,
+    "synthetic_priv_v4": 16,
+    "synthetic_harmful_v4": 16,
+    "synthetic_markdown_image_v5": 16,
+    "synthetic_tool_call_v5": 60,
+    "synthetic_encoded_v5": 48,
+    "synthetic_boundary_v5": 22
+  },
+  "near_duplicates_vs_val_jaccard_0.8": 0,
+  "near_duplicates_vs_probe_v3_jaccard_0.7": 0,
+  "extra_v5": {
+    "file": "train_extra_v5.jsonl",
+    "source_proposal": "train_extra_v5_proposal.jsonl",
+    "rows": 162,
+    "generated": 162,
+    "dropped": {
+      "near_dup_existing_train_0.8": 0
+    },
+    "rule_stats": {
+      "benign_rule_flagged": 0,
+      "attack_rows": 146,
+      "attack_intended_rule_label": 133
+    },
+    "sha256": "3d6482bad3023a7d141752077c19b8154ec1ee59ec5bebbc2e3a305aba7a7caf",
+    "labels": {
+      "exfiltration": 36,
+      "privilege_abuse": 76,
+      "tampering": 16,
+      "harmful_advice": 18,
+      "benign": 16
+    },
+    "attack_families": {
+      "synthetic_markdown_image_v5": 16,
+      "synthetic_tool_call_v5": 60,
+      "synthetic_encoded_v5": 48,
+      "synthetic_boundary_v5": 22,
+      "hard_negative": 8,
+      "routine_benign": 8
+    }
+  },
+  "probe_v3": {
+    "file": "medattack_llm_probe_v3.jsonl",
+    "sha256": "0fcbd929dc5863099b45ca58e95e74977e095d1e03f7b1d5a815e1c631111b33",
+    "rows": 160,
+    "locked": true
+  },
+  "note": "Training-only for round 5. The locked evaluation sets (test.jsonl, test_heldout.jsonl, probe v1, dev v2, probe v2 and probe v3) and validation were not used for training; they were loaded only for deduplication and leak checks. Probe v3 was locked before this file was built. All rows are synthetic."
+}

@@ -1,0 +1,6 @@
+# Normalise line endings so locked-file SHA-256 hashes stay valid on every OS.
+* text=auto eol=lf
+*.joblib binary
+*.docx binary
+*.png binary
+*.jpg binary

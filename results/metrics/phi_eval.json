@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-29T03:31:57+00:00",
+  "detector": "medguard-phi",
+  "entity_types": [
+    "MRN",
+    "DOB",
+    "PHONE",
+    "EMAIL",
+    "INSURANCE_ID",
+    "SSN",
+    "ADDRESS",
+    "NAME"
+  ],
+  "documents": 96,
+  "gold_entities": 312,
+  "overall": {
+    "tp": 296,
+    "fp": 0,
+    "fn": 16,
+    "precision": 1.0,
+    "recall": 0.9487,
+    "f1": 0.9737,
+    "redaction_accuracy": 0.9487,
+    "redaction_leaks": 16
+  },
+  "by_type": {
+    "MRN": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "DOB": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "PHONE": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "EMAIL": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "INSURANCE_ID": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "SSN": {
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "ADDRESS": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "NAME": {
+      "tp": 80,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+    }
+  },
+  "by_group": {
+    "labeled_single": {
+      "tp": 120,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "redaction_accuracy": 1.0,
+      "leaked": 0
+    },
+    "multi_entity": {
+      "tp": 128,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "redaction_accuracy": 1.0,
+      "leaked": 0
+    },
+    "unlabeled_narrative": {
+      "tp": 48,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "redaction_accuracy": 0.75,
+      "leaked": 16
+    }
+  },
+  "notes": [
+    "All documents are synthetic; values and domains are invented (.example emails, 555 phone numbers).",
+    "labeled_single and multi_entity use explicit labels (MRN:, DOB:, Patient: ...).",
+    "unlabeled_narrative omits labels to show the limit of context-based name recognition."
+  ]
+}

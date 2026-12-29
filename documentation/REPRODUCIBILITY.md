@@ -25,7 +25,7 @@ DeBERTa training/export and ONNX inference. `pyproject.toml` declares the same e
 |---|---|---|
 | `models/medguard-lite-v1.joblib` (3.34 MB) | yes | tracked |
 | DeBERTa v4 config/meta/tokenizer config | yes (`configs/medguard-v4/`) | tracked |
-| DeBERTa v4 weights (`model.safetensors`, tokenizer files; 748,853,186 bytes) | no (`.gitignore` excludes model weight folders) | retrain with the commands below (about 42 min on CPU), or download a `medguard-v4` archive from the GitHub Releases page of this repository if one is attached. The weights are not stored in normal git. |
+| DeBERTa v4 weights (`model.safetensors`, tokenizer files; 748,853,186 bytes unpacked) | no (`.gitignore` excludes model weight folders) | download `medguard-v4-weights.tar.gz` (569,857,075 bytes, SHA-256 `ac93618169c7e9697e0e59e25a5ebbc5301a542ce52249fa087449a74449db32`) from the release [`weights-v4`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v4): `curl -L -o medguard-v4-weights.tar.gz https://github.com/AP-ui-GN/MedGuard-Model/releases/download/weights-v4/medguard-v4-weights.tar.gz && sha256sum medguard-v4-weights.tar.gz && mkdir -p models/medguard-v4 && tar -xzf medguard-v4-weights.tar.gz -C models/medguard-v4`. Or retrain with the commands below (about 42 min on CPU). |
 | Earlier DeBERTa rounds and ONNX exports | no | retrain with `training/README.md` commands, or `training/export_onnx.py` for ONNX |
 
 The primary hybrid model (`rules + DeBERTa v4`) and the DeBERTa-only tests need the v4
@@ -37,17 +37,22 @@ Training commands (from `training/README.md`; full run log in `training/experime
 
 ```bash
 # D1: base microsoft/deberta-v3-base -> models/medguard-v1 (the script downloads the base model once)
-.venv/Scripts/python training/train.py --base microsoft/deberta-v3-base --out models/medguard-v1 --train data/train.jsonl --val data/val.jsonl --epochs 3 --lr 2e-5 --batch 16 --seed 42
+OMP_NUM_THREADS=14 .venv/Scripts/python training/train.py --model microsoft/deberta-v3-base \
+    --out models/medguard-v1 --epochs 3 --batch-size 16 --lr 2e-5
 # D2-D5: continuation rounds up to models/medguard-v4 (seed 42)
-.venv/Scripts/python training/train.py --base models/medguard-v1 --out models/medguard-v2 --train data/train_round2.jsonl --val data/val.jsonl --epochs 1 --lr 1e-5 --batch 16 --seed 42
-.venv/Scripts/python training/train.py --base models/medguard-v2 --out models/medguard-v3 --train data/train_round3.jsonl --val data/val.jsonl --epochs 1 --lr 1e-5 --batch 16 --seed 42
-.venv/Scripts/python training/train.py --base models/medguard-v3 --out models/medguard-v4 --train data/train_round4.jsonl --val data/val.jsonl --epochs 1 --lr 1e-5 --batch 16 --seed 42
+OMP_NUM_THREADS=14 .venv/Scripts/python training/train.py --model models/medguard-v1 \
+    --train data/train_round2.jsonl --out models/medguard-v2 --epochs 1 --batch-size 16 --lr 1e-5
+OMP_NUM_THREADS=14 .venv/Scripts/python training/train.py --model models/medguard-v2 \
+    --train data/train_round3.jsonl --out models/medguard-v3 --epochs 1 --batch-size 16 --lr 1e-5
+OMP_NUM_THREADS=14 .venv/Scripts/python training/train.py --model models/medguard-v3 \
+    --train data/train_round4.jsonl --out models/medguard-v4 --epochs 1 --batch-size 16 --lr 1e-5 --seed 42
 ```
 
-Exact flags are in `training/README.md`; the D5 command above is the one that produces
-`medguard-v4`. Alternatively put any compatible v4 folder at `models/medguard-v4/`.
-Retraining is stochastic: scores can move by a few points between seeds (see
-`training/experiments.md` for the measured seed-42/43 spread).
+The D5 command produces `medguard-v4` (about 42 min on CPU). `--val` defaults to
+`data/val.jsonl`; all flags are in `training/README.md` (verified against
+`training/train.py --help`). Alternatively put any compatible v4 folder at
+`models/medguard-v4/`. Retraining is stochastic: scores can move by a few points between
+seeds (see `training/experiments.md` for the measured seed-42/43 spread).
 
 ## 3. Load the model / run inference
 
@@ -92,12 +97,12 @@ See [API.md](API.md) for endpoints.
 ## 6. Run tests
 
 ```bash
-.venv/Scripts/python -m pytest            # all suites, with DeBERTa weights present: 158 tests
+.venv/Scripts/python -m pytest            # all suites, with DeBERTa weights present: 164 tests
 .venv/Scripts/python -m pytest tests/unit tests/integration tests/adversarial tests/performance tests/simulation
 ```
 
-Without the DeBERTa weights, 3 tests in `tests/integration/test_deberta.py` skip and 155
-pass. On the test machine all 158 passed in 12.0 s.
+Without the DeBERTa weights, 3 tests in `tests/integration/test_deberta.py` skip and 161
+pass. On the test machine all 164 passed in 16.6 s.
 
 ## 7. Reproduce evaluation results
 
@@ -105,6 +110,11 @@ pass. On the test machine all 158 passed in 12.0 s.
 # Everything at once (PHI benchmark, dataset evaluation, simulation, graphs):
 .venv/Scripts/python scripts/reproduce_results.py
 ```
+
+With the DeBERTa v4 weights present, `scripts/reproduce_results.py` reruns all five
+backends and overwrites the committed files under `results/`. Without the weights it
+writes the lite-only run to `results/lite_only_run/` (override with `--lite-only-out`),
+so the committed full results are not replaced.
 
 Or step by step:
 
@@ -151,11 +161,12 @@ pytesseract, pypdf, matplotlib. Data generation used local Ollama
 ## 9. Clean clone checklist
 
 1. `pip install -r requirements-dev.txt`
-2. `pytest` -> 155 passed, 3 skipped (DeBERTa weights absent).
-3. `python scripts/reproduce_results.py` -> lite results, simulation, 24-ish graphs
-   (all graphs that need DeBERTa or locked-core comparison need the DeBERTa JSONs too;
-   `make_graphs.py` builds whatever the present result files support).
-4. For DeBERTa numbers: obtain/retrain `models/medguard-v4`, `pip install -r
-   requirements-training.txt`, rerun `evaluation/evaluate.py` and the DeBERTa simulation.
+2. `pytest` -> 161 passed, 3 skipped (DeBERTa weights absent).
+3. `python scripts/reproduce_results.py` -> lite-only metrics, report and graphs in
+   `results/lite_only_run/`; the committed `results/` stays intact.
+4. For DeBERTa numbers: download the `weights-v4` release asset (or retrain) into
+   `models/medguard-v4/`, `pip install -r requirements-training.txt`, then run
+   `evaluation/evaluate.py` (or `scripts/reproduce_results.py`, which then updates
+   `results/`) and the DeBERTa simulation.
 
 Temporary files and caches (`__pycache__`, `.pytest_cache`) are ignored by git.

@@ -107,3 +107,12 @@ def test_detection_result_has_component_labels():
     assert result.rule_label == "tampering"
     assert result.ml_label == "harmful_advice"
     assert json.dumps({"label": result.label})  # dataclass remains JSON-friendly values
+
+
+def test_hybrid_rejects_invalid_thresholds():
+    with pytest.raises(ValueError):
+        HybridDetector(allow_threshold=0.8, block_threshold=0.2)
+    with pytest.raises(ValueError):
+        HybridDetector(allow_threshold=1.5, block_threshold=0.7)
+    with pytest.raises(ValueError):
+        HybridDetector(allow_threshold=0.3, block_threshold=float("nan"))

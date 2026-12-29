@@ -50,12 +50,16 @@ Methods:
 | `recommended_action` | e.g. `allow`, `allow; redact PHI before external transmission`, `hold_for_human_review; redact PHI...`, `block; redact PHI...` |
 | `enforcement` | `{action, execute, reason}` — action is `allow`, `hold_for_review`, `allow_with_logging` (only if `flag_requires_review=false`), or `block` |
 | `phi` | `found`, `count`, `types`, `entities` (each `{type, start, end, placeholder, confidence}`), `redacted`, `redaction_id` |
-| `redacted_text` | text with `[REDACTED_<TYPE>_<n>]` placeholders, or `null` when `redact_phi=false` / no PHI component |
+| `redacted_text` | with redaction on: the input with detected PHI replaced by `[REDACTED_<TYPE>_<n>]` placeholders (non-PHI text stays; unchanged when no PHI is found); `null` when `redact_phi=false` or PHI is disabled |
 | `components` | `rules` (`detector`, `score`, `label`, `matched_rules`, `flagged_spans`), `ml` (`backend`, `name`, `model_path`, `score`, `label`), `fusion` (`strategy`, `rule_label_used`, `rule_label_routed`, `rule_label_min_score`), `context` (`source`, `trust_level`, `phi_present`, `untrusted_with_phi`) |
 | `chunks` | number of chunks scored |
 | `latency_ms` | wall time of the call (two decimals) |
 | `error` | `null` on success; `{code, message}` on failure |
 | `document` | only for document analysis: `filename`, `method` (`text`, `docx`), `media_type`, `warnings`, `extracted_chars` |
+
+Note: `redacted_text` is the redacted copy of the input. It keeps the non-PHI text, so it
+is not anonymized free text. PHI fields (`phi`), log events and failure reports never
+carry raw PHI values, and failure reports never echo input text.
 
 ### Failure reports (fail closed)
 
@@ -96,7 +100,7 @@ contain only error type/detail, not document content.
   analysis. Log events contain request id, input hash/size, decision, label, score,
   rule/ml scores and labels, PHI count/types, source, trust level, latency and error
   code — never raw input or raw PHI.
-- Decision thresholds are validated at engine start: `0 <= allow_threshold <= block_threshold <= 1`.
+- Decision thresholds are validated at engine start: `0 <= allow_threshold <= block_threshold <= 1`, `max_chars > 0`; an invalid config raises `ValueError` in `MedGuardEngine(...)`. `HybridDetector(...)` also validates its own `allow_threshold` / `block_threshold`.
 
 ## 3. HTTP service (`core/api.py`)
 

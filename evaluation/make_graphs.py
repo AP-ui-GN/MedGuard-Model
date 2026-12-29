@@ -42,7 +42,11 @@ def _load(path: Path) -> Any:
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
-    print(f"wrote {path.relative_to(ROOT)}")
+    try:
+        shown: Path | str = path.relative_to(ROOT)
+    except ValueError:
+        shown = path.resolve()
+    print(f"wrote {shown}")
 
 
 def build_graphs(metrics_dir: Path, graphs_dir: Path) -> list[str]:

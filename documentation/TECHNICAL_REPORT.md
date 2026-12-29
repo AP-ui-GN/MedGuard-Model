@@ -41,7 +41,7 @@ or document --->|  2. extraction (core/ocr.py: text/markdown/csv/json/xml/log/do
                 |  4. PHI detection and redaction (core/phi.py)                         |
                 |  5. risk score, explanation, recommended action                       |
                 |  6. enforcement: ALLOW / FLAG / BLOCK, fail closed                    |
-                |  7. structured report + JSONL security log (no raw text, no raw PHI)  |
+                |  7. structured report + JSONL log (no raw PHI in PHI fields/logs)      |
                 +-----------------------------------------------------------------------+
                      ^                                   ^                     ^
                  core/api.py (FastAPI)              core/cli.py        scripts / simulations
@@ -107,7 +107,9 @@ stoplist; labeled MRN/DOB/phone/email/insurance/SSN/address use regular expressi
 overlap handling. `redact()` replaces each entity with a numbered placeholder
 `[REDACTED_<TYPE>_<n>]` and returns an in-memory mapping; `restore()` is only allowed
 for configured `restore.allowed_destinations`. The engine report lists entity type,
-span and placeholder, never the raw value.
+span and placeholder, never the raw value. With redaction on, the report also returns
+`redacted_text`: the input with detected entities replaced (non-PHI text stays; it is
+unchanged when no PHI is found).
 
 ### 4.5 OCR and document analysis (`core/ocr.py`)
 
@@ -126,7 +128,9 @@ engine returns an explicit error (`pdf_unavailable`, `ocr_unavailable`) and fail
 - **Explanation**: list of short statements: rule cues matched, ML model score and
   label, rule-label routing if used, PHI found and redaction state, untrusted-with-PHI
   context, final threshold decision.
-- **Decision** (thresholds frozen at 0.30 / 0.70, configurable in `configs/engine.json`):
+- **Decision** (thresholds frozen at 0.30 / 0.70, configurable in `configs/engine.json`;
+  validated at startup: `0 <= allow_threshold <= block_threshold <= 1`, `max_chars > 0`,
+  invalid config raises `ValueError`):
 
 | Score | Decision | Enforcement action | `execute` |
 |---|---|---|---|
@@ -137,7 +141,8 @@ engine returns an explicit error (`pdf_unavailable`, `ocr_unavailable`) and fail
 - **Fail-safe**: invalid input, empty input, over-length input, detector exceptions,
   invalid model output (NaN, out of range, unknown label), PHI errors and document
   extraction errors all produce a BLOCK report (or FLAG hold when
-  `enforcement.fail_closed=false`) with `execute=false`, an error code and no raw text.
+  `enforcement.fail_closed=false`) with `execute=false`, an error code and no echoed
+  input text.
 - **Logging**: in-memory ring buffer plus optional JSONL file (`logging.path`); events
   hold request id, hash, sizes, decision, label, score, PHI types/count and latency —
   never raw input or raw PHI.

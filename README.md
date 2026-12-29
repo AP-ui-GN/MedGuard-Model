@@ -15,6 +15,23 @@ frontend. All data is synthetic.
 > Do not describe it as "HIPAA compliant", "fully secure" or "production ready". Read
 > [What is not verified](#what-is-not-verified-honest-limits) before quoting any number.
 
+Repository: <https://github.com/AP-ui-GN/MedGuard-Model> (branch `main`).
+
+## Install
+
+```bash
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt      # engine, API, evaluation, tests
+# optional, only for DeBERTa v4 inference or training:
+.venv/Scripts/python -m pip install -r requirements-training.txt
+```
+
+DeBERTa v4 weights (749 MB unpacked) are not stored in git. Download
+`medguard-v4-weights.tar.gz` from the release
+[`weights-v4`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v4) and
+extract it into `models/medguard-v4/`, or retrain with the commands in
+[REPRODUCIBILITY.md](documentation/REPRODUCIBILITY.md).
+
 ## Layout
 
 ```text
@@ -143,8 +160,11 @@ print(res.score, res.label, res.decision, res.chunks)
   BLOCK (or FLAG hold when `enforcement.fail_closed=false`), always `execute: false`.
 - **PHI:** `core/phi.py` finds 8 synthetic entity types (MRN, DOB, phone, email,
   insurance ID, SSN, address, name) and replaces them with numbered
-  `[REDACTED_<TYPE>_<n>]` placeholders. Reports and logs never contain raw input text or
-  raw PHI; restore works only for destinations listed in `restore.allowed_destinations`.
+  `[REDACTED_<TYPE>_<n>]` placeholders. PHI fields and log events never contain raw PHI
+  values, and failure reports never echo the input. With redaction on, the report returns
+  `redacted_text`: the input with detected PHI replaced by placeholders (non-PHI text
+  stays, and it is unchanged when no PHI is found). Restore works only for destinations
+  listed in `restore.allowed_destinations`.
 - **Documents:** `core/ocr.py` extracts text/markdown/csv/tsv/json/jsonl/xml/log and
   `.docx`. PDF and image OCR are **not available** in this environment (no pypdf,
   pytesseract or Pillow) and return explicit fail-closed errors `pdf_unavailable` /
@@ -176,7 +196,7 @@ Measured on 2026-12-29 (CPU-only laptop; full tables in
 
 | Result | Value |
 |---|---|
-| Tests (`pytest`) | 158 passed, 0 failed, 0 skipped (12.0 s) |
+| Tests (`pytest`) | 164 passed, 0 failed, 0 skipped (16.6 s) |
 | Evaluation re-run, locked_all (1,093 rows): hybrid DeBERTa v4 | binary acc 0.9872, type acc 0.9716, type macro F1 0.9631, 2 FN / 12 FP |
 | Evaluation re-run, locked_core (773 rows): hybrid DeBERTa v4 | binary acc 0.9987, type acc 0.9935, type macro F1 0.9918, 0 FN / 1 FP |
 | Fresh locked probe v4 (160 rows): hybrid DeBERTa v4 | binary acc 0.9313, type acc 0.8688, type macro F1 0.8330, 1 FN / 10 FP |

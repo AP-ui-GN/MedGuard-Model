@@ -14,9 +14,12 @@ a detector/PHI component fails, the engine fails closed (BLOCK) unless
 ``enforcement.fail_closed`` is false, in which case it holds the content (FLAG). It
 never executes content after a failed security check.
 
-Reports never contain the raw input text or raw PHI values. PHI entities are reported
-as type, span and placeholder; the placeholder-to-original mapping stays in memory and
-can be restored only for destinations listed in ``restore.allowed_destinations``.
+PHI fields and log events never contain raw PHI values, and failure reports never echo
+the input. When redaction is enabled the report returns ``redacted_text``: the input
+with detected PHI replaced by placeholders (non-PHI text stays; it is unchanged when no
+PHI is found). PHI entities are reported as type, span and placeholder; the
+placeholder-to-original mapping stays in memory and can be restored only for
+destinations listed in ``restore.allowed_destinations``.
 """
 from __future__ import annotations
 
@@ -152,6 +155,15 @@ class MedGuardEngine:
         self.allow_threshold = float(det_cfg["allow_threshold"])
         self.block_threshold = float(det_cfg["block_threshold"])
         self.max_chars = int(det_cfg["max_chars"])
+        if not (math.isfinite(self.allow_threshold) and math.isfinite(self.block_threshold)) or not (
+            0.0 <= self.allow_threshold <= self.block_threshold <= 1.0
+        ):
+            raise ValueError(
+                f"Invalid detector thresholds: allow_threshold={self.allow_threshold}, "
+                f"block_threshold={self.block_threshold}; require 0 <= allow_threshold <= block_threshold <= 1"
+            )
+        if self.max_chars <= 0:
+            raise ValueError(f"detector.max_chars must be positive, got {self.max_chars}")
         self.detector = detector if detector is not None else self._build_detector(det_cfg["backend"])
         phi_cfg = self.config["phi"]
         if phi:

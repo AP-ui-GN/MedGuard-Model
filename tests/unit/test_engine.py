@@ -331,3 +331,25 @@ def test_engine_info(engine):
     assert info["allow_threshold"] == 0.3
     assert info["block_threshold"] == 0.7
     assert "ocr_available" in info and "ocr_reason" in info
+
+
+@pytest.mark.parametrize("det_cfg", [
+    {"allow_threshold": 1.5, "block_threshold": 0.7},
+    {"allow_threshold": 0.3, "block_threshold": -0.1},
+    {"allow_threshold": 0.8, "block_threshold": 0.2},
+    {"allow_threshold": 0.3, "block_threshold": 0.7, "max_chars": 0},
+])
+def test_invalid_threshold_or_length_config_is_rejected(det_cfg):
+    with pytest.raises(ValueError):
+        _fake_engine(config={"detector": det_cfg})
+
+
+def test_redacted_text_is_redacted_copy_of_input(engine):
+    report = engine.analyze_text(PHI_BLOCK)
+    assert report["phi"]["found"] is True
+    assert "Marcus Bell" not in report["redacted_text"]
+    assert "4410-8821" not in report["redacted_text"]
+    assert "Routine follow-up" in report["redacted_text"]  # non-PHI text stays
+    clean = engine.analyze_text("Progress note: blood pressure 128/80. Continue amlodipine.")
+    assert clean["phi"]["found"] is False
+    assert clean["redacted_text"] == "Progress note: blood pressure 128/80. Continue amlodipine."

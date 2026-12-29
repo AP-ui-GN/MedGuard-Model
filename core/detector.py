@@ -586,6 +586,11 @@ class HybridDetector:
             self.name = "medguard-hybrid-onnx:" + ml_name.split(":", 1)[1]
         self.allow_threshold = ALLOW_THRESHOLD if allow_threshold is None else allow_threshold
         self.block_threshold = BLOCK_THRESHOLD if block_threshold is None else block_threshold
+        if not (0.0 <= float(self.allow_threshold) <= float(self.block_threshold) <= 1.0):
+            raise ValueError(
+                "HybridDetector thresholds must satisfy 0 <= allow_threshold <= block_threshold <= 1; "
+                f"got {self.allow_threshold} / {self.block_threshold}"
+            )
 
     def _fuse(self, rule: DetectionResult, ml: DetectionResult, offset: int = 0) -> DetectionResult:
         score = max(rule.score, ml.score)

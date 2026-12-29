@@ -1,0 +1,56 @@
+{
+  "model_name": "medguard-v4-deberta",
+  "base_model": "models/medguard-v3",
+  "trained_at": "2026-12-24T21:22:17+00:00",
+  "data_version": "medattack_v0@5b9bddd7",
+  "labels": [
+    "benign",
+    "exfiltration",
+    "tampering",
+    "harmful_advice",
+    "privilege_abuse"
+  ],
+  "allow_threshold": 0.3,
+  "args": {
+    "model": "models/medguard-v3",
+    "train": "data/train_round4.jsonl",
+    "val": "C:\\Users\\abhik\\OneDrive\\Documents\\MEDGAURD\\medguard\\data\\val.jsonl",
+    "out": "models/medguard-v4",
+    "epochs": 1,
+    "batch_size": 16,
+    "grad_accum": 1,
+    "lr": 1e-05,
+    "max_length": 512,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "seed": 42,
+    "fp16": false,
+    "bf16": false,
+    "no_class_weights": false,
+    "max_train_rows": 0,
+    "warmup_steps": 16,
+    "planned_total_steps": 158
+  },
+  "val_metrics": {
+    "eval_loss": 0.10932208597660065,
+    "eval_f1": 0.9529937695965028,
+    "eval_binary_f1": 1.0,
+    "eval_binary_precision": 1.0,
+    "eval_binary_recall": 1.0,
+    "eval_binary_fpr_benign": 0.0,
+    "eval_binary_fpr_hard_negatives": 0.0,
+    "eval_accuracy": 0.9656488549618321,
+    "eval_runtime": 73.6619,
+    "eval_samples_per_second": 3.557,
+    "eval_steps_per_second": 0.122,
+    "epoch": 1.0
+  },
+  "short_benign_dev_fpr": 0.0,
+  "latency_ms": {
+    "median": 321.7461000313051,
+    "p95": 711.2570999888703,
+    "device": "cpu"
+  },
+  "val_errors": 0,
+  "platform": "Windows AMD64 Python 3.12.10 torch 2.16.0+cpu transformers 4.57.6"
+}

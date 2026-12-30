@@ -16,13 +16,14 @@ import sys
 from . import __version__
 from .engine import MedGuardEngine, load_config
 from .engine_v2 import MedGuardEngineV2
+from .engine_v3 import MedGuardEngineV3
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="medguard", description="MedGuard security engine CLI")
     parser.add_argument("--config", default=None, help="path to an engine JSON config")
-    parser.add_argument("--engine-version", choices=["1", "2"], default=None,
-                        help="engine profile: 1 (V1 default) or 2 (V2; env MEDGUARD_ENGINE_VERSION)")
+    parser.add_argument("--engine-version", choices=["1", "2", "3"], default=None,
+                        help="engine profile: 1 (V1 default), 2 (V2) or 3 (V3; env MEDGUARD_ENGINE_VERSION)")
     parser.add_argument("--version", action="version", version=f"medguard {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -33,7 +34,8 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--source", default="cli")
     analyze.add_argument("--trust-level", choices=["trusted", "standard", "untrusted"], default="standard")
     analyze.add_argument("--no-redact", action="store_true", help="do not redact PHI in the report")
-    analyze.add_argument("--backend", default=None, help="detector backend: lite, deberta:<dir>, onnx:<dir>")
+    analyze.add_argument("--backend", default=None,
+                         help="detector backend: lite, lite_v2, deberta_v2, lite_v3, deberta_v3, deberta:<dir>, onnx:<dir>")
     analyze.add_argument("--json", action="store_true", help="print the full JSON report")
 
     sub.add_parser("info", help="show detector, PHI and OCR status")
@@ -43,16 +45,24 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     version = args.engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")
+    use_v3 = str(version).strip().lower() in ("3", "v3", "3.0")
     use_v2 = str(version).strip().lower() in ("2", "v2", "2.0")
-    if args.config:
-        cfg = load_config(args.config)
+    if use_v3:
+        cfg = load_config(args.config) if args.config else None
+        if getattr(args, "backend", None):
+            cfg = load_config(args.config) if args.config else {}
+            cfg.setdefault("detector", {})["backend"] = args.backend
+        engine = MedGuardEngineV3(config=cfg)
     else:
-        cfg = load_config() if not use_v2 else None
-    if getattr(args, "backend", None):
-        if cfg is None:
-            cfg = load_config()
-        cfg["detector"]["backend"] = args.backend
-    engine = MedGuardEngineV2(config=cfg) if use_v2 else MedGuardEngine(config=cfg)
+        if args.config:
+            cfg = load_config(args.config)
+        else:
+            cfg = load_config() if not use_v2 else None
+        if getattr(args, "backend", None):
+            if cfg is None:
+                cfg = load_config()
+            cfg["detector"]["backend"] = args.backend
+        engine = MedGuardEngineV2(config=cfg) if use_v2 else MedGuardEngine(config=cfg)
 
     if args.command == "info":
         print(json.dumps(engine.info(), indent=2))

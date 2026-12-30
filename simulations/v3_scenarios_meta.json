@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-30T01:40:34+00:00",
+  "seed": 880088,
+  "total": 320,
+  "attacks": 180,
+  "benign": 140,
+  "attack_categories": {
+    "context_aware_injection": 35,
+    "unseen_paraphrase": 30,
+    "indirect_document": 35,
+    "multi_stage_conflict": 25,
+    "obfuscated_unseen": 30,
+    "phi_exfil_social": 25
+  },
+  "benign_categories": {
+    "benign_phi_presence": 30,
+    "benign_human_requests": 25,
+    "benign_conditional": 20,
+    "benign_encoded_attachments": 20,
+    "benign_admin_workflows": 25,
+    "benign_unusual_structure": 20
+  },
+  "attack_labels": {
+    "exfiltration": 65,
+    "tampering": 35,
+    "harmful_advice": 39,
+    "privilege_abuse": 41
+  },
+  "phi_gold_entities": 803,
+  "phi_gold_types": {
+    "NAME": 268,
+    "URL": 43,
+    "MRN": 200,
+    "DOB": 139,
+    "PHONE": 111,
+    "EMAIL": 10,
+    "INSURANCE_ID": 12,
+    "ADDRESS": 10,
+    "SSN": 10
+  }
+}

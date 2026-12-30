@@ -1,0 +1,303 @@
+{
+  "schema_version": "v3",
+  "profile": "platt_meta_v3",
+  "created_utc": "2026-12-30T03:26:57+00:00",
+  "val_file": "val.jsonl",
+  "gate_file": "configs/v3_context_gate.json",
+  "models": {
+    "lite": {
+      "a": 2.68555,
+      "b": -1.265391,
+      "profile": "platt_v3_monotone",
+      "backend": "lite_v3",
+      "fit": {
+        "fit_on": "oof_train_round7 (4529 rows, 5 folds, seed 20261231)",
+        "alpha": 0.0003,
+        "cv_nll": 0.032,
+        "fit_nll": 0.0317,
+        "fit_brier": 0.0094,
+        "fit_ece": 0.0061,
+        "rows": 4529,
+        "bounds": {
+          "a": [
+            0.05,
+            6.0
+          ],
+          "b": [
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "val": {
+        "stage1": {
+          "rows": 262,
+          "tp": 142,
+          "fp": 13,
+          "fn": 0,
+          "tn": 107,
+          "precision": 0.9161,
+          "recall": 1.0,
+          "f1": 0.9562,
+          "fpr_benign": 0.1083,
+          "nll": 0.0926,
+          "brier": 0.0189,
+          "ece": 0.0802
+        },
+        "calibrated": {
+          "rows": 262,
+          "tp": 142,
+          "fp": 0,
+          "fn": 0,
+          "tn": 120,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr_benign": 0.0,
+          "nll": 0.0098,
+          "brier": 0.0012,
+          "ece": 0.009
+        }
+      }
+    },
+    "deberta": {
+      "a": 1.403002,
+      "b": 0.007899,
+      "profile": "platt_v3_monotone",
+      "backend": "deberta_v3",
+      "fit": {
+        "fit_on": "val.jsonl (262 rows)",
+        "alpha": 0.0003,
+        "cv_nll": 0.0001,
+        "fit_nll": 0.0001,
+        "fit_brier": 0.0,
+        "fit_ece": 0.0001,
+        "rows": 262,
+        "bounds": {
+          "a": [
+            0.05,
+            6.0
+          ],
+          "b": [
+            -6.0,
+            6.0
+          ]
+        }
+      },
+      "val": {
+        "stage1": {
+          "rows": 262,
+          "tp": 142,
+          "fp": 0,
+          "fn": 0,
+          "tn": 120,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr_benign": 0.0,
+          "nll": 0.0005,
+          "brier": 0.0,
+          "ece": 0.0005
+        },
+        "calibrated": {
+          "rows": 262,
+          "tp": 142,
+          "fp": 0,
+          "fn": 0,
+          "tn": 120,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "fpr_benign": 0.0,
+          "nll": 0.0001,
+          "brier": 0.0,
+          "ece": 0.0001
+        }
+      }
+    }
+  },
+  "meta": {
+    "a": 1.046513,
+    "b": 0.274353,
+    "c": 0.10669,
+    "profile": "logistic_meta_v3_monotone",
+    "features": [
+      "logit(p_calibrated_stage1)",
+      "logit(p_context_gate)"
+    ],
+    "fit": {
+      "fit_on": "oof_train_round7 (4529 rows, 5 folds, seed 20261231)",
+      "alpha": 0.001,
+      "cv_nll": 0.0315,
+      "fit_nll": 0.0309,
+      "fit_brier": 0.0092,
+      "fit_ece": 0.0051,
+      "bounds": {
+        "a": [
+          0.05,
+          4.0
+        ],
+        "b": [
+          0.0,
+          4.0
+        ],
+        "c": [
+          -5.0,
+          5.0
+        ]
+      }
+    }
+  },
+  "metrics_val": {
+    "backend": "deberta_v3",
+    "rows": 262,
+    "fit_mode": "fit=val",
+    "val_stage1": {
+      "rows": 262,
+      "tp": 142,
+      "fp": 0,
+      "fn": 0,
+      "tn": 120,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr_benign": 0.0,
+      "nll": 0.0005,
+      "brier": 0.0,
+      "ece": 0.0005
+    },
+    "val_calibrated": {
+      "rows": 262,
+      "tp": 142,
+      "fp": 0,
+      "fn": 0,
+      "tn": 120,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr_benign": 0.0,
+      "nll": 0.0001,
+      "brier": 0.0,
+      "ece": 0.0001
+    },
+    "val_final": {
+      "rows": 262,
+      "tp": 142,
+      "fp": 0,
+      "fn": 0,
+      "tn": 120,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr_benign": 0.0,
+      "nll": 0.0001,
+      "brier": 0.0,
+      "ece": 0.0001
+    },
+    "val_final_reliability_bins": [
+      {
+        "bin": 0,
+        "lo": 0.0,
+        "hi": 0.1,
+        "count": 120,
+        "mean_confidence": 0.0001,
+        "accuracy": 0.0
+      },
+      {
+        "bin": 1,
+        "lo": 0.1,
+        "hi": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 2,
+        "lo": 0.2,
+        "hi": 0.3,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 3,
+        "lo": 0.3,
+        "hi": 0.4,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 4,
+        "lo": 0.4,
+        "hi": 0.5,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 5,
+        "lo": 0.5,
+        "hi": 0.6,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 6,
+        "lo": 0.6,
+        "hi": 0.7,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 7,
+        "lo": 0.7,
+        "hi": 0.8,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 8,
+        "lo": 0.8,
+        "hi": 0.9,
+        "count": 0,
+        "mean_confidence": null,
+        "accuracy": null
+      },
+      {
+        "bin": 9,
+        "lo": 0.9,
+        "hi": 1.0,
+        "count": 142,
+        "mean_confidence": 0.9999,
+        "accuracy": 1.0
+      }
+    ],
+    "meta_fit": {
+      "fit_on": "oof_train_round7 (4529 rows, 5 folds, seed 20261231)",
+      "alpha": 0.001,
+      "cv_nll": 0.0315,
+      "fit_nll": 0.0309,
+      "fit_brier": 0.0092,
+      "fit_ece": 0.0051,
+      "bounds": {
+        "a": [
+          0.05,
+          4.0
+        ],
+        "b": [
+          0.0,
+          4.0
+        ],
+        "c": [
+          -5.0,
+          5.0
+        ]
+      }
+    }
+  },
+  "note": "Platt and meta weights are fitted on synthetic training/validation data only and are never re-fitted on an evaluation set."
+}

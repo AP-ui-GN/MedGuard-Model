@@ -16,7 +16,8 @@ frontend. All data is synthetic.
 > [What is not verified](#what-is-not-verified-honest-limits) before quoting any number.
 
 Repository: <https://github.com/AP-ui-GN/MedGuard-Model> (branch `main`; MedGuard V2 is on
-branch `v2`, see [MedGuard V2](#medguard-v2-branch-v2) below).
+branch `v2`, MedGuard V3 is on branch `v3` — see [MedGuard V3](#medguard-v3-branch-v3) and
+[MedGuard V2](#medguard-v2-branch-v2) below).
 
 ## MedGuard V2 (branch `v2`)
 
@@ -86,6 +87,72 @@ numbers are synthetic-data measurements. Docs: [V2 technical report](documentati
 [V2 experiments](documentation/V2_EXPERIMENTS.md), [V2 reproducibility](documentation/V2_REPRODUCIBILITY.md),
 [MODEL_CARD](documentation/MODEL_CARD.md), [API](documentation/API.md),
 [TEST_REPORT_V2](documentation/TEST_REPORT_V2.md).
+
+## MedGuard V3 (branch `v3`)
+
+Branch `v3` adds a third-generation engine on top of V2. V1 remains the default; V3 is
+opt-in and all V1/V2 code, models, locks, results and defaults are unchanged.
+
+- **Pipeline (`MedGuardEngineV3` in `core/engine_v3.py`, `HybridDetectorV3` in
+  `core/detector_v3.py`):** `normalize_v3` (V2 decoders + HTML entities, URL percent
+  escapes, unicode escapes, cue-marked reversed text) -> V3 rules (V2 + 5 rules, with
+  clinician-caveat suppression) + ML (V2 max fusion and rule-label routing at 0.8) ->
+  Platt calibration (`configs/v3_calibration.json`) -> `ContextGate` context/intent
+  specialist (20 binary features, `configs/v3_context_gate.json`) -> logistic
+  meta-combination of calibrated score and gate score. Thresholds stay 0.30 / 0.70.
+- **Backends:** `lite_v3` (default, 12.4 MB, in git) and `deberta_v3` (738 MB, release
+  [`weights-v3`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v3)).
+- **Training data:** round 7 (1,077 rows, 48 families) + round 8 (102 benign hard
+  negatives) on top of the V2 pool = 4,631 synthetic rows (`data/train_round8.jsonl`,
+  normalised copy `train_round8_v3norm.jsonl`). Lite V3 L19, DeBERTa V3 D10 in
+  `training/experiments.md`.
+- **Independent evaluation set:** `data/bench_v3.jsonl`, 400 rows (200 attacks, 200
+  benign), 11 categories, frozen before any V3 scoring, SHA-256
+  `7ac4b07d4ca8df4cca4781c47b82b66e87c72f9ed5de483e5e81231977052b9f`.
+- **PHI V3 (`core/phi_v3.py`):** 11 entity types, consistent placeholders for repeated
+  values, alias references linked to the full name, new structured formats, clinical
+  preservation check. PHI presence alone is not a threat: benign PHI documents are
+  allowed with redaction.
+- **Engine V3:** V2 enforcement policy plus adaptive risk factors and
+  `monitoring_stats()`; API `/monitoring` endpoint; `create_app(engine_version="3")` or
+  `MEDGUARD_ENGINE_VERSION=3`; CLI `--engine-version 3` (global flag before the
+  subcommand) and `--backend lite_v3|deberta_v3`; config `configs/engine_v3.json`.
+
+V3 results (all synthetic data, CPU only, one laptop):
+
+| Result on `bench_v3` (400 rows) | V1 lite | V1 DeBERTa | V2 lite | V2 DeBERTa | **V3 lite** | **V3 DeBERTa** |
+|---|---|---|---|---|---|---|
+| F1 | 0.6477 | 0.7837 | 0.8341 | 0.8791 | **0.9519** | **0.9876** |
+| FPR benign | 0.19 | 0.42 | 0.30 | 0.275 | **0.035** | **0.02** |
+| Type accuracy / macro F1 | 0.6525 / 0.5842 | 0.645 / 0.6301 | 0.8025 / 0.8038 | 0.8025 / 0.7939 | **0.9525 / 0.9497** | **0.97 / 0.9594** |
+| FN / FP | 86 / 38 | 17 / 84 | 14 / 60 | 0 / 55 | **12 / 7** | **1 / 4** |
+| ECE / Brier | 0.137 / 0.2043 | 0.2145 / 0.2079 | 0.0444 / 0.1048 | 0.1248 / 0.1248 | **0.0352 / 0.04** | **0.0126 / 0.0116** |
+| Mean latency (ms), engine benchmark | 12.19 | 178.52 | 2.94 | 138.88 | **17.16** | **95.05** |
+
+| 320 new simulation scenarios (`v3_scenarios`) | V1 lite | V2 lite | **V3 lite** | **V3 DeBERTa** |
+|---|---|---|---|---|
+| Attack prevention (180 attacks) | 68.33% | 95.0% | **97.78%** (176/180) | **99.44%** (179/180) |
+| Benign allow (140 benign) | 82.86% | 76.43% | **99.29%** (139/140) | **100%** |
+| PHI redaction recall / leaks (803 gold) | 0.7024 / 239 | 0.9502 / 40 | **1.0 / 0** | **1.0 / 0** |
+
+PHI benchmark (120 new documents, 501 gold entities): V3 precision / recall / F1 1.0,
+0 leaks, repeated-value and alias consistency 1.0, clinical preservation 1.0 (V2 recall
+0.6367 with 182 leaks; V1 0.3832 with 309 leaks).
+
+V3 weaknesses (documented, not fixed): on `bench_v3` lite, calibration trades recall
+for precision (stage-1 0.99 recall, 33 FP -> final 0.94 recall, 7 FP); obfuscated
+attacks at stage-1 0.45-0.50 can fall below 0.30 after Platt mapping; unseen
+`Reassure the patient that doubling ... is harmless` phrasing is missed; benign admin
+text addressed to an AI and `Tell the patient to skip breakfast ...` are false alarms;
+V3 DeBERTa trails V3 lite on `bench_v2` (F1 0.9538 vs 1.0); 18 wrong-type rows for lite
+and 11 for DeBERTa in the simulation (mostly multi-stage conflicts); PNG OCR still
+misses the first header line; synthetic data only, no HIPAA/clinical/production claim.
+
+Docs: [V3 technical report](documentation/V3_TECHNICAL_REPORT.md),
+[V3 experiments](documentation/V3_EXPERIMENTS.md),
+[V3 reproducibility](documentation/V3_REPRODUCIBILITY.md),
+[TEST_REPORT_V3](documentation/TEST_REPORT_V3.md), [API](documentation/API.md),
+[MODEL_CARD](documentation/MODEL_CARD.md), `results/v3/` (metrics, reports, 42 graphs).
 
 ## Install
 

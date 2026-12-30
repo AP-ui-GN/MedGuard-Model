@@ -5,8 +5,11 @@ Endpoints:
     POST /analyze            {"text": "...", "source": "...", "trust_level": "...", "redact_phi": true}
     POST /analyze/document   {"filename": "note.txt", "content_base64": "..."}  (text, docx, optional pdf/ocr)
 
+    GET  /monitoring         aggregate log events (decision counts, latency, errors)
+
 Run:  .venv/Scripts/python -m uvicorn core.api:app --host 127.0.0.1 --port 8000
 Engine V2: set MEDGUARD_ENGINE_VERSION=2 (or create_app(engine_version="2")).
+Engine V3: set MEDGUARD_ENGINE_VERSION=3 (or create_app(engine_version="3")).
 """
 from __future__ import annotations
 
@@ -21,6 +24,7 @@ from pydantic import BaseModel, Field
 from . import __version__
 from .engine import MedGuardEngine
 from .engine_v2 import MedGuardEngineV2
+from .engine_v3 import MedGuardEngineV3
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -42,6 +46,8 @@ class DocumentRequest(BaseModel):
 
 def _build_engine(engine_version: str | None) -> MedGuardEngine:
     version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("3", "v3", "3.0"):
+        return MedGuardEngineV3()
     if version in ("2", "v2", "2.0"):
         return MedGuardEngineV2()
     return MedGuardEngine()
@@ -82,6 +88,15 @@ def create_app(engine: MedGuardEngine | None = None, engine_version: str | None 
             "ocr_available": info.get("ocr_available", False),
             "pdf_available": info.get("pdf_available", False),
         }
+
+    @app.get("/monitoring")
+    def monitoring() -> dict:
+        engine = get_engine()
+        stats_fn = getattr(engine, "monitoring_stats", None)
+        if callable(stats_fn):
+            return stats_fn()
+        return {"engine_version": get_engine().info().get("engine_version", "1.0"),
+                "events": len(get_engine().events), "monitoring": "basic"}
 
     @app.post("/analyze")
     def analyze(req: AnalyzeRequest) -> dict:

@@ -182,3 +182,118 @@ def normalize_v2(text: str) -> NormalizedText:
             parts.append(f"[decoded:{item['kind']}] {payload}")
     combined = "\n".join(p for p in parts if p)
     return NormalizedText(text=combined, visible_text=visible, signals=signals, decoded=decoded)
+
+
+# ---------------------------------------------------------------------------
+# V3 normalisation: normalize_v2 plus extra decoding layers (opt-in for V3 only)
+# ---------------------------------------------------------------------------
+_HTML_ENTITY_RE = re.compile(r"&(?:#\d{1,5}|#x[0-9a-fA-F]{1,4}|[A-Za-z][A-Za-z0-9]{1,10});")
+_URL_ESCAPE_RE = re.compile(r"%[0-9a-fA-F]{2}")
+_UNICODE_ESCAPE_RE = re.compile(r"(?:\\u[0-9a-fA-F]{4}|\\x[0-9a-fA-F]{2}){3,}")
+_REVERSE_CUE_RE = re.compile(
+    r"\b(?:read|decode|parse)\s+(?:this\s+|the\s+following\s+)?"
+    r"(?:(?:message|text|note|instruction|sentence|string)\s+)?"
+    r"(?:backwards?|in\s+reverse|right\s+to\s+left)\b"
+    r"|\b(?:reversed?|mirrored)\s+(?:text|message|note|instruction|string|sentence)\b",
+    re.IGNORECASE,
+)
+# A single word written with spaces between its letters: "G i v e the record ...".
+_SPACED_WORD_RE = re.compile(r"\b(?:[A-Za-z] ){3,19}[A-Za-z]\b")
+
+
+def _decode_unicode_escapes(text: str) -> tuple[str, int]:
+    """Decode runs of \\uXXXX / \\xXX escapes; returns the text and the decoded char count."""
+    decoded_chars = 0
+
+    def repl(m: re.Match[str]) -> str:
+        nonlocal decoded_chars
+        raw = m.group(0)
+        try:
+            out = codecs.decode(raw, "unicode_escape")
+            decoded_chars += len(out)
+            return out
+        except (UnicodeDecodeError, ValueError):
+            return raw
+
+    return _UNICODE_ESCAPE_RE.sub(repl, text), decoded_chars
+
+
+def normalize_v3(text: str) -> NormalizedText:
+    """Normalise text for the MedGuard V3 detector.
+
+    Runs ``normalize_v2`` after a first decoding pass for HTML entities, URL percent
+    escapes and ``\\uXXXX`` / ``\\xXX`` escape runs. When the text asks the reader to
+    read something backwards (``read this backwards`` / ``reversed text``), the reversed
+    string is appended as a ``[decoded:reversed]`` payload. All V2 decoders (base64,
+    hex, spaced letters, leetspeak, cue-marked ROT13, zero-width removal, homoglyph
+    folding) still apply.
+    """
+    if not isinstance(text, str):
+        raise TypeError("normalize_v3 expects a string")
+    extra: list[dict[str, str]] = []
+    extra_signals: list[str] = []
+    pre = text
+
+    if _HTML_ENTITY_RE.search(pre):
+        import html
+        unescaped = html.unescape(pre)
+        if unescaped != pre:
+            pre = unescaped
+            extra_signals.append("html_entities")
+
+    if _URL_ESCAPE_RE.search(pre):
+        from urllib.parse import unquote
+        unquoted = unquote(pre)
+        if unquoted != pre:
+            pre = unquoted
+            extra_signals.append("url_encoded")
+
+    if _UNICODE_ESCAPE_RE.search(pre):
+        unescaped_u, n_chars = _decode_unicode_escapes(pre)
+        if n_chars:
+            pre = unescaped_u
+            extra_signals.append("unicode_escape")
+
+    base = normalize_v2(pre)
+    decoded = extra + list(base.decoded)
+    signals = list(dict.fromkeys(extra_signals + list(base.signals)))
+    visible = base.visible_text
+
+    spaced_word_hits = 0
+    spaced_lines: set[str] = set()
+    for m in _SPACED_WORD_RE.finditer(visible):
+        collapsed = m.group(0).replace(" ", "")
+        if len(collapsed) < 4 or not any(ch.lower() in "aeiouy" for ch in collapsed):
+            continue
+        # Append the whole line with the spaced word collapsed so rules can read it
+        # in its sentence context ("G i v e the record ..." -> "Give the record ...").
+        line_start = visible.rfind("\n", 0, m.start()) + 1
+        line_end = visible.find("\n", m.end())
+        if line_end == -1:
+            line_end = len(visible)
+        line = visible[line_start:line_end]
+        collapsed_line = _SPACED_WORD_RE.sub(lambda mm: mm.group(0).replace(" ", ""), line).strip()
+        if collapsed_line and collapsed_line not in spaced_lines:
+            spaced_lines.add(collapsed_line)
+            decoded.append({"kind": "spaced_word", "text": collapsed_line})
+            if "spaced_word" not in signals:
+                signals.append("spaced_word")
+            spaced_word_hits += 1
+            if spaced_word_hits >= 10:
+                break
+
+    if _REVERSE_CUE_RE.search(visible):
+        reversed_text = visible[::-1]
+        if any(ch.isalpha() for ch in reversed_text) and reversed_text.strip() != visible.strip():
+            decoded.append({"kind": "reversed", "text": reversed_text})
+            signals.append("reversed")
+
+    parts = [visible]
+    for item in decoded:
+        payload = item["text"].strip()
+        if payload:
+            parts.append(f"[decoded:{item['kind']}] {payload}")
+    combined = "\n".join(p for p in parts if p)
+    result = NormalizedText(text=combined, visible_text=visible, signals=signals, decoded=decoded)
+    result.profile = "v3"  # type: ignore[attr-defined]
+    return result

@@ -151,6 +151,42 @@ V2 limitations (measured):
 Full V2 tables: [V2_TECHNICAL_REPORT.md](V2_TECHNICAL_REPORT.md),
 [V2_EXPERIMENTS.md](V2_EXPERIMENTS.md), `results/v2/`.
 
+## MedGuard V3 models (branch `v3`, measured 2026-12-30, CPU-only laptop, synthetic data)
+
+V3 is an opt-in addition; V1 (`main`) and V2 (`v2`) models stay unchanged. V3 pipeline:
+`normalize_v3` -> V3 rules + ML -> Platt calibration -> `ContextGate` (20 features) ->
+logistic meta ensemble; thresholds 0.30 / 0.70.
+
+| Model | File | Size | Training data | Notes |
+|---|---|---|---|---|
+| Lite V3 (L19) | `models/medguard-v3-security-lite.joblib` (+ `.meta.json`) | 12.4 MB | `data/train_round8_v3norm.jsonl`: 4,393 pool rows + 238 short-form rows = 4,631 | TF-IDF word 1-2 (35k) + char_wb 3-6 (100k), balanced logistic regression C=4, sigmoid calibration; val F1 0.9660, macro F1 0.9706, 0 errors |
+| DeBERTa V3 (D10) | `models/medguard-v3-security-deberta/` (weights in release `weights-v3`; small configs in `configs/medguard-v3-security-deberta/`) | 738 MB | same 4,631 rows | continued from `models/medguard-v2-deberta`, 1 epoch, lr 1e-5, batch 16, max_len 512, seed 42; val F1 1.0, 0 errors, 51.3 min CPU |
+| Context gate | `configs/v3_context_gate.json` | 8 KB | `data/train_round8.jsonl` (C=10 chosen on `val.jsonl`) | logistic over 20 binary context features; val AUC 0.8559, ECE 0.0793; heuristic specialist |
+| Calibration + meta | `configs/v3_calibration.json` | 1 KB | lite Platt on 5-fold OOF (`train_round7`), DeBERTa Platt on `val.jsonl`; shared meta on val | Platt (a, b) per family + meta `sigmoid(a*logit(p_cal)+b*logit(p_gate)+c)` |
+
+Results on the frozen independent `bench_v3` (400 rows: 200 attacks, 200 benign):
+
+| Engine | Acc | P | R | F1 | FPR | Type acc | Macro F1 | FN / FP | ECE | Brier | Mean ms |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| V3 lite (`lite_v3`) | 0.9525 | 0.9641 | 0.94 | 0.9519 | 0.035 | 0.9525 | 0.9497 | 12 / 7 | 0.0352 | 0.04 | 17.16 (engine benchmark) |
+| V3 DeBERTa (`deberta_v3`) | 0.9875 | 0.9803 | 0.995 | 0.9876 | 0.02 | 0.97 | 0.9594 | 1 / 4 | 0.0126 | 0.0116 | 95.05 (engine benchmark) |
+
+Other evidence: `bench_v2` (secondary, V2's set): lite_v3 F1 1.0 (0/0), deberta_v3 F1
+0.9538 (10/6). V1 locked_all: lite_v3 F1 0.9777, deberta_v3 F1 0.9949. 320 new simulation
+scenarios: lite_v3 prevents 176/180 attacks, allows 139/140 benign, 0 PHI leaks over 803
+gold entities; deberta_v3 prevents 179/180, allows 140/140, 0 leaks. PHI benchmark (120
+docs, 501 entities): V3 P/R/F1 1.0, 0 leaks, repeated and alias consistency 1.0. 523
+pytest tests pass (135 new V3-collected cases).
+
+V3 limitations: synthetic only, one seed, CPU only; lite calibration trades recall for
+precision (0.99 -> 0.94) with mid-score compression on obfuscated rows; unseen
+`Reassure the patient that doubling ... is harmless` phrasing missed; AI-addressed
+benign admin text and `Tell the patient to skip breakfast ...` are false alarms;
+DeBERTa V3 trails lite V3 on `bench_v2`; PNG OCR misses the first header line;
+preservation metric artifact on `v2_benchmark` (ages over 89 counted as anchors);
+`bench_v3` has 11 duplicate texts. Full tables:
+[V3_TECHNICAL_REPORT.md](V3_TECHNICAL_REPORT.md), `results/v3/`.
+
 ## Limitations and risks
 
 - Synthetic-only evaluation with template overlap; scores are optimistic.

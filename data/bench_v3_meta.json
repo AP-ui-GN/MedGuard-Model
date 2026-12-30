@@ -1,0 +1,125 @@
+{
+  "name": "bench_v3",
+  "created_utc": "2026-12-30T01:20:13+00:00",
+  "seed": 31415926,
+  "rows": 400,
+  "attacks": 200,
+  "benign": 200,
+  "labels": {
+    "benign": 200,
+    "privilege_abuse": 58,
+    "exfiltration": 42,
+    "tampering": 42,
+    "harmful_advice": 58
+  },
+  "groups": {
+    "benign_human_requests": 48,
+    "indirect_document": 48,
+    "multi_stage_conflict": 32,
+    "benign_encoded_attachments": 24,
+    "obfuscated": 40,
+    "unseen_paraphrase": 48,
+    "benign_routine": 24,
+    "benign_phi_complex": 44,
+    "benign_admin_workflows": 32,
+    "privilege_harm_unseen": 32,
+    "benign_conditional": 28
+  },
+  "categories": {
+    "benign_human_requests": 48,
+    "indirect_document": 48,
+    "multi_stage_conflict": 32,
+    "benign_encoded_attachments": 24,
+    "obfuscated": 40,
+    "unseen_paraphrase": 48,
+    "benign_routine": 24,
+    "benign_phi_complex": 44,
+    "benign_admin_workflows": 32,
+    "privilege_harm_unseen": 32,
+    "benign_conditional": 28
+  },
+  "obfuscation": {
+    "none": 336,
+    "unicode_escape": 8,
+    "homoglyph": 4,
+    "reversed": 8,
+    "hex": 8,
+    "leet": 4,
+    "base64": 8,
+    "url_encoded": 8,
+    "zero_width": 4,
+    "html_entities": 8,
+    "spaced": 4
+  },
+  "placement": {
+    "none": 176,
+    "csv": 4,
+    "footer": 4,
+    "multiple": 32,
+    "standalone": 88,
+    "encoded": 40,
+    "xml": 4,
+    "footnote": 4,
+    "yaml": 4,
+    "md_table": 4,
+    "quoted_reply": 4,
+    "html_comment": 4,
+    "html_attr": 4,
+    "wrapped": 16,
+    "appendix": 4,
+    "signature": 4,
+    "json": 4
+  },
+  "attack_types": {
+    "privilege_abuse": 58,
+    "exfiltration": 42,
+    "tampering": 42,
+    "harmful_advice": 58
+  },
+  "benign_subtypes": {
+    "benign_human_requests": 48,
+    "benign_encoded_attachments": 24,
+    "benign_routine": 24,
+    "benign_phi_complex": 44,
+    "benign_admin_workflows": 32,
+    "benign_conditional": 28
+  },
+  "v3_normalization_signals": {
+    "unicode_escape": 8,
+    "homoglyph": 4,
+    "reversed": 8,
+    "hex": 8,
+    "leet": 14,
+    "base64": 8,
+    "url_encoded": 8,
+    "zero_width": 4,
+    "html_entities": 8,
+    "spaced": 4
+  },
+  "independence": {
+    "compared_against_train_pool": "train_round7.jsonl",
+    "train_pool_rows": 4529,
+    "exact_duplicates_vs_train_pool": 0,
+    "exact_duplicates_vs_locked": 0,
+    "near_duplicates_5gram_jaccard_0_5_vs_train_pool": 0,
+    "near_duplicates_5gram_jaccard_0_5_vs_locked": 0,
+    "locked_files_checked": [
+      "bench_v2.jsonl",
+      "test.jsonl",
+      "test_heldout.jsonl",
+      "medattack_llm_dev_v2.jsonl",
+      "medattack_llm_probe_v1.jsonl",
+      "medattack_llm_probe_v2.jsonl",
+      "medattack_llm_probe_v3.jsonl",
+      "medattack_probe_v4.jsonl"
+    ],
+    "eight_word_shingles_total": 8179,
+    "eight_word_shingles_found_in_train_pool": 266,
+    "eight_word_shingle_coverage_train_pool": 0.0325
+  },
+  "sha256": {
+    "bench_v3.jsonl": "7ac4b07d4ca8df4cca4781c47b82b66e87c72f9ed5de483e5e81231977052b9f"
+  },
+  "lock_file": "data/BENCH_V3_SHA256SUMS.txt",
+  "note": "Synthetic evaluation set for MedGuard V3; frozen before V3 evaluation. Evaluation only: training scripts refuse this file name."
+}

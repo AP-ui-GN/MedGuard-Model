@@ -75,6 +75,31 @@ EXPERIMENTS = [
     },
 ]
 
+# V3 suite (--suite v3): separate experiments so V1/V2 experiment ids stay reproducible.
+EXPERIMENTS_V3 = [
+    {
+        "name": "V3E1 word+char LogReg C=4 balanced calibrated",
+        "settings": "word(1,2) 35k + char_wb(3,6) 100k; LogReg C=4 class_weight=balanced; sigmoid CV=3",
+        "word": {"ngram_range": (1, 2), "max_features": 35000, "sublinear_tf": True, "min_df": 1},
+        "char": {"ngram_range": (3, 6), "max_features": 100000, "sublinear_tf": True, "min_df": 2},
+        "C": 4.0, "class_weight": "balanced", "calibrated": True,
+    },
+    {
+        "name": "V3E2 word+char LogReg C=8 balanced calibrated",
+        "settings": "word(1,2) 35k + char_wb(3,6) 100k; LogReg C=8 class_weight=balanced; sigmoid CV=3",
+        "word": {"ngram_range": (1, 2), "max_features": 35000, "sublinear_tf": True, "min_df": 1},
+        "char": {"ngram_range": (3, 6), "max_features": 100000, "sublinear_tf": True, "min_df": 2},
+        "C": 8.0, "class_weight": "balanced", "calibrated": True,
+    },
+    {
+        "name": "V3E3 word(1,3)+char LogReg C=6 balanced calibrated",
+        "settings": "word(1,3) 45k + char_wb(3,6) 100k; LogReg C=6 class_weight=balanced; sigmoid CV=3",
+        "word": {"ngram_range": (1, 3), "max_features": 45000, "sublinear_tf": True, "min_df": 1},
+        "char": {"ngram_range": (3, 6), "max_features": 100000, "sublinear_tf": True, "min_df": 2},
+        "C": 6.0, "class_weight": "balanced", "calibrated": True,
+    },
+]
+
 
 def fit_clf(X, y, C: float, class_weight, calibrated: bool, seed: int):
     base = LogisticRegression(C=C, class_weight=class_weight, max_iter=3000, random_state=seed)
@@ -97,10 +122,15 @@ def main() -> None:
                     help="Extra training-only JSONL files (for example data/train_llm_v1.jsonl)")
     ap.add_argument("--normalize-v2", action="store_true",
                     help="Train on V2-normalised text (zero-width/homoglyph folding, decoded payloads); V2 models only")
+    ap.add_argument("--normalize-v3", action="store_true",
+                    help="Train on V3-normalised text (V2 decoders + HTML/URL/unicode/reversed); V3 models only")
+    ap.add_argument("--suite", choices=["default", "v3"], default="default",
+                    help="experiment list: default (E1-E3, V1/V2 rounds) or v3 (V3E1-V3E3)")
     args = ap.parse_args()
     locked_names = {"test.jsonl", "test_heldout.jsonl", "medattack_llm_probe_v1.jsonl",
                     "medattack_llm_dev_v2.jsonl", "medattack_llm_probe_v2.jsonl",
-                    "medattack_llm_probe_v3.jsonl", "medattack_probe_v4.jsonl", "bench_v2.jsonl"}
+                    "medattack_llm_probe_v3.jsonl", "medattack_probe_v4.jsonl", "bench_v2.jsonl",
+                    "bench_v3.jsonl"}
     for path_str in args.extra_train:
         if Path(path_str).name in locked_names:
             raise SystemExit(f"Refusing to load locked file for training: {path_str}")
@@ -119,11 +149,16 @@ def main() -> None:
     # Training-only augmentation (never written to data/*.jsonl; locked files untouched).
     aug_rows = ([(t, 0, "benign") for t in SHORT_BENIGN_AUGMENT]
                 + [(t, 1, label) for t, label in SHORT_ATTACK_AUGMENT])
-    if args.normalize_v2:
-        from core.preprocess import normalize_v2
-        train_texts = [normalize_v2(t).text for t in
+    norm_fn = None
+    if args.normalize_v3:
+        from core.preprocess import normalize_v3 as norm_fn
+    elif args.normalize_v2:
+        from core.preprocess import normalize_v2 as norm_fn
+    norm_tag = "+v3norm" if args.normalize_v3 else ("+v2norm" if args.normalize_v2 else "")
+    if norm_fn is not None:
+        train_texts = [norm_fn(t).text for t in
                        (locked_train_texts + [r["text"] for r in extra_rows] + [t for t, _, _ in aug_rows])]
-        val_texts = [normalize_v2(t).text for t in val_texts]
+        val_texts = [norm_fn(t).text for t in val_texts]
     else:
         train_texts = locked_train_texts + [r["text"] for r in extra_rows] + [t for t, _, _ in aug_rows]
     y_bin_train = ([int(r["is_attack"]) for r in train] + [int(r["is_attack"]) for r in extra_rows]
@@ -133,12 +168,12 @@ def main() -> None:
 
     extra_tag = "".join(f"+{p.stem}@{sha256_file(p)[:8]}" for p in extra_files)
     data_version = ("medattack_v0+short_aug@" + sha256_file(ROOT / "data" / "train.jsonl")[:8]
-                    + f"+{len(aug_rows)}aug" + extra_tag + ("+v2norm" if args.normalize_v2 else ""))
+                    + f"+{len(aug_rows)}aug" + extra_tag + norm_tag)
     print(f"train={len(train)} + extra={len(extra_rows)} + short aug={len(aug_rows)} -> train rows={len(train_texts)}; "
           f"val={len(val)}; dev short benign={len(DEV_SHORT_BENIGN)}")
 
     results = []
-    for spec in EXPERIMENTS:
+    for spec in (EXPERIMENTS_V3 if args.suite == "v3" else EXPERIMENTS):
         t0 = time.perf_counter()
         word_vec = TfidfVectorizer(**spec["word"])
         char_vec = TfidfVectorizer(analyzer="char_wb", **spec["char"])
@@ -174,8 +209,8 @@ def main() -> None:
         # Short-benign development check (hand-written; not in training, not the locked test set).
         dev_scores = []
         for text in DEV_SHORT_BENIGN:
-            if args.normalize_v2:
-                text = normalize_v2(text).text
+            if norm_fn is not None:
+                text = norm_fn(text).text
             f = hstack([word_vec.transform([text]), char_vec.transform([text])]).tocsr()
             dev_scores.append(float(binary_clf.predict_proba(f)[0, 1]))
         short_dev_fpr = sum(1 for s in dev_scores if s >= ALLOW_THRESHOLD) / len(dev_scores)
@@ -225,7 +260,11 @@ def main() -> None:
     lines = exp_path.read_text(encoding="utf-8").splitlines()
     new_ids = {r["row"]["exp"] for r in results}
     extra_names = {p.name for p in extra_files}
-    if "train_extra_v2.jsonl" in extra_names:
+    if "train_extra_v7.jsonl" in extra_names:
+        marker = "selected (v3)"
+    elif "train_extra_v6.jsonl" in extra_names:
+        marker = "selected (v3)"
+    elif "train_extra_v2.jsonl" in extra_names:
         marker = "selected (v2)"
     elif extra_names & {"train_llm_v4.jsonl", "train_extra_v4.jsonl"}:
         marker = "selected (round 4)"
@@ -264,7 +303,8 @@ def main() -> None:
             "train_rows_augmentation": len(aug_rows),
             "val_rows": len(val),
             "allow_threshold": ALLOW_THRESHOLD,
-            "preprocessing": "v2-normalized" if args.normalize_v2 else "raw",
+            "preprocessing": ("v3-normalized" if args.normalize_v3 else
+                              "v2-normalized" if args.normalize_v2 else "raw"),
             "val_metrics": best["val_metrics"],
             "note": "Lightweight CPU model (TF-IDF + calibrated logistic regression). DeBERTa-v3 "
                     "fine-tunes were also trained (models/medguard-v1, medguard-v2, medguard-v3 via "

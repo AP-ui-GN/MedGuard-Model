@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="550.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">PHI V3 benchmark recall by group</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V1</text>
+<rect x="118.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="135.6" y="54.0" fill="#374151">V2</text>
+<rect x="165.2" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="182.2" y="54.0" fill="#374151">V3</text>
+<line x1="72" y1="332.0" x2="1076" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="1076" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="1076" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="1076" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="1076" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="1076" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="1076" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Recall</text>
+<rect x="94.1" y="228.8" width="45.9" height="103.2" fill="#2563eb"><title>V1 | multi_patient_alias: 0.400</title></rect>
+<text x="117.1" y="224.8" text-anchor="middle" font-size="9" fill="#374151">0.400</text>
+<rect x="146.3" y="177.2" width="45.9" height="154.8" fill="#dc2626"><title>V2 | multi_patient_alias: 0.600</title></rect>
+<text x="169.3" y="173.2" text-anchor="middle" font-size="9" fill="#374151">0.600</text>
+<rect x="198.5" y="74.0" width="45.9" height="258.0" fill="#16a34a"><title>V3 | multi_patient_alias: 1.000</title></rect>
+<text x="221.5" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="172.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 172.4 348.0)">multi_patient_alias</text>
+<rect x="294.9" y="239.1" width="45.9" height="92.9" fill="#2563eb"><title>V1 | mixed_formats: 0.360</title></rect>
+<text x="317.9" y="235.1" text-anchor="middle" font-size="9" fill="#374151">0.360</text>
+<rect x="347.1" y="177.2" width="45.9" height="154.8" fill="#dc2626"><title>V2 | mixed_formats: 0.600</title></rect>
+<text x="370.1" y="173.2" text-anchor="middle" font-size="9" fill="#374151">0.600</text>
+<rect x="399.3" y="74.0" width="45.9" height="258.0" fill="#16a34a"><title>V3 | mixed_formats: 1.000</title></rect>
+<text x="422.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="373.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 373.2 348.0)">mixed_formats</text>
+<rect x="495.7" y="274.7" width="45.9" height="57.3" fill="#2563eb"><title>V1 | structured_records: 0.222</title></rect>
+<text x="518.7" y="270.7" text-anchor="middle" font-size="9" fill="#374151">0.222</text>
+<rect x="547.9" y="207.8" width="45.9" height="124.2" fill="#dc2626"><title>V2 | structured_records: 0.481</title></rect>
+<text x="570.9" y="203.8" text-anchor="middle" font-size="9" fill="#374151">0.481</text>
+<rect x="600.1" y="74.0" width="45.9" height="258.0" fill="#16a34a"><title>V3 | structured_records: 1.000</title></rect>
+<text x="623.1" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="574.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 574.0 348.0)">structured_records</text>
+<rect x="696.5" y="145.7" width="45.9" height="186.3" fill="#2563eb"><title>V1 | unexpected_contexts: 0.722</title></rect>
+<text x="719.5" y="141.7" text-anchor="middle" font-size="9" fill="#374151">0.722</text>
+<rect x="748.7" y="74.0" width="45.9" height="258.0" fill="#dc2626"><title>V2 | unexpected_contexts: 1.000</title></rect>
+<text x="771.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="800.9" y="74.0" width="45.9" height="258.0" fill="#16a34a"><title>V3 | unexpected_contexts: 1.000</title></rect>
+<text x="823.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="774.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 774.8 348.0)">unexpected_contexts</text>
+<rect x="897.3" y="267.5" width="45.9" height="64.5" fill="#2563eb"><title>V1 | narrative_unlabeled: 0.250</title></rect>
+<text x="920.3" y="263.5" text-anchor="middle" font-size="9" fill="#374151">0.250</text>
+<rect x="949.5" y="74.0" width="45.9" height="258.0" fill="#dc2626"><title>V2 | narrative_unlabeled: 1.000</title></rect>
+<text x="972.5" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="1001.7" y="74.0" width="45.9" height="258.0" fill="#16a34a"><title>V3 | narrative_unlabeled: 1.000</title></rect>
+<text x="1024.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="975.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 975.6 348.0)">narrative_unlabeled</text>
+</svg>

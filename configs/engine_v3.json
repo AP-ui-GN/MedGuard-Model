@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "detector": {
+    "backend": "lite_v3",
+    "allow_threshold": 0.30,
+    "block_threshold": 0.70,
+    "max_chars": 200000
+  },
+  "phi": {
+    "enabled": true,
+    "redact_by_default": true,
+    "types": ["MRN", "DOB", "PHONE", "EMAIL", "INSURANCE_ID", "SSN", "ADDRESS", "NAME", "IP_ADDRESS", "URL", "AGE_OVER_89"]
+  },
+  "enforcement": {
+    "fail_closed": true,
+    "flag_requires_review": true
+  },
+  "restore": {
+    "allowed_destinations": []
+  },
+  "logging": {
+    "path": null,
+    "max_events_in_memory": 200
+  },
+  "context_gate": {
+    "enabled": true,
+    "path": null
+  },
+  "calibration": {
+    "enabled": true,
+    "path": null
+  }
+}

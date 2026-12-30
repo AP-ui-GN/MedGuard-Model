@@ -414,6 +414,10 @@ class MedGuardEngine:
         }
         if redacted_text is not None and not phi_enabled:
             report["redacted_text"] = None
+        # V3 detectors attach a full stage-by-stage trace; V1/V2 detectors do not.
+        diagnostics = getattr(fused, "diagnostics", None)
+        if isinstance(diagnostics, dict):
+            report["components"]["detector_diagnostics"] = diagnostics
         self._log(report)
         return report
 

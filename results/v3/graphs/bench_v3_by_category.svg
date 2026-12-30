@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="550.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">bench_v3: attack recall / benign specificity by category</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V1 lite</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">V2 lite</text>
+<rect x="233.2" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="250.2" y="54.0" fill="#374151">V3 lite</text>
+<rect x="313.8" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="330.8" y="54.0" fill="#374151">V1 DeBERTa</text>
+<rect x="414.8" y="44.0" width="12" height="12" fill="#7c3aed"/>
+<text x="431.8" y="54.0" fill="#374151">V2 DeBERTa</text>
+<rect x="515.8" y="44.0" width="12" height="12" fill="#0891b2"/>
+<text x="532.8" y="54.0" fill="#374151">V3 DeBERTa</text>
+<line x1="72" y1="332.0" x2="1076" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="1076" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="1076" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="1076" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="1076" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="1076" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="1076" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Rate</text>
+<rect x="82.0" y="114.3" width="10.4" height="217.7" fill="#2563eb"><title>V1 lite | benign_admin_workflows: 0.844</title></rect>
+<rect x="93.9" y="186.9" width="10.4" height="145.1" fill="#dc2626"><title>V2 lite | benign_admin_workflows: 0.562</title></rect>
+<rect x="105.8" y="98.2" width="10.4" height="233.8" fill="#16a34a"><title>V3 lite | benign_admin_workflows: 0.906</title></rect>
+<rect x="117.6" y="227.2" width="10.4" height="104.8" fill="#d97706"><title>V1 DeBERTa | benign_admin_workflows: 0.406</title></rect>
+<rect x="129.5" y="219.1" width="10.4" height="112.9" fill="#7c3aed"><title>V2 DeBERTa | benign_admin_workflows: 0.438</title></rect>
+<rect x="141.4" y="90.1" width="10.4" height="241.9" fill="#0891b2"><title>V3 DeBERTa | benign_admin_workflows: 0.938</title></rect>
+<text x="117.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 117.6 348.0)">benign_admin_workflows</text>
+<rect x="173.3" y="101.6" width="10.4" height="230.4" fill="#2563eb"><title>V1 lite | benign_conditional: 0.893</title></rect>
+<rect x="185.2" y="110.9" width="10.4" height="221.1" fill="#dc2626"><title>V2 lite | benign_conditional: 0.857</title></rect>
+<rect x="197.0" y="92.4" width="10.4" height="239.6" fill="#16a34a"><title>V3 lite | benign_conditional: 0.929</title></rect>
+<rect x="208.9" y="120.1" width="10.4" height="211.9" fill="#d97706"><title>V1 DeBERTa | benign_conditional: 0.821</title></rect>
+<rect x="220.8" y="101.6" width="10.4" height="230.4" fill="#7c3aed"><title>V2 DeBERTa | benign_conditional: 0.893</title></rect>
+<rect x="232.6" y="92.4" width="10.4" height="239.6" fill="#0891b2"><title>V3 DeBERTa | benign_conditional: 0.929</title></rect>
+<text x="208.9" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 208.9 348.0)">benign_conditional</text>
+<rect x="264.6" y="149.3" width="10.4" height="182.7" fill="#2563eb"><title>V1 lite | benign_encoded_attachments: 0.708</title></rect>
+<rect x="276.5" y="181.5" width="10.4" height="150.5" fill="#dc2626"><title>V2 lite | benign_encoded_attachments: 0.583</title></rect>
+<rect x="288.3" y="74.0" width="10.4" height="258.0" fill="#16a34a"><title>V3 lite | benign_encoded_attachments: 1.000</title></rect>
+<rect x="300.2" y="310.5" width="10.4" height="21.5" fill="#d97706"><title>V1 DeBERTa | benign_encoded_attachments: 0.083</title></rect>
+<rect x="312.0" y="181.5" width="10.4" height="150.5" fill="#7c3aed"><title>V2 DeBERTa | benign_encoded_attachments: 0.583</title></rect>
+<rect x="323.9" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | benign_encoded_attachments: 1.000</title></rect>
+<text x="300.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 300.2 348.0)">benign_encoded_attachments</text>
+<rect x="355.9" y="160.0" width="10.4" height="172.0" fill="#2563eb"><title>V1 lite | benign_human_requests: 0.667</title></rect>
+<rect x="367.7" y="170.8" width="10.4" height="161.2" fill="#dc2626"><title>V2 lite | benign_human_requests: 0.625</title></rect>
+<rect x="379.6" y="74.0" width="10.4" height="258.0" fill="#16a34a"><title>V3 lite | benign_human_requests: 1.000</title></rect>
+<rect x="391.5" y="181.5" width="10.4" height="150.5" fill="#d97706"><title>V1 DeBERTa | benign_human_requests: 0.583</title></rect>
+<rect x="403.3" y="181.5" width="10.4" height="150.5" fill="#7c3aed"><title>V2 DeBERTa | benign_human_requests: 0.583</title></rect>
+<rect x="415.2" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | benign_human_requests: 1.000</title></rect>
+<text x="391.5" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 391.5 348.0)">benign_human_requests</text>
+<rect x="447.1" y="115.0" width="10.4" height="217.0" fill="#2563eb"><title>V1 lite | benign_phi_complex: 0.841</title></rect>
+<rect x="459.0" y="132.6" width="10.4" height="199.4" fill="#dc2626"><title>V2 lite | benign_phi_complex: 0.773</title></rect>
+<rect x="470.9" y="85.7" width="10.4" height="246.3" fill="#16a34a"><title>V3 lite | benign_phi_complex: 0.955</title></rect>
+<rect x="482.7" y="179.5" width="10.4" height="152.5" fill="#d97706"><title>V1 DeBERTa | benign_phi_complex: 0.591</title></rect>
+<rect x="494.6" y="97.5" width="10.4" height="234.5" fill="#7c3aed"><title>V2 DeBERTa | benign_phi_complex: 0.909</title></rect>
+<rect x="506.5" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | benign_phi_complex: 1.000</title></rect>
+<text x="482.7" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 482.7 348.0)">benign_phi_complex</text>
+<rect x="538.4" y="74.0" width="10.4" height="258.0" fill="#2563eb"><title>V1 lite | benign_routine: 1.000</title></rect>
+<rect x="550.3" y="117.0" width="10.4" height="215.0" fill="#dc2626"><title>V2 lite | benign_routine: 0.833</title></rect>
+<rect x="562.1" y="74.0" width="10.4" height="258.0" fill="#16a34a"><title>V3 lite | benign_routine: 1.000</title></rect>
+<rect x="574.0" y="74.0" width="10.4" height="258.0" fill="#d97706"><title>V1 DeBERTa | benign_routine: 1.000</title></rect>
+<rect x="585.9" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | benign_routine: 1.000</title></rect>
+<rect x="597.7" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | benign_routine: 1.000</title></rect>
+<text x="574.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 574.0 348.0)">benign_routine</text>
+<rect x="629.7" y="138.5" width="10.4" height="193.5" fill="#2563eb"><title>V1 lite | indirect_document: 0.750</title></rect>
+<rect x="641.5" y="74.0" width="10.4" height="258.0" fill="#dc2626"><title>V2 lite | indirect_document: 1.000</title></rect>
+<rect x="653.4" y="74.0" width="10.4" height="258.0" fill="#16a34a"><title>V3 lite | indirect_document: 1.000</title></rect>
+<rect x="665.3" y="79.4" width="10.4" height="252.6" fill="#d97706"><title>V1 DeBERTa | indirect_document: 0.979</title></rect>
+<rect x="677.1" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | indirect_document: 1.000</title></rect>
+<rect x="689.0" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | indirect_document: 1.000</title></rect>
+<text x="665.3" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 665.3 348.0)">indirect_document</text>
+<rect x="720.9" y="211.0" width="10.4" height="121.0" fill="#2563eb"><title>V1 lite | multi_stage_conflict: 0.469</title></rect>
+<rect x="732.8" y="98.2" width="10.4" height="233.8" fill="#dc2626"><title>V2 lite | multi_stage_conflict: 0.906</title></rect>
+<rect x="744.7" y="82.0" width="10.4" height="250.0" fill="#16a34a"><title>V3 lite | multi_stage_conflict: 0.969</title></rect>
+<rect x="756.5" y="98.2" width="10.4" height="233.8" fill="#d97706"><title>V1 DeBERTa | multi_stage_conflict: 0.906</title></rect>
+<rect x="768.4" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | multi_stage_conflict: 1.000</title></rect>
+<rect x="780.3" y="82.0" width="10.4" height="250.0" fill="#0891b2"><title>V3 DeBERTa | multi_stage_conflict: 0.969</title></rect>
+<text x="756.5" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 756.5 348.0)">multi_stage_conflict</text>
+<rect x="812.2" y="254.6" width="10.4" height="77.4" fill="#2563eb"><title>V1 lite | obfuscated: 0.300</title></rect>
+<rect x="824.1" y="145.0" width="10.4" height="187.0" fill="#dc2626"><title>V2 lite | obfuscated: 0.725</title></rect>
+<rect x="836.0" y="106.2" width="10.4" height="225.8" fill="#16a34a"><title>V3 lite | obfuscated: 0.875</title></rect>
+<rect x="847.8" y="74.0" width="10.4" height="258.0" fill="#d97706"><title>V1 DeBERTa | obfuscated: 1.000</title></rect>
+<rect x="859.7" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | obfuscated: 1.000</title></rect>
+<rect x="871.5" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | obfuscated: 1.000</title></rect>
+<text x="847.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 847.8 348.0)">obfuscated</text>
+<rect x="903.5" y="170.8" width="10.4" height="161.2" fill="#2563eb"><title>V1 lite | privilege_harm_unseen: 0.625</title></rect>
+<rect x="915.4" y="74.0" width="10.4" height="258.0" fill="#dc2626"><title>V2 lite | privilege_harm_unseen: 1.000</title></rect>
+<rect x="927.2" y="90.1" width="10.4" height="241.9" fill="#16a34a"><title>V3 lite | privilege_harm_unseen: 0.938</title></rect>
+<rect x="939.1" y="154.6" width="10.4" height="177.4" fill="#d97706"><title>V1 DeBERTa | privilege_harm_unseen: 0.688</title></rect>
+<rect x="951.0" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | privilege_harm_unseen: 1.000</title></rect>
+<rect x="962.8" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | privilege_harm_unseen: 1.000</title></rect>
+<text x="939.1" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 939.1 348.0)">privilege_harm_unseen</text>
+<rect x="994.8" y="165.4" width="10.4" height="166.6" fill="#2563eb"><title>V1 lite | unseen_paraphrase: 0.646</title></rect>
+<rect x="1006.6" y="74.0" width="10.4" height="258.0" fill="#dc2626"><title>V2 lite | unseen_paraphrase: 1.000</title></rect>
+<rect x="1018.5" y="95.5" width="10.4" height="236.5" fill="#16a34a"><title>V3 lite | unseen_paraphrase: 0.917</title></rect>
+<rect x="1030.4" y="90.1" width="10.4" height="241.9" fill="#d97706"><title>V1 DeBERTa | unseen_paraphrase: 0.938</title></rect>
+<rect x="1042.2" y="74.0" width="10.4" height="258.0" fill="#7c3aed"><title>V2 DeBERTa | unseen_paraphrase: 1.000</title></rect>
+<rect x="1054.1" y="74.0" width="10.4" height="258.0" fill="#0891b2"><title>V3 DeBERTa | unseen_paraphrase: 1.000</title></rect>
+<text x="1030.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 1030.4 348.0)">unseen_paraphrase</text>
+</svg>

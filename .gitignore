@@ -39,6 +39,11 @@ models/medguard-v2-deberta/
 models/medguard-v2-deberta-seed43/
 checkpoints/
 
-# Keep the small configs copied into configs/medguard-v4/ and configs/medguard-v2-deberta/
+# V3 large model weights (distributed as the GitHub release asset weights-v3;
+# configs/medguard-v3-security-deberta/ holds the small config, tokenizer and metadata files)
+models/medguard-v3-security-deberta/
+
+# Keep the small configs copied into configs/medguard-v4/, configs/medguard-v2-deberta/ and configs/medguard-v3-security-deberta/
 !configs/medguard-v4/
 !configs/medguard-v2-deberta/
+!configs/medguard-v3-security-deberta/

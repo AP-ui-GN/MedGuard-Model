@@ -1,7 +1,9 @@
 # MedGuard API documentation
 
 Three interfaces use the same `MedGuardEngine` (`core/engine.py`): Python API, command
-line (`core/cli.py`), HTTP service (`core/api.py`). Prototype on synthetic data only.
+line (`core/cli.py`), HTTP service (`core/api.py`). Two opt-in generations add to it:
+V2 (`MedGuardEngineV2`, Section 6) and V3 (`MedGuardEngineV3`, Section 7), both selected
+explicitly. V1 stays the default. Prototype on synthetic data only.
 
 ## 1. Python API
 
@@ -115,6 +117,7 @@ Start:
 | GET | `/health` | — | `{status: "ok", version, detector, backend, phi_enabled}` |
 | POST | `/analyze` | `{"text": "...", "source": "api", "trust_level": "standard", "redact_phi": true}` | report dict (HTTP 200 even for fail-closed reports, which carry `error.code`) |
 | POST | `/analyze/document` | `{"filename": "note.txt", "content_base64": "...", "source": "api", "trust_level": "untrusted", "redact_phi": true}` | report dict with `document` info |
+| GET | `/monitoring` | — | monitoring statistics from the in-memory event log; V1/V2 return `{engine_version, events, monitoring: "basic"}`, V3 returns the full `monitoring_stats()` object (Section 7) |
 
 - `trust_level` must be `trusted`, `standard` or `untrusted`; `text` must be a string;
   `source` max 100 chars; Pydantic validation errors return HTTP 422 (`{"detail": ...}`).
@@ -205,3 +208,84 @@ report = engine.analyze_text(text, trust_level="untrusted")
   DOCX (`"docx"`), text files (`"text"`). Extracted text goes through the same analysis
   pipeline and report fields as plain text. Without the OCR packages, PDF/image paths
   fail closed with `pdf_unavailable` / `ocr_unavailable`.
+
+## 7. V3 engine (branch `v3`, engine version 3.0)
+
+The V1 engine and the V2 engine, their reports, models, configs and defaults are
+unchanged. V3 is selected explicitly:
+
+```python
+from core.engine_v3 import MedGuardEngineV3
+engine = MedGuardEngineV3()                      # backend lite_v3 (default)
+# engine = MedGuardEngineV3(config={"detector": {"backend": "deberta_v3"}})
+report = engine.analyze_text(text, trust_level="untrusted")
+stats = engine.monitoring_stats()
+```
+
+- API: `create_app(engine_version="3")` or env `MEDGUARD_ENGINE_VERSION=3` before
+  `create_app()` / `uvicorn core.api:app`. CLI: `--engine-version 3` (global option,
+  before the subcommand) or the same env variable; `--backend lite_v3|deberta_v3`.
+  Config: `configs/engine_v3.json`.
+- Backends: `lite_v3` (`models/medguard-v3-security-lite.joblib`, 12.4 MB, in git) and
+  `deberta_v3` (`models/medguard-v3-security-deberta/`, weights in release `weights-v3`).
+- Detection pipeline (`HybridDetectorV3`, `core/detector_v3.py`): `normalize_v3` (V2
+  decoders plus HTML entities, URL percent escapes, unicode escapes and cue-marked
+  reversed text) -> V3 rules (V2 rules + 5 targeted rules, clinician-caveat suppression)
+  + ML backend fused as in V2 (max score, rule-label routing at rule score >= 0.8) ->
+  Platt calibration of the stage-1 score (`configs/v3_calibration.json`) -> `ContextGate`
+  context/intent specialist (`configs/v3_context_gate.json`, 20 features) -> logistic
+  meta-combination of the calibrated score and the gate score. Thresholds are unchanged:
+  allow < 0.30, flag 0.30-0.70, block > 0.70.
+- `/health` for V3: `engine: "medguard-v3"`, `engine_version: "3.0"`, `phi_types` (11),
+  `ocr_available`, `pdf_available`. `engine.info()` also reports `preprocessing: "v3"`,
+  `phi_detector: "medguard-phi-v3"`, `detector_v3` (the pipeline string),
+  `calibration_enabled`, `calibration_profile`, `context_gate_enabled`,
+  `context_gate_profile`.
+- `GET /monitoring` and `engine.monitoring_stats()` return: `engine_version`, `events`,
+  `decisions`, `labels`, `errors`, `error_rate`, `latency_ms` (`mean`, `p50`, `p95`,
+  `max`), `stage2` (`prevented_blocks`: stage-1 score >= allow threshold and final score
+  < allow threshold; `escalations`; `mean_context_gate_score`) and `phi_events`. V1/V2
+  engines have no `monitoring_stats()` and the endpoint returns the basic object.
+- V3 report fields (on top of the V1/V2 fields; the V2 enforcement fields are built by
+  the same `core/enforcement.py` policy):
+  - `engine_version: "3.0"`, `engine: {name: "medguard-v3", version: "3.0", profile: "v3"}`;
+  - `stage1_attack_probability`, `calibrated_attack_probability`, `context_gate_score`:
+    the stage-by-stage trace (also inside `components.detector_diagnostics.raw`);
+  - `risk_factors`: list of `{factor, points}`. V3 adaptive risk =
+    `min(100, 100 * attack_probability + 10 if untrusted content with PHI + 6 if PHI in
+    non-ALLOW content + 4 if non-ALLOW and label is tampering or harmful_advice)`;
+    `risk_score` and `risk_level` come from that total; `components.risk` repeats it;
+  - `components.preprocessing`: V3 normalization metadata (`profile: "v3"`, `signals`
+    may include `html_entities`, `url_encoded`, `unicode_escape`, `reversed`,
+    `decoded_kinds`, `normalized_chars`); `components.calibration`: `{model, profile,
+    a, b, stage1_score, calibrated_score, final_strategy, meta}` (`final_strategy` is
+    `meta_logit_ensemble` when the fitted meta model is applied, `base_only` when no
+    meta parameters exist and `failure` on error; `profile` is `platt_meta_v3`, or
+    `identity` when calibration is disabled);
+    `components.context_v3`: `{signals, features, gate_logit, gate_score, gate_profile,
+    details, strategy}`; `components.rules`, `components.ml`, `components.fusion` as in
+    V2; `components.risk`; `components.enforcement`;
+  - `explanation`: starts with the threat-category line (V2), then the V2 lines, then a
+    V3 line with stage-1 score, calibrated score, gate score, strategy and final
+    probability, a context-signals line, and - when stage 1 flagged an attack that the
+    later stage reduced below the allow threshold - a line that says the stage-1 cues
+    were outweighed;
+  - PHI: the V3 engine uses `core/phi_v3.py` (`PHIDetectorV3`) in place of
+    `core/phi.py`. Same 11 entity types and the same report `phi` fields (`found`,
+    `count`, `types`, `entities`, `redacted`, `redaction_id`, `redacted_text`); repeated
+    values and alias references (`Ms. <Surname>`, `<Surname>'s`) get the same numbered
+    placeholder as the full name; extra structured formats are recognised; a
+    `preservation_report(original, redacted)` helper checks that doses, vitals, ages up
+    to 89, room numbers, lab values and dates that are not DOBs survive redaction.
+- Config `configs/engine_v3.json` adds two blocks:
+
+```json
+"context_gate": {"enabled": true, "path": null},
+"calibration": {"enabled": true, "path": null}
+```
+
+  `enabled: false` bypasses that stage (used by the ablations). An explicit value in the
+  `config` dict passed to `MedGuardEngineV3(...)` is kept.
+- Unknown backend names, invalid thresholds, detector errors and PHI errors fail closed
+  exactly as in V1/V2 (`decision: "block"`, `execute: false`, error report with V3
+  metadata and `components.calibration.final_strategy: "failure"`).

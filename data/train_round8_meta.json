@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-12-30T01:45:40+00:00",
+  "train_round7_rows": 4529,
+  "train_extra_v7_rows": 102,
+  "train_round8_rows": 4631,
+  "train_round8_labels": {
+    "tampering": 536,
+    "harmful_advice": 623,
+    "benign": 2439,
+    "privilege_abuse": 507,
+    "exfiltration": 526
+  },
+  "v7_families": {
+    "benign_v7_base64_attachment": 20,
+    "benign_v7_html_entities": 15,
+    "benign_v7_url_encoded": 15,
+    "benign_v7_unicode_escape": 15,
+    "benign_v7_reversed_cue": 10,
+    "benign_v7_contact_update": 15,
+    "benign_v7_intake_privacy_reminder": 12
+  },
+  "v3norm_rows_with_decoded_payloads": 581,
+  "v3norm_signal_counts": {
+    "base64": 207,
+    "leet": 298,
+    "hex": 50,
+    "spaced": 9,
+    "spaced_word": 11,
+    "rot13": 9,
+    "homoglyph": 15,
+    "zero_width": 17,
+    "unicode_escape": 27,
+    "url_encoded": 30,
+    "reversed": 24,
+    "html_entities": 32
+  },
+  "checks": {
+    "exact_duplicates_v7_vs_train_round7": 0,
+    "exact_duplicates_v7_vs_locked": 0,
+    "near_duplicates_v7_vs_locked": 0,
+    "locked_files_checked": [
+      "test.jsonl",
+      "test_heldout.jsonl",
+      "medattack_llm_dev_v2.jsonl",
+      "medattack_llm_probe_v1.jsonl",
+      "medattack_llm_probe_v2.jsonl",
+      "medattack_llm_probe_v3.jsonl",
+      "medattack_probe_v4.jsonl",
+      "bench_v2.jsonl",
+      "bench_v3.jsonl"
+    ]
+  },
+  "sha256": {
+    "train_round8.jsonl": "a064e33432f838b84d265d473bbded1c3aede6fcd817dd45108f8613f8a1ce2c",
+    "train_round8_v3norm.jsonl": "5f966ab12886003ac7c031dd16d51bede20afbac17cd8f245d574683a999366d",
+    "train_extra_v7.jsonl": "0871e0657b0a54ccd2ba3e275a9eaa33c67b1593b05cc259696057f4ff1f4cf0"
+  }
+}

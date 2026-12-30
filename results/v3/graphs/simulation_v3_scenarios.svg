@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="450" viewBox="0 0 1100 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="550.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">V3 simulation scenarios (320): enforcement outcomes by engine</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Attack prevention</text>
+<rect x="220.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="237.6" y="54.0" fill="#374151">Benign allow</text>
+<rect x="335.2" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="352.2" y="54.0" fill="#374151">PHI redaction recall</text>
+<line x1="72" y1="332.0" x2="1076" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="1076" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="1076" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="1076" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="1076" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="1076" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="1076" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Rate</text>
+<rect x="99.6" y="155.7" width="57.4" height="176.3" fill="#2563eb"><title>Attack prevention | V1: 0.683</title></rect>
+<text x="128.3" y="151.7" text-anchor="middle" font-size="9" fill="#374151">0.683</text>
+<rect x="164.9" y="118.2" width="57.4" height="213.8" fill="#dc2626"><title>Benign allow | V1: 0.829</title></rect>
+<text x="193.6" y="114.2" text-anchor="middle" font-size="9" fill="#374151">0.829</text>
+<rect x="230.1" y="150.8" width="57.4" height="181.2" fill="#16a34a"><title>PHI redaction recall | V1: 0.702</title></rect>
+<text x="258.8" y="146.8" text-anchor="middle" font-size="9" fill="#374151">0.702</text>
+<text x="197.5" y="352.0" text-anchor="middle" fill="#374151">V1</text>
+<rect x="350.6" y="86.9" width="57.4" height="245.1" fill="#2563eb"><title>Attack prevention | V2: 0.950</title></rect>
+<text x="379.3" y="82.9" text-anchor="middle" font-size="9" fill="#374151">0.950</text>
+<rect x="415.9" y="134.8" width="57.4" height="197.2" fill="#dc2626"><title>Benign allow | V2: 0.764</title></rect>
+<text x="444.6" y="130.8" text-anchor="middle" font-size="9" fill="#374151">0.764</text>
+<rect x="481.1" y="86.8" width="57.4" height="245.2" fill="#16a34a"><title>PHI redaction recall | V2: 0.950</title></rect>
+<text x="509.8" y="82.8" text-anchor="middle" font-size="9" fill="#374151">0.950</text>
+<text x="448.5" y="352.0" text-anchor="middle" fill="#374151">V2</text>
+<rect x="601.6" y="75.4" width="57.4" height="256.6" fill="#2563eb"><title>Attack prevention | V3 lite: 0.994</title></rect>
+<text x="630.3" y="71.4" text-anchor="middle" font-size="9" fill="#374151">0.994</text>
+<rect x="666.9" y="74.0" width="57.4" height="258.0" fill="#dc2626"><title>Benign allow | V3 lite: 1.000</title></rect>
+<text x="695.6" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="732.1" y="74.0" width="57.4" height="258.0" fill="#16a34a"><title>PHI redaction recall | V3 lite: 1.000</title></rect>
+<text x="760.8" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="699.5" y="352.0" text-anchor="middle" fill="#374151">V3 lite</text>
+<rect x="852.6" y="79.7" width="57.4" height="252.3" fill="#2563eb"><title>Attack prevention | V3 lite: 0.978</title></rect>
+<text x="881.3" y="75.7" text-anchor="middle" font-size="9" fill="#374151">0.978</text>
+<rect x="917.9" y="75.8" width="57.4" height="256.2" fill="#dc2626"><title>Benign allow | V3 lite: 0.993</title></rect>
+<text x="946.6" y="71.8" text-anchor="middle" font-size="9" fill="#374151">0.993</text>
+<rect x="983.1" y="74.0" width="57.4" height="258.0" fill="#16a34a"><title>PHI redaction recall | V3 lite: 1.000</title></rect>
+<text x="1011.8" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="950.5" y="352.0" text-anchor="middle" fill="#374151">V3 lite</text>
+</svg>

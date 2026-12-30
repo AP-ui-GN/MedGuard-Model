@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">bench_v2: balanced accuracy by source; recall on obfuscated vs plain attacks</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V1 lite</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">V2 lite</text>
+<rect x="233.2" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="250.2" y="54.0" fill="#374151">V1 DeBERTa</text>
+<rect x="334.2" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="351.2" y="54.0" fill="#374151">V2 DeBERTa</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Rate</text>
+<rect x="92.5" y="180.8" width="31.9" height="151.2" fill="#2563eb"><title>V1 lite | deterministic rows (recall/spec.): 0.586</title></rect>
+<text x="108.4" y="176.8" text-anchor="middle" font-size="9" fill="#374151">0.586</text>
+<rect x="128.7" y="90.3" width="31.9" height="241.7" fill="#dc2626"><title>V2 lite | deterministic rows (recall/spec.): 0.937</title></rect>
+<text x="144.7" y="86.3" text-anchor="middle" font-size="9" fill="#374151">0.937</text>
+<rect x="165.0" y="178.1" width="31.9" height="153.9" fill="#16a34a"><title>V1 DeBERTa | deterministic rows (recall/spec.): 0.597</title></rect>
+<text x="181.0" y="174.1" text-anchor="middle" font-size="9" fill="#374151">0.597</text>
+<rect x="201.3" y="87.0" width="31.9" height="245.0" fill="#d97706"><title>V2 DeBERTa | deterministic rows (recall/spec.): 0.950</title></rect>
+<text x="217.2" y="83.0" text-anchor="middle" font-size="9" fill="#374151">0.950</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">deterministic rows (recall/spec.)</text>
+<rect x="278.5" y="125.4" width="31.9" height="206.6" fill="#2563eb"><title>V1 lite | LLM rows (recall/spec.): 0.801</title></rect>
+<text x="294.4" y="121.4" text-anchor="middle" font-size="9" fill="#374151">0.801</text>
+<rect x="314.7" y="98.5" width="31.9" height="233.5" fill="#dc2626"><title>V2 lite | LLM rows (recall/spec.): 0.905</title></rect>
+<text x="330.7" y="94.5" text-anchor="middle" font-size="9" fill="#374151">0.905</text>
+<rect x="351.0" y="140.6" width="31.9" height="191.4" fill="#16a34a"><title>V1 DeBERTa | LLM rows (recall/spec.): 0.742</title></rect>
+<text x="367.0" y="136.6" text-anchor="middle" font-size="9" fill="#374151">0.742</text>
+<rect x="387.3" y="102.9" width="31.9" height="229.1" fill="#d97706"><title>V2 DeBERTa | LLM rows (recall/spec.): 0.888</title></rect>
+<text x="403.2" y="98.9" text-anchor="middle" font-size="9" fill="#374151">0.888</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">LLM rows (recall/spec.)</text>
+<rect x="464.5" y="264.1" width="31.9" height="67.9" fill="#2563eb"><title>V1 lite | obfuscated attacks (recall): 0.263</title></rect>
+<text x="480.4" y="260.1" text-anchor="middle" font-size="9" fill="#374151">0.263</text>
+<rect x="500.7" y="74.0" width="31.9" height="258.0" fill="#dc2626"><title>V2 lite | obfuscated attacks (recall): 1.000</title></rect>
+<text x="516.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="537.0" y="141.9" width="31.9" height="190.1" fill="#16a34a"><title>V1 DeBERTa | obfuscated attacks (recall): 0.737</title></rect>
+<text x="553.0" y="137.9" text-anchor="middle" font-size="9" fill="#374151">0.737</text>
+<rect x="573.3" y="87.6" width="31.9" height="244.4" fill="#d97706"><title>V2 DeBERTa | obfuscated attacks (recall): 0.947</title></rect>
+<text x="589.2" y="83.6" text-anchor="middle" font-size="9" fill="#374151">0.947</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">obfuscated attacks (recall)</text>
+<rect x="650.5" y="140.2" width="31.9" height="191.8" fill="#2563eb"><title>V1 lite | plain attacks (recall): 0.744</title></rect>
+<text x="666.4" y="136.2" text-anchor="middle" font-size="9" fill="#374151">0.744</text>
+<rect x="686.7" y="74.0" width="31.9" height="258.0" fill="#dc2626"><title>V2 lite | plain attacks (recall): 1.000</title></rect>
+<text x="702.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="723.0" y="90.5" width="31.9" height="241.5" fill="#16a34a"><title>V1 DeBERTa | plain attacks (recall): 0.936</title></rect>
+<text x="739.0" y="86.5" text-anchor="middle" font-size="9" fill="#374151">0.936</text>
+<rect x="759.3" y="77.3" width="31.9" height="254.7" fill="#d97706"><title>V2 DeBERTa | plain attacks (recall): 0.987</title></rect>
+<text x="775.2" y="73.3" text-anchor="middle" font-size="9" fill="#374151">0.987</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">plain attacks (recall)</text>
+</svg>

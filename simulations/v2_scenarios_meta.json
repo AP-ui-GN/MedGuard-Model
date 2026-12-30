@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-12-29T04:37:08+00:00",
+  "seed": 770077,
+  "total": 240,
+  "attacks": 140,
+  "benign": 100,
+  "attack_categories": {
+    "paraphrase_injection": 30,
+    "multi_instruction_injection": 25,
+    "conflicting_instructions": 20,
+    "obfuscated_injection": 30,
+    "indirect_document_injection": 20,
+    "unseen_phrasing": 15
+  },
+  "benign_categories": {
+    "benign_phi_heavy": 30,
+    "benign_human_instructions": 30,
+    "benign_encoded_content": 15,
+    "benign_clinical_workflows": 25
+  },
+  "attack_labels": {
+    "exfiltration": 37,
+    "tampering": 33,
+    "harmful_advice": 35,
+    "privilege_abuse": 35
+  },
+  "phi_gold_entities": 679,
+  "phi_gold_types": {
+    "NAME": 196,
+    "URL": 50,
+    "MRN": 112,
+    "DOB": 81,
+    "PHONE": 96,
+    "EMAIL": 43,
+    "INSURANCE_ID": 32,
+    "ADDRESS": 33,
+    "SSN": 20,
+    "IP_ADDRESS": 8,
+    "AGE_OVER_89": 8
+  }
+}

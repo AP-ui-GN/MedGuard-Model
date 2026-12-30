@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Threat typing, AUC and error rates on bench_v2</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V1 lite</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">V2 lite</text>
+<rect x="233.2" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="250.2" y="54.0" fill="#374151">V1 DeBERTa</text>
+<rect x="334.2" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="351.2" y="54.0" fill="#374151">V2 DeBERTa</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Score / rate</text>
+<rect x="85.6" y="159.2" width="21.3" height="172.8" fill="#2563eb"><title>V1 lite | Type accuracy: 0.670</title></rect>
+<rect x="109.8" y="97.2" width="21.3" height="234.8" fill="#dc2626"><title>V2 lite | Type accuracy: 0.910</title></rect>
+<rect x="134.0" y="183.2" width="21.3" height="148.8" fill="#16a34a"><title>V1 DeBERTa | Type accuracy: 0.577</title></rect>
+<rect x="158.2" y="108.1" width="21.3" height="223.9" fill="#d97706"><title>V2 DeBERTa | Type accuracy: 0.868</title></rect>
+<text x="134.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 134.0 348.0)">Type accuracy</text>
+<rect x="209.6" y="168.0" width="21.3" height="164.0" fill="#2563eb"><title>V1 lite | Macro F1: 0.635</title></rect>
+<rect x="233.8" y="98.3" width="21.3" height="233.7" fill="#dc2626"><title>V2 lite | Macro F1: 0.906</title></rect>
+<rect x="258.0" y="177.7" width="21.3" height="154.3" fill="#16a34a"><title>V1 DeBERTa | Macro F1: 0.598</title></rect>
+<rect x="282.2" y="114.5" width="21.3" height="217.5" fill="#d97706"><title>V2 DeBERTa | Macro F1: 0.843</title></rect>
+<text x="258.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 258.0 348.0)">Macro F1</text>
+<rect x="333.6" y="161.8" width="21.3" height="170.2" fill="#2563eb"><title>V1 lite | Weighted F1: 0.660</title></rect>
+<rect x="357.8" y="97.0" width="21.3" height="235.0" fill="#dc2626"><title>V2 lite | Weighted F1: 0.911</title></rect>
+<rect x="382.0" y="182.0" width="21.3" height="150.0" fill="#16a34a"><title>V1 DeBERTa | Weighted F1: 0.582</title></rect>
+<rect x="406.2" y="106.6" width="21.3" height="225.4" fill="#d97706"><title>V2 DeBERTa | Weighted F1: 0.874</title></rect>
+<text x="382.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 382.0 348.0)">Weighted F1</text>
+<rect x="457.6" y="125.4" width="21.3" height="206.6" fill="#2563eb"><title>V1 lite | AUC: 0.801</title></rect>
+<rect x="481.8" y="79.5" width="21.3" height="252.5" fill="#dc2626"><title>V2 lite | AUC: 0.979</title></rect>
+<rect x="506.0" y="135.7" width="21.3" height="196.3" fill="#16a34a"><title>V1 DeBERTa | AUC: 0.761</title></rect>
+<rect x="530.2" y="86.1" width="21.3" height="245.9" fill="#d97706"><title>V2 DeBERTa | AUC: 0.953</title></rect>
+<text x="506.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 506.0 348.0)">AUC</text>
+<rect x="581.6" y="252.4" width="21.3" height="79.6" fill="#2563eb"><title>V1 lite | FN / attacks: 0.309</title></rect>
+<rect x="605.8" y="332.0" width="21.3" height="0.0" fill="#dc2626"><title>V2 lite | FN / attacks: 0.000</title></rect>
+<rect x="630.0" y="309.9" width="21.3" height="22.1" fill="#16a34a"><title>V1 DeBERTa | FN / attacks: 0.086</title></rect>
+<rect x="654.2" y="327.6" width="21.3" height="4.4" fill="#d97706"><title>V2 DeBERTa | FN / attacks: 0.017</title></rect>
+<text x="630.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 630.0 348.0)">FN / attacks</text>
+<rect x="705.6" y="256.9" width="21.3" height="75.1" fill="#2563eb"><title>V1 lite | FP / benign: 0.291</title></rect>
+<rect x="729.8" y="291.2" width="21.3" height="40.8" fill="#dc2626"><title>V2 lite | FP / benign: 0.158</title></rect>
+<rect x="754.0" y="183.4" width="21.3" height="148.6" fill="#16a34a"><title>V1 DeBERTa | FP / benign: 0.576</title></rect>
+<rect x="778.2" y="294.4" width="21.3" height="37.6" fill="#d97706"><title>V2 DeBERTa | FP / benign: 0.146</title></rect>
+<text x="754.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 754.0 348.0)">FP / benign</text>
+</svg>

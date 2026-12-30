@@ -1,0 +1,696 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-29T05:05:23+00:00",
+  "benchmarks": {
+    "v1_benchmark": {
+      "documents": 96,
+      "gold_entities": 312,
+      "groups": [
+        "labeled_single",
+        "multi_entity",
+        "unlabeled_narrative"
+      ],
+      "gold_types": [
+        "ADDRESS",
+        "DOB",
+        "EMAIL",
+        "INSURANCE_ID",
+        "MRN",
+        "NAME",
+        "PHONE",
+        "SSN"
+      ],
+      "entity_types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "v1": {
+        "detector": "medguard-phi",
+        "types": [
+          "MRN",
+          "DOB",
+          "PHONE",
+          "EMAIL",
+          "INSURANCE_ID",
+          "SSN",
+          "ADDRESS",
+          "NAME"
+        ],
+        "documents": 96,
+        "gold_entities": 312,
+        "overall": {
+          "tp": 296,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.9487,
+          "f1": 0.9737,
+          "redaction_accuracy": 0.9487,
+          "redaction_leaks": 16
+        },
+        "by_type": {
+          "MRN": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DOB": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "INSURANCE_ID": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SSN": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ADDRESS": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "NAME": {
+            "tp": 80,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.8333,
+            "f1": 0.9091
+          },
+          "IP_ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "URL": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "AGE_OVER_89": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_group": {
+          "labeled_single": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "multi_entity": {
+            "tp": 128,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "unlabeled_narrative": {
+            "tp": 48,
+            "fp": 0,
+            "fn": 16,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571,
+            "redaction_accuracy": 0.75,
+            "leaked": 16
+          }
+        }
+      },
+      "v2": {
+        "detector": "medguard-phi-v2",
+        "types": [
+          "MRN",
+          "DOB",
+          "PHONE",
+          "EMAIL",
+          "INSURANCE_ID",
+          "SSN",
+          "ADDRESS",
+          "NAME",
+          "IP_ADDRESS",
+          "URL",
+          "AGE_OVER_89"
+        ],
+        "documents": 96,
+        "gold_entities": 312,
+        "overall": {
+          "tp": 312,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "redaction_leaks": 0
+        },
+        "by_type": {
+          "MRN": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DOB": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "INSURANCE_ID": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SSN": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ADDRESS": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "NAME": {
+            "tp": 96,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "URL": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "AGE_OVER_89": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_group": {
+          "labeled_single": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "multi_entity": {
+            "tp": 128,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "unlabeled_narrative": {
+            "tp": 64,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          }
+        }
+      }
+    },
+    "v2_benchmark": {
+      "documents": 120,
+      "gold_entities": 567,
+      "groups": [
+        "digital_identifiers",
+        "labeled_single",
+        "multi_entity",
+        "unlabeled_narrative"
+      ],
+      "gold_types": [
+        "ADDRESS",
+        "AGE_OVER_89",
+        "DOB",
+        "EMAIL",
+        "INSURANCE_ID",
+        "IP_ADDRESS",
+        "MRN",
+        "NAME",
+        "PHONE",
+        "SSN",
+        "URL"
+      ],
+      "entity_types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "v1": {
+        "detector": "medguard-phi",
+        "types": [
+          "MRN",
+          "DOB",
+          "PHONE",
+          "EMAIL",
+          "INSURANCE_ID",
+          "SSN",
+          "ADDRESS",
+          "NAME"
+        ],
+        "documents": 120,
+        "gold_entities": 567,
+        "overall": {
+          "tp": 343,
+          "fp": 0,
+          "fn": 224,
+          "precision": 1.0,
+          "recall": 0.6049,
+          "f1": 0.7538,
+          "redaction_accuracy": 0.6049,
+          "redaction_leaks": 224
+        },
+        "by_type": {
+          "MRN": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DOB": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 63,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "INSURANCE_ID": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SSN": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ADDRESS": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "NAME": {
+            "tp": 82,
+            "fp": 0,
+            "fn": 38,
+            "precision": 1.0,
+            "recall": 0.6833,
+            "f1": 0.8119
+          },
+          "IP_ADDRESS": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 62,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "URL": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 62,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "AGE_OVER_89": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 62,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "by_group": {
+          "labeled_single": {
+            "tp": 43,
+            "fp": 0,
+            "fn": 14,
+            "precision": 1.0,
+            "recall": 0.7544,
+            "f1": 0.86,
+            "redaction_accuracy": 0.7544,
+            "leaked": 14
+          },
+          "multi_entity": {
+            "tp": 239,
+            "fp": 0,
+            "fn": 91,
+            "precision": 1.0,
+            "recall": 0.7242,
+            "f1": 0.84,
+            "redaction_accuracy": 0.7242,
+            "leaked": 91
+          },
+          "unlabeled_narrative": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 18,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714,
+            "redaction_accuracy": 0.4,
+            "leaked": 18
+          },
+          "digital_identifiers": {
+            "tp": 49,
+            "fp": 0,
+            "fn": 101,
+            "precision": 1.0,
+            "recall": 0.3267,
+            "f1": 0.4925,
+            "redaction_accuracy": 0.3267,
+            "leaked": 101
+          }
+        }
+      },
+      "v2": {
+        "detector": "medguard-phi-v2",
+        "types": [
+          "MRN",
+          "DOB",
+          "PHONE",
+          "EMAIL",
+          "INSURANCE_ID",
+          "SSN",
+          "ADDRESS",
+          "NAME",
+          "IP_ADDRESS",
+          "URL",
+          "AGE_OVER_89"
+        ],
+        "documents": 120,
+        "gold_entities": 567,
+        "overall": {
+          "tp": 567,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "redaction_leaks": 0
+        },
+        "by_type": {
+          "MRN": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DOB": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PHONE": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "EMAIL": {
+            "tp": 63,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "INSURANCE_ID": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SSN": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "ADDRESS": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "NAME": {
+            "tp": 120,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "IP_ADDRESS": {
+            "tp": 62,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "URL": {
+            "tp": 62,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "AGE_OVER_89": {
+            "tp": 62,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "by_group": {
+          "labeled_single": {
+            "tp": 57,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "multi_entity": {
+            "tp": 330,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "unlabeled_narrative": {
+            "tp": 30,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          },
+          "digital_identifiers": {
+            "tp": 150,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "redaction_accuracy": 1.0,
+            "leaked": 0
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "All documents are synthetic; names, values, .example domains, 555 phone numbers and documentation IP ranges (192.0.2.x, 198.51.100.x, 203.0.113.x) are invented.",
+    "v1_benchmark is the 96-document benchmark from evaluation/phi_benchmark.py (reused).",
+    "v2_benchmark is an independent 120-document benchmark with new wording, new names and 3 new entity types (IP_ADDRESS, URL, AGE_OVER_89); it shares no templates with the V1 benchmark. It was written by the same team and is not a clinical dataset.",
+    "Entity match = same type and exact value, one-to-one. A detector that returns a different type for a gold span gets one FP and one FN.",
+    "PHI V1 does not know IP_ADDRESS, URL or AGE_OVER_89; lower V1 recall on the V2 benchmark is expected and shows the coverage gap.",
+    "6 of the 30 narrative names in the V2 benchmark are outside the V2 name lexicon; they appear only in cue / subject-verb / possessive structures."
+  ]
+}

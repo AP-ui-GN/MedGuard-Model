@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="450" viewBox="0 0 1050 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="525.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">PHI detection and redaction: V1 vs V2 detector</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V1 PHI detector</text>
+<rect x="207.0" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="224.0" y="54.0" fill="#374151">V2 PHI detector</text>
+<line x1="72" y1="332.0" x2="1026" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="1026" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="1026" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="1026" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="1026" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="1026" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="1026" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Score</text>
+<rect x="93.0" y="87.2" width="65.5" height="244.8" fill="#2563eb"><title>V1 PHI detector | V1 PHI benchmark recall: 0.949</title></rect>
+<text x="125.7" y="83.2" text-anchor="middle" font-size="9" fill="#374151">0.949</text>
+<rect x="167.4" y="74.0" width="65.5" height="258.0" fill="#dc2626"><title>V2 PHI detector | V1 PHI benchmark recall: 1.000</title></rect>
+<text x="200.1" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="167.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 167.4 348.0)">V1 PHI benchmark recall</text>
+<rect x="283.8" y="80.8" width="65.5" height="251.2" fill="#2563eb"><title>V1 PHI detector | V1 PHI benchmark F1: 0.974</title></rect>
+<text x="316.5" y="76.8" text-anchor="middle" font-size="9" fill="#374151">0.974</text>
+<rect x="358.2" y="74.0" width="65.5" height="258.0" fill="#dc2626"><title>V2 PHI detector | V1 PHI benchmark F1: 1.000</title></rect>
+<text x="390.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="358.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 358.2 348.0)">V1 PHI benchmark F1</text>
+<rect x="474.6" y="175.9" width="65.5" height="156.1" fill="#2563eb"><title>V1 PHI detector | V2 PHI benchmark recall: 0.605</title></rect>
+<text x="507.3" y="171.9" text-anchor="middle" font-size="9" fill="#374151">0.605</text>
+<rect x="549.0" y="74.0" width="65.5" height="258.0" fill="#dc2626"><title>V2 PHI detector | V2 PHI benchmark recall: 1.000</title></rect>
+<text x="581.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="549.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 549.0 348.0)">V2 PHI benchmark recall</text>
+<rect x="665.4" y="137.5" width="65.5" height="194.5" fill="#2563eb"><title>V1 PHI detector | V2 PHI benchmark F1: 0.754</title></rect>
+<text x="698.1" y="133.5" text-anchor="middle" font-size="9" fill="#374151">0.754</text>
+<rect x="739.8" y="74.0" width="65.5" height="258.0" fill="#dc2626"><title>V2 PHI detector | V2 PHI benchmark F1: 1.000</title></rect>
+<text x="772.5" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="739.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 739.8 348.0)">V2 PHI benchmark F1</text>
+<rect x="930.6" y="74.0" width="65.5" height="258.0" fill="#dc2626"><title>V2 PHI detector | V2 PHI benchmark precision: 1.000</title></rect>
+<text x="963.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="930.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 930.6 348.0)">V2 PHI benchmark precision</text>
+</svg>

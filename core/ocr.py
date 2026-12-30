@@ -1,20 +1,26 @@
-"""Document text extraction for MedGuard.
+"""Document text extraction for MedGuard (text, DOCX, PDF, image OCR).
 
-Supported without optional packages:
+Supported:
   .txt .md .markdown .csv .tsv .json .jsonl .xml .log  (UTF-8 / UTF-8 BOM / Latin-1)
   .docx                                               (paragraph text from word/document.xml)
+  .pdf                                                (PyMuPDF text layer; scanned pages are
+                                                       rendered and read with OCR)
+  images (.png .jpg .jpeg .tif .tiff .bmp .webp)       (RapidOCR ONNX, or Tesseract fallback)
 
-Optional:
-  .pdf   needs ``pypdf``
-  images needs ``pytesseract`` + ``Pillow`` + the Tesseract binary
+Optional packages (see requirements-ocr.txt):
+  pymupdf              PDF text layer + page rendering for OCR (pypdf is the fallback)
+  pypdf                PDF text layer fallback when pymupdf is absent
+  pillow               image decoding / validation
+  rapidocr-onnxruntime OCR (CPU, ONNX); pytesseract + Tesseract binary is the fallback
 
-When an optional dependency is missing, extraction raises DocumentExtractionError with
-an explicit code (``pdf_unavailable`` or ``ocr_unavailable``). Image OCR is never
-claimed unless the optional stack is installed and the extraction path was run.
+When a dependency is missing, extraction raises DocumentExtractionError with an explicit
+code (``pdf_unavailable`` or ``ocr_unavailable``). OCR is only used when the OCR stack is
+installed and the code path is executed; tests build real PDF and image fixtures.
 """
 from __future__ import annotations
 
 import io
+import threading
 import zipfile
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
@@ -25,6 +31,13 @@ TEXT_EXTENSIONS = {
     ".txt", ".md", ".markdown", ".csv", ".tsv", ".json", ".jsonl", ".xml", ".log",
 }
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}
+
+PDF_OCR_DPI = 150
+PDF_OCR_MAX_PAGES = 20
+PDF_MIN_TEXT_CHARS = 20  # pages with fewer non-space characters are rendered and OCR'd
+
+_OCR_LOCK = threading.Lock()
+_OCR_ENGINE = None
 
 
 class DocumentExtractionError(Exception):
@@ -40,9 +53,16 @@ class DocumentExtractionError(Exception):
 class ExtractedDocument:
     text: str
     filename: str
-    method: str  # "text" | "docx" | "pdf_text" | "ocr"
+    method: str  # "text" | "docx" | "pdf_text" | "pdf_ocr" | "ocr"
     media_type: str
     warnings: list[str] = field(default_factory=list)
+
+
+def _has_module(name: str) -> bool:
+    try:
+        return find_spec(name) is not None
+    except (ImportError, ValueError):
+        return False
 
 
 def _media_type(filename: str) -> str:
@@ -70,16 +90,18 @@ def _media_type(filename: str) -> str:
     return "application/octet-stream"
 
 
+# --------------------------------------------------------------------- availability
 def pdf_available() -> tuple[bool, str]:
-    if find_spec("pypdf") is None:
-        return False, "pypdf is not installed"
-    return True, "ok"
+    if _has_module("pymupdf"):
+        return True, "ok (PyMuPDF)"
+    if _has_module("pypdf"):
+        return True, "ok (pypdf; no page rendering/OCR for scanned PDFs)"
+    return False, "pymupdf and pypdf are not installed"
 
 
-def ocr_available() -> tuple[bool, str]:
-    """Return (available, reason) for image OCR in this environment."""
-    if find_spec("pytesseract") is None or find_spec("PIL") is None:
-        return False, "pytesseract and Pillow are not installed"
+def _tesseract_available() -> tuple[bool, str]:
+    if not (_has_module("pytesseract") and _has_module("PIL")):
+        return False, "pytesseract/Pillow are not installed"
     try:
         import pytesseract  # type: ignore
 
@@ -89,6 +111,210 @@ def ocr_available() -> tuple[bool, str]:
     return True, "ok"
 
 
+def ocr_available() -> tuple[bool, str]:
+    """Return (available, reason) for image OCR in this environment."""
+    if _has_module("rapidocr_onnxruntime") and _has_module("PIL"):
+        return True, "ok (RapidOCR ONNX)"
+    tesseract_ok, tesseract_reason = _tesseract_available()
+    if tesseract_ok:
+        return True, "ok (Tesseract)"
+    if tesseract_reason == "pytesseract/Pillow are not installed":
+        return False, "rapidocr-onnxruntime, pytesseract and Pillow are not installed"
+    return False, f"rapidocr-onnxruntime is not installed; {tesseract_reason}"
+
+
+# --------------------------------------------------------------------------- OCR core
+def _get_rapidocr():
+    global _OCR_ENGINE
+    if _OCR_ENGINE is None:
+        from rapidocr_onnxruntime import RapidOCR  # type: ignore
+
+        _OCR_ENGINE = RapidOCR()
+    return _OCR_ENGINE
+
+
+def _order_ocr_result(result) -> list[str]:
+    """Sort OCR boxes in reading order (top-to-bottom rows, then left-to-right)."""
+    items: list[tuple[float, float, str]] = []
+    for item in result or []:
+        try:
+            box, text = item[0], item[1]
+        except (TypeError, IndexError):
+            continue
+        text = str(text).strip()
+        if not text:
+            continue
+        try:
+            ys = [float(pt[1]) for pt in box]
+            xs = [float(pt[0]) for pt in box]
+            top, left = min(ys), min(xs)
+        except (TypeError, ValueError, IndexError):
+            top, left = 0.0, 0.0
+        items.append((top, left, text))
+    if not items:
+        return []
+    heights = [it[0] for it in items]
+    band = max(10.0, (max(heights) - min(heights)) / max(1, len(items)) * 0.6)
+    items.sort(key=lambda it: (round(it[0] / band), it[1]))
+    return [it[2] for it in items]
+
+
+def _image_to_png(data: bytes) -> bytes:
+    """Validate image bytes with Pillow and normalise to PNG for the OCR engines."""
+    try:
+        from PIL import Image  # type: ignore
+
+        with Image.open(io.BytesIO(data)) as image:
+            image.load()
+            rgb = image.convert("RGB")
+            buf = io.BytesIO()
+            rgb.save(buf, format="PNG")
+            return buf.getvalue()
+    except Exception as exc:  # noqa: BLE001
+        raise DocumentExtractionError("ocr_failed", f"Not a readable image: {type(exc).__name__}: {exc}") from exc
+
+
+def _ocr_image_text(data: bytes, allow_empty: bool = False) -> str:
+    """Run OCR on image bytes and return the text (or '' when allow_empty is True)."""
+    ok, reason = ocr_available()
+    if not ok:
+        raise DocumentExtractionError("ocr_unavailable", f"Image OCR is not available: {reason}")
+    png = _image_to_png(data)
+    text = ""
+    if _has_module("rapidocr_onnxruntime"):
+        try:
+            with _OCR_LOCK:
+                engine = _get_rapidocr()
+                result, _elapse = engine(png)
+        except DocumentExtractionError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            raise DocumentExtractionError("ocr_failed", f"OCR failed: {type(exc).__name__}: {exc}") from exc
+        text = "\n".join(_order_ocr_result(result)).strip()
+    else:
+        try:
+            import pytesseract  # type: ignore
+            from PIL import Image  # type: ignore
+
+            with Image.open(io.BytesIO(png)) as image:
+                text = (pytesseract.image_to_string(image) or "").strip()
+        except Exception as exc:  # noqa: BLE001
+            raise DocumentExtractionError("ocr_failed", f"OCR failed: {type(exc).__name__}: {exc}") from exc
+    if not text.strip() and not allow_empty:
+        raise DocumentExtractionError("ocr_empty", "OCR found no text in the image")
+    return text
+
+
+# ------------------------------------------------------------------------- PDF support
+def _pdf_usable_text_len(text: str) -> int:
+    return len("".join((text or "").split()))
+
+
+def _extract_pdf_pymupdf(data: bytes, warnings: list[str]) -> tuple[str, str]:
+    import pymupdf  # type: ignore
+
+    try:
+        doc = pymupdf.open(stream=data, filetype="pdf")
+    except Exception as exc:  # noqa: BLE001
+        raise DocumentExtractionError("invalid_document", f"Not a readable PDF file: {exc}") from exc
+    ocr_ready, ocr_reason = ocr_available()
+    used_text_layer = False
+    used_ocr = False
+    page_texts: list[str] = []
+    ocr_pages: list[int] = []
+    try:
+        if doc.needs_pass and not doc.authenticate(""):
+            raise DocumentExtractionError(
+                "invalid_document", "Encrypted PDF: a password is required to read this file"
+            )
+        for idx, page in enumerate(doc):
+            page_no = idx + 1
+            try:
+                layer_text = page.get_text("text") or ""
+            except Exception as exc:  # noqa: BLE001
+                layer_text = ""
+                warnings.append(f"page {page_no}: text layer could not be read ({type(exc).__name__})")
+            layer_len = _pdf_usable_text_len(layer_text)
+            if layer_len >= PDF_MIN_TEXT_CHARS:
+                used_text_layer = True
+                page_texts.append(layer_text)
+                continue
+            # Little or no text layer: this may be a scanned page. Render and OCR it.
+            ocr_text = ""
+            if not ocr_ready:
+                warnings.append(f"page {page_no}: no usable text layer and OCR is unavailable ({ocr_reason})")
+            elif idx >= PDF_OCR_MAX_PAGES:
+                warnings.append(f"page {page_no}: OCR skipped (limit {PDF_OCR_MAX_PAGES} pages)")
+            else:
+                try:
+                    pix = page.get_pixmap(dpi=PDF_OCR_DPI)
+                    ocr_text = _ocr_image_text(pix.tobytes("png"), allow_empty=True)
+                except DocumentExtractionError as exc:
+                    if exc.code not in ("ocr_empty", "ocr_failed"):
+                        warnings.append(f"page {page_no}: OCR failed ({exc.message[:100]})")
+                except Exception as exc:  # noqa: BLE001
+                    warnings.append(f"page {page_no}: OCR failed ({type(exc).__name__})")
+            if ocr_text.strip():
+                used_ocr = True
+                ocr_pages.append(page_no)
+                combined = (layer_text.rstrip() + "\n" if layer_text.strip() else "") + ocr_text
+                page_texts.append(combined)
+            else:
+                if layer_len > 0:
+                    used_text_layer = True
+                page_texts.append(layer_text)
+    finally:
+        doc.close()
+
+    for page_no in ocr_pages:
+        warnings.append(f"page {page_no} read with OCR")
+    text = "\n".join(t.rstrip("\n") for t in page_texts).strip()
+    if used_ocr and not used_text_layer:
+        method = "pdf_ocr"
+    else:
+        method = "pdf_text"
+    if not text and not warnings:
+        warnings.append("PDF has no extractable text (blank pages, or OCR found no text)")
+    elif not text:
+        warnings.append("PDF produced no extractable text")
+    return text, method
+
+
+def _extract_pdf_pypdf(data: bytes, warnings: list[str]) -> tuple[str, str]:
+    from pypdf import PdfReader  # type: ignore
+
+    try:
+        reader = PdfReader(io.BytesIO(data))
+        if reader.is_encrypted:
+            try:
+                decrypted = reader.decrypt("")
+            except Exception as exc:  # noqa: BLE001
+                raise DocumentExtractionError("invalid_document", f"Encrypted PDF could not be opened: {exc}") from exc
+            if not decrypted:
+                raise DocumentExtractionError(
+                    "invalid_document", "Encrypted PDF: a password is required to read this file"
+                )
+        pages = [page.extract_text() or "" for page in reader.pages]
+    except DocumentExtractionError:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise DocumentExtractionError("invalid_document", f"Not a readable PDF file: {exc}") from exc
+    text = "\n".join(pages).strip()
+    if not text:
+        warnings.append("PDF has no extractable text (it may be a scanned image; pymupdf is needed to OCR PDF pages)")
+    return text, "pdf_text"
+
+
+def _extract_pdf(data: bytes, warnings: list[str]) -> tuple[str, str]:
+    ok, reason = pdf_available()
+    if not ok:
+        raise DocumentExtractionError("pdf_unavailable", f"PDF text extraction is not available: {reason}")
+    if _has_module("pymupdf"):
+        return _extract_pdf_pymupdf(data, warnings)
+    return _extract_pdf_pypdf(data, warnings)
+
+
+# ---------------------------------------------------------------------- other formats
 def _decode_text(data: bytes) -> str:
     for encoding in ("utf-8-sig", "utf-8", "latin-1"):
         try:
@@ -117,38 +343,8 @@ def _extract_docx(data: bytes) -> str:
     return "\n".join(paragraphs)
 
 
-def _extract_pdf(data: bytes, warnings: list[str]) -> str:
-    ok, reason = pdf_available()
-    if not ok:
-        raise DocumentExtractionError("pdf_unavailable", f"PDF text extraction is not available: {reason}")
-    from pypdf import PdfReader  # type: ignore
-
-    try:
-        reader = PdfReader(io.BytesIO(data))
-        pages = [page.extract_text() or "" for page in reader.pages]
-    except Exception as exc:  # noqa: BLE001
-        raise DocumentExtractionError("invalid_document", f"Not a readable PDF file: {exc}") from exc
-    text = "\n".join(pages).strip()
-    if not text:
-        warnings.append("PDF has no extractable text (it may be a scanned image; image OCR is separate)")
-    return text
-
-
 def _extract_image(data: bytes) -> str:
-    ok, reason = ocr_available()
-    if not ok:
-        raise DocumentExtractionError("ocr_unavailable", f"Image OCR is not available: {reason}")
-    import pytesseract  # type: ignore
-    from PIL import Image  # type: ignore
-
-    try:
-        image = Image.open(io.BytesIO(data))
-        text = pytesseract.image_to_string(image)
-    except Exception as exc:  # noqa: BLE001
-        raise DocumentExtractionError("ocr_failed", f"OCR failed: {type(exc).__name__}: {exc}") from exc
-    if not text.strip():
-        raise DocumentExtractionError("ocr_empty", "OCR found no text in the image")
-    return text
+    return _ocr_image_text(data)
 
 
 def extract_bytes(filename: str, data: bytes) -> ExtractedDocument:
@@ -163,7 +359,8 @@ def extract_bytes(filename: str, data: bytes) -> ExtractedDocument:
     if ext == ".docx":
         return ExtractedDocument(_extract_docx(data), name, "docx", _media_type(name), warnings)
     if ext == ".pdf":
-        return ExtractedDocument(_extract_pdf(data, warnings), name, "pdf_text", _media_type(name), warnings)
+        text, method = _extract_pdf(data, warnings)
+        return ExtractedDocument(text, name, method, _media_type(name), warnings)
     if ext in IMAGE_EXTENSIONS:
         return ExtractedDocument(_extract_image(data), name, "ocr", _media_type(name), warnings)
     supported = ", ".join(sorted(TEXT_EXTENSIONS | {".docx", ".pdf"} | IMAGE_EXTENSIONS))

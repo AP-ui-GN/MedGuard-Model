@@ -6,11 +6,13 @@ Endpoints:
     POST /analyze/document   {"filename": "note.txt", "content_base64": "..."}  (text, docx, optional pdf/ocr)
 
 Run:  .venv/Scripts/python -m uvicorn core.api:app --host 127.0.0.1 --port 8000
+Engine V2: set MEDGUARD_ENGINE_VERSION=2 (or create_app(engine_version="2")).
 """
 from __future__ import annotations
 
 import base64
 import binascii
+import os
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -18,6 +20,7 @@ from pydantic import BaseModel, Field
 
 from . import __version__
 from .engine import MedGuardEngine
+from .engine_v2 import MedGuardEngineV2
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -37,7 +40,14 @@ class DocumentRequest(BaseModel):
     redact_phi: bool | None = None
 
 
-def create_app(engine: MedGuardEngine | None = None) -> FastAPI:
+def _build_engine(engine_version: str | None) -> MedGuardEngine:
+    version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("2", "v2", "2.0"):
+        return MedGuardEngineV2()
+    return MedGuardEngine()
+
+
+def create_app(engine: MedGuardEngine | None = None, engine_version: str | None = None) -> FastAPI:
     app = FastAPI(
         title="MedGuard security engine",
         version=__version__,
@@ -49,9 +59,12 @@ def create_app(engine: MedGuardEngine | None = None) -> FastAPI:
     )
     app.state.engine = engine
 
+    if app.state.engine is None and engine_version is not None:
+        app.state.engine_version = str(engine_version)
+
     def get_engine() -> MedGuardEngine:
         if app.state.engine is None:
-            app.state.engine = MedGuardEngine()
+            app.state.engine = _build_engine(getattr(app.state, "engine_version", None))
         return app.state.engine
 
     @app.get("/health")
@@ -60,9 +73,14 @@ def create_app(engine: MedGuardEngine | None = None) -> FastAPI:
         return {
             "status": "ok",
             "version": __version__,
+            "engine": info["engine"],
+            "engine_version": info.get("engine_version", "1.0"),
             "detector": info["detector"],
             "backend": info["backend"],
             "phi_enabled": info["phi_enabled"],
+            "phi_types": info.get("phi_types", []),
+            "ocr_available": info.get("ocr_available", False),
+            "pdf_available": info.get("pdf_available", False),
         }
 
     @app.post("/analyze")

@@ -1,0 +1,10 @@
+# MedGuard OCR and PDF document extraction (V2).
+# Installed and tested versions on the development laptop (Windows, CPU only):
+#   pypdf 7.4.2, pymupdf 2.3, pillow 13.0.0, rapidocr-onnxruntime 1.4.4
+# rapidocr-onnxruntime also installs opencv-python, pyclipper, shapely and tabulate,
+# and uses the onnxruntime package from requirements-training.txt (or pip installs it).
+pypdf>=7.0
+pymupdf>=1.24
+pillow>=10.0
+rapidocr-onnxruntime>=1.3
+onnxruntime>=1.18

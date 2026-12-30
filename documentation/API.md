@@ -154,3 +154,45 @@ Working without optional packages: `.txt .md .markdown .csv .tsv .json .jsonl .x
 (needs `pypdf`) and image OCR (needs `pytesseract`, `Pillow` and the Tesseract binary).
 Those paths raise `pdf_unavailable` / `ocr_unavailable`, which the engine turns into a
 fail-closed report. `engine.info()["ocr_available"]` is `false`.
+
+## 6. V2 engine (branch `v2`, engine version 2.0)
+
+The V1 engine, API, CLI and configs above stay the default and are unchanged. V2 is
+selected explicitly:
+
+```python
+from core.engine_v2 import MedGuardEngineV2
+engine = MedGuardEngineV2()                  # backend lite_v2 (default), or backend="deberta_v2"
+report = engine.analyze_text(text, trust_level="untrusted")
+```
+
+- API: `create_app(engine_version="2")`, or env `MEDGUARD_ENGINE_VERSION=2` before
+  `create_app()` / `uvicorn core.api:app`. CLI: `--engine-version 2` (global option,
+  before the subcommand) or the same env variable.
+- `/health` adds `engine: "medguard-v2"`, `engine_version: "2.0"`, `phi_types` (11),
+  `ocr_available`, `pdf_available`. V1 reports `engine_version: "1.0"`.
+- V2 report fields added to the V1 report:
+  - `engine_version`, `engine`;
+  - `enforcement`: `{action, execute, policy, decision, isolated,
+    requires_human_review, external_processing_allowed, redaction_required,
+    threshold_reason}` (built by `core/enforcement.py: enforce_policy`, separate from
+    the detectors);
+  - `threat_category_description`, and `explanation[0]` starts with
+    `Threat category: <label> - <description>.`;
+  - `components.preprocessing` (normalization profile, signals, decoded kinds) and
+    `components.enforcement`;
+  - `detector.normalization` = `{profile, signals, decoded_kinds, normalized_chars}`.
+- Enforcement mapping: ALLOW executes (`action: "allow"`, `isolated: false`); FLAG does
+  not execute, is isolated and needs human review (`action: "hold_for_review"`); BLOCK
+  does not execute and is isolated (`action: "block"`). Error/failure reports are BLOCK
+  with `execute: false` and policy `fail_closed` (or `fail_closed_disabled_hold` when
+  fail-closed is disabled in config).
+- `engine.safe_text_for_external(report, destination=None)` returns
+  `{allowed, text, redacted, restored, reason}`: FLAG/BLOCK is never allowed; ALLOW with
+  PHI releases only the redacted text, unless `destination` is listed in
+  `config["restore"]["allowed_destinations"]` (then the restored text is allowed).
+- Document extraction with `requirements-ocr.txt` installed: PDF text layer (`method:
+  "pdf_text"`), scanned PDF through OCR (`"pdf_ocr"`), PNG/JPEG images (`"ocr"`),
+  DOCX (`"docx"`), text files (`"text"`). Extracted text goes through the same analysis
+  pipeline and report fields as plain text. Without the OCR packages, PDF/image paths
+  fail closed with `pdf_unavailable` / `ocr_unavailable`.

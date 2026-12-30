@@ -10,15 +10,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 from . import __version__
 from .engine import MedGuardEngine, load_config
+from .engine_v2 import MedGuardEngineV2
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="medguard", description="MedGuard security engine CLI")
     parser.add_argument("--config", default=None, help="path to an engine JSON config")
+    parser.add_argument("--engine-version", choices=["1", "2"], default=None,
+                        help="engine profile: 1 (V1 default) or 2 (V2; env MEDGUARD_ENGINE_VERSION)")
     parser.add_argument("--version", action="version", version=f"medguard {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -38,10 +42,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    cfg = load_config(args.config) if args.config else load_config()
+    version = args.engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")
+    use_v2 = str(version).strip().lower() in ("2", "v2", "2.0")
+    if args.config:
+        cfg = load_config(args.config)
+    else:
+        cfg = load_config() if not use_v2 else None
     if getattr(args, "backend", None):
+        if cfg is None:
+            cfg = load_config()
         cfg["detector"]["backend"] = args.backend
-    engine = MedGuardEngine(config=cfg)
+    engine = MedGuardEngineV2(config=cfg) if use_v2 else MedGuardEngine(config=cfg)
 
     if args.command == "info":
         print(json.dumps(engine.info(), indent=2))

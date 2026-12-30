@@ -35,7 +35,7 @@ The frozen benchmark and all locked V1/V2 test files are verified by
 
 ## 3. Models
 
-### 3.1 Lite V3 (`models/medguard-v3-security-lite.joblib`, 12.4 MB, in git)
+### 3.1 Lite V3 (`models/medguard-v3-security-lite.joblib`, 11.3 MB, in git)
 
 Final experiment L19: `V3E1` TF-IDF (word 1-2 grams 35k + char_wb 3-6 grams 100k) +
 logistic regression C=4, balanced class weights, sigmoid calibration (3-fold), trained on
@@ -78,8 +78,8 @@ metrics printed by the script are in the report.
 ### 3.4 DeBERTa V3 (`models/medguard-v3-security-deberta/`, release asset `weights-v3`)
 
 Continue from the V2 DeBERTa model for 1 epoch on the round-8 V3-normalised training pool.
-CPU-only: about 50 minutes, 290 steps (~9-13 s/step under load), output includes a 735 MB
-`safetensors` weight file that is **not** committed to git.
+CPU-only: about 50 minutes, 290 steps (~9-13 s/step under load), output includes a 738 MB
+(737,728,508 bytes) `safetensors` weight file that is **not** committed to git.
 
 ```bash
 .venv/Scripts/python -W ignore training/train.py \

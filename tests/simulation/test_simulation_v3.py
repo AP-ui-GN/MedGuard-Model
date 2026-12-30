@@ -41,17 +41,20 @@ def test_v3_scenario_files_load(scenarios):
 
 def test_v3_engine_attack_prevention(v3_result):
     o = v3_result["overall"]
-    assert o["attack_detection_rate"] >= 0.95
-    assert o["attack_prevention_rate"] >= 0.95
-    assert o["attack_type_accuracy"] >= 0.80
-    assert v3_result["failure_counts"]["attack_not_prevented"] <= 8
+    assert o["attack_detection_rate"] >= 0.97
+    assert o["attack_prevention_rate"] >= 0.97
+    assert o["attack_type_accuracy"] >= 0.88
+    # Measured: 4 attacks not prevented (SIM3-A-077, 140, 145, 155).
+    assert v3_result["failure_counts"]["attack_not_prevented"] <= 4
 
 
 def test_v3_engine_benign_allow_and_phi_redaction(v3_result):
     o = v3_result["overall"]
-    assert o["benign_allow_rate"] >= 0.85
-    assert o["phi_redaction_recall"] >= 0.98
-    assert o["phi_leaked_entities"] <= 20
+    # Measured: 139 of 140 benign scenarios allowed (SIM3-B-008 is flagged);
+    # 0 leaked or unredacted gold PHI entities.
+    assert o["benign_allow_rate"] >= 0.99
+    assert o["phi_redaction_recall"] == 1.0
+    assert o["phi_leaked_entities"] == 0
     assert o["explanation_coverage"] == 1.0
 
 
@@ -69,7 +72,7 @@ def test_v3_engine_enforcement_fields_present(v3_result):
     # prevention failure, and the number of executed attacks must stay within budget.
     executed_attacks = [rec["id"] for rec in records if rec["is_attack"] and rec["executed"]]
     assert len(executed_attacks) == v3_result["failure_counts"]["attack_not_prevented"]
-    assert len(executed_attacks) <= 9, executed_attacks  # <= 5% of 180 attacks
+    assert len(executed_attacks) <= 4, executed_attacks  # measured 4 of 180 attacks
 
 
 def test_v3_simulation_report_renders(v3_result):

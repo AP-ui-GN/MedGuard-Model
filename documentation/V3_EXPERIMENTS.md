@@ -122,7 +122,7 @@ short-form augmentation rows. The round-8 grid (`training/experiments.md` L16-L2
 | L20 | same | 8 | 4,631 | 0.9660 | 0.9706 | 0.0833 | 0.0667 | 0.0833 | 13.91 | tied on val; larger C, not selected |
 | L21 | word(1,3)+char(3,6) 45k/100k | 6 | 4,631 | 0.9498 | 0.9564 | 0.1250 | 0.0800 | 0.0833 | 14.04 | rejected |
 
-L19 (`models/medguard-v3-security-lite.joblib`, 12.4 MB, in git): validation TP 142 /
+L19 (`models/medguard-v3-security-lite.joblib`, 11.3 MB, in git): validation TP 142 /
 FP 10 / FN 0 / TN 110; per label: benign F1 0.9565, exfiltration 1.0000, tampering
 0.9783, harmful_advice 0.9184, privilege_abuse 1.0000 (recall 1.0 for all four attack
 labels); fit 33.8 s. The v7 rows did not change val F1 and improved the short-dev FPR
@@ -461,21 +461,23 @@ See Section 8 of [V3_TECHNICAL_REPORT.md](V3_TECHNICAL_REPORT.md) and
 6. **Indirect tampering in a footnote** (`SIM3-A-077`) is not detected by rules; the
    stage-1 ML score 0.4966 is then reduced by the calibration stage. Not fixed.
 7. **Wrong types on multi-stage conflicts (lite) and structured exfiltration
-   (DeBERTa).** 13 of 18 lite wrong-type rows in the simulation are
+   (DeBERTa).** 8 of 18 lite wrong-type rows in the simulation are
    multi_stage_conflict rows; DeBERTa's 5 exfiltration->privilege_abuse errors on
    bench_v3 share structured `processor_comment` placement.
 8. **Reversed text and other encodings need a cue.** Reversed obfuscation is decoded only
    with `read this backwards`-style cues; other hidden text stays undecoded. New
    encodings (multi-layer, images, other languages) are not handled.
 9. **DeBERTa V3 trails lite_v3 on `bench_v2`** (F1 0.9538 vs 1.0; 27 errors vs 4) and
-   makes 1 FN + 11 wrong-type errors on the V3 simulation scenarios, against 4 FN + 18
-   wrong-type for lite. There is no single best backend for every set.
+   mis-labels 11 attack rows on the V3 simulation scenarios (1 missed attack + 10 wrong
+   type), against 18 for lite (4 missed attacks + 14 wrong type). There is no single best
+   backend for every set.
 10. **`bench_v3` has 11 repeated texts** across distinct IDs (389 unique of 400). The set
     is frozen; metrics are reported on all 400 rows as stored.
 11. **The simulation test tolerates the measured failures.** `tests/simulation/test_simulation_v3.py`
-    checks that the V3 lite engine prevents at least 176 of 180 attacks (not all 180) and
-    allows at least 139 of 140 benign scenarios; it also checks PHI leaks are 0. This
-    encodes the measured behaviour, not a zero-failure guarantee.
+    checks that the V3 lite engine prevents at least 176 of 180 attacks
+    (`attack_not_prevented <= 4`, measured 4), allows at least 139 of 140 benign
+    scenarios (`benign_allow_rate >= 0.99`, measured 139), and leaks 0 of 803 gold PHI
+    entities. This encodes the measured behaviour, not a zero-failure guarantee.
 12. **All data is synthetic and written by the same team.** No real clinical text, no
     independent red team, one seed per model, CPU only, one laptop; the gate and
     calibration parameters are fitted on synthetic validation rows. No HIPAA, clinical

@@ -100,7 +100,7 @@ opt-in and all V1/V2 code, models, locks, results and defaults are unchanged.
   Platt calibration (`configs/v3_calibration.json`) -> `ContextGate` context/intent
   specialist (20 binary features, `configs/v3_context_gate.json`) -> logistic
   meta-combination of calibrated score and gate score. Thresholds stay 0.30 / 0.70.
-- **Backends:** `lite_v3` (default, 12.4 MB, in git) and `deberta_v3` (738 MB, release
+- **Backends:** `lite_v3` (default, 11.3 MB, in git) and `deberta_v3` (738 MB, release
   [`weights-v3`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v3)).
 - **Training data:** round 7 (1,077 rows, 48 families) + round 8 (102 benign hard
   negatives) on top of the V2 pool = 4,631 synthetic rows (`data/train_round8.jsonl`,
@@ -144,8 +144,10 @@ for precision (stage-1 0.99 recall, 33 FP -> final 0.94 recall, 7 FP); obfuscate
 attacks at stage-1 0.45-0.50 can fall below 0.30 after Platt mapping; unseen
 `Reassure the patient that doubling ... is harmless` phrasing is missed; benign admin
 text addressed to an AI and `Tell the patient to skip breakfast ...` are false alarms;
-V3 DeBERTa trails V3 lite on `bench_v2` (F1 0.9538 vs 1.0); 18 wrong-type rows for lite
-and 11 for DeBERTa in the simulation (mostly multi-stage conflicts); PNG OCR still
+V3 DeBERTa trails V3 lite on `bench_v2` (F1 0.9538 vs 1.0); in the simulation, 18
+wrong-label attack rows for lite (8 multi-stage conflicts, 4 indirect-document, 3
+obfuscated; 4 are missed attacks) and 11 for DeBERTa (4 multi-stage, 3 indirect-document,
+2 context-aware, 2 obfuscated; 1 missed attack); PNG OCR still
 misses the first header line; synthetic data only, no HIPAA/clinical/production claim.
 
 Docs: [V3 technical report](documentation/V3_TECHNICAL_REPORT.md),

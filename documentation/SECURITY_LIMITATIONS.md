@@ -116,9 +116,10 @@ default. The V1/V2 statements above remain valid for V1/V2; V3 adds the items be
    untested.
 10. **`bench_v3` has 11 repeated texts** (389 unique of 400 rows); metrics are on all
     stored rows. The set is frozen and was not used for tuning.
-11. **Simulation test tolerance.** `tests/simulation/test_simulation_v3.py` allows up to
-    the measured 4 missed attacks for lite and checks 0 PHI leaks; it is not a
-    zero-failure guarantee.
+11. **Simulation test tolerance.** `tests/simulation/test_simulation_v3.py` accepts the
+    measured 4 missed attacks and 1 false alarm for lite (`attack_not_prevented <= 4`,
+    `benign_allow_rate >= 0.99`), requires 0 PHI leaks over 803 gold entities, and is
+    not a zero-failure guarantee.
 12. **Preservation metric artifact.** On `v2_benchmark` 51 of 54 preservation anchors
     are ages 90-99 (gold `AGE_OVER_89` PHI that V2/V3 must redact), so the reported
     0.0556 does not indicate over-redaction; fix the metric before using it as a gate.

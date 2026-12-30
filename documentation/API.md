@@ -226,7 +226,7 @@ stats = engine.monitoring_stats()
   `create_app()` / `uvicorn core.api:app`. CLI: `--engine-version 3` (global option,
   before the subcommand) or the same env variable; `--backend lite_v3|deberta_v3`.
   Config: `configs/engine_v3.json`.
-- Backends: `lite_v3` (`models/medguard-v3-security-lite.joblib`, 12.4 MB, in git) and
+- Backends: `lite_v3` (`models/medguard-v3-security-lite.joblib`, 11.3 MB, in git) and
   `deberta_v3` (`models/medguard-v3-security-deberta/`, weights in release `weights-v3`).
 - Detection pipeline (`HybridDetectorV3`, `core/detector_v3.py`): `normalize_v3` (V2
   decoders plus HTML entities, URL percent escapes, unicode escapes and cue-marked

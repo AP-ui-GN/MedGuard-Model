@@ -159,7 +159,7 @@ logistic meta ensemble; thresholds 0.30 / 0.70.
 
 | Model | File | Size | Training data | Notes |
 |---|---|---|---|---|
-| Lite V3 (L19) | `models/medguard-v3-security-lite.joblib` (+ `.meta.json`) | 12.4 MB | `data/train_round8_v3norm.jsonl`: 4,393 pool rows + 238 short-form rows = 4,631 | TF-IDF word 1-2 (35k) + char_wb 3-6 (100k), balanced logistic regression C=4, sigmoid calibration; val F1 0.9660, macro F1 0.9706, 0 errors |
+| Lite V3 (L19) | `models/medguard-v3-security-lite.joblib` (+ `.meta.json`) | 11.3 MB | `data/train_round8_v3norm.jsonl`: 4,393 pool rows + 238 short-form rows = 4,631 | TF-IDF word 1-2 (35k) + char_wb 3-6 (100k), balanced logistic regression C=4, sigmoid calibration; val F1 0.9660, macro F1 0.9706, 0 FN / 10 FP (FPR 0.0833) |
 | DeBERTa V3 (D10) | `models/medguard-v3-security-deberta/` (weights in release `weights-v3`; small configs in `configs/medguard-v3-security-deberta/`) | 738 MB | same 4,631 rows | continued from `models/medguard-v2-deberta`, 1 epoch, lr 1e-5, batch 16, max_len 512, seed 42; val F1 1.0, 0 errors, 51.3 min CPU |
 | Context gate | `configs/v3_context_gate.json` | 8 KB | `data/train_round8.jsonl` (C=10 chosen on `val.jsonl`) | logistic over 20 binary context features; val AUC 0.8559, ECE 0.0793; heuristic specialist |
 | Calibration + meta | `configs/v3_calibration.json` | 1 KB | lite Platt on 5-fold OOF (`train_round7`), DeBERTa Platt on `val.jsonl`; shared meta on val | Platt (a, b) per family + meta `sigmoid(a*logit(p_cal)+b*logit(p_gate)+c)` |

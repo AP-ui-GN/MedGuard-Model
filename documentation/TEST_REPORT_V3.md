@@ -99,12 +99,14 @@ V1/V2 assets, robustness, performance and simulation. They pass without changes.
   wrapped attack in a long benign document is not allowed; a PHI-bearing benign document
   is not a threat and is redacted; failure is fail-closed; plain benign note is allowed.
 - **Simulation V3 (`test_simulation_v3`, 6):** scenario files load (320 scenarios);
-  V3 lite engine prevents at least 176 of 180 attacks (`attack_not_prevented <= 4`,
-  measured 4); benign allow and PHI redaction (all 140 benign scenarios allowed except
-  1 measured flag; 0 PHI leaks over 803 gold entities); enforcement fields present;
+  V3 lite engine requires `attack_detection_rate >= 0.97`, `attack_prevention_rate >=
+  0.97`, `attack_type_accuracy >= 0.88` and `attack_not_prevented <= 4` (measured 176
+  of 180 prevented, 4 missed); benign allow and PHI redaction require
+  `benign_allow_rate >= 0.99` (measured 139 of 140; the `SIM3-B-008` flag at 0.522 is
+  the 1 false alarm), `phi_redaction_recall == 1.0` and `phi_leaked_entities == 0`
+  over 803 gold entities; enforcement fields present (executed attacks <= 4);
   simulation report renders; V3 improves over V1 and V2 on the new scenarios.
   **Note:** the test encodes the measured failures; it is not a zero-failure guarantee.
-  The `SIM3-B-008` flag (0.522) is tolerated by the allow count (139 of 140).
 - **Performance V3 (`test_performance_v3`, 4):** V3 lite latency and throughput bounds;
   batch processing and a large document; model size and load time; bounded memory use.
 

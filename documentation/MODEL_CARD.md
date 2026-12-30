@@ -4,8 +4,10 @@
 
 | Model | Type | File / location | Role |
 |---|---|---|---|
-| MedGuard Lite v1 | TF-IDF (word + char) + calibrated logistic regression, 5 classes | `models/medguard-lite-v1.joblib` (3.34 MB, in git) | default fast classifier in the security engine |
+| MedGuard Lite v1 | TF-IDF (word + char) + calibrated logistic regression, 5 classes | `models/medguard-lite-v1.joblib` (3.34 MB, in git) | default fast classifier in the V1 security engine |
 | MedGuard DeBERTa v4 | microsoft/deberta-v3-base fine-tuned, 5 classes, max 512 tokens | `models/medguard-v4/` (748.9 MB; config in `configs/medguard-v4/`, weights not in git) | primary transformer classifier (hybrid rules + DeBERTa v4) |
+| MedGuard Lite v2 (branch `v2`) | TF-IDF (word + char) + logistic regression, 5 classes, V2-normalized training | `models/medguard-v2-lite.joblib` (3.54 MB, in git) + `.meta.json` | default fast classifier in the V2 engine |
+| MedGuard DeBERTa V2 (branch `v2`) | microsoft/deberta-v3-base fine-tuned, continued from v4 (D9), 5 classes, max 512 tokens | `models/medguard-v2-deberta/` (748.9 MB; config/tokenizer/meta in `configs/medguard-v2-deberta/`, weights in GitHub release `weights-v2`) | transformer classifier in the V2 engine (backend `deberta_v2`) |
 | Earlier rounds (v1–v3, v5, seed-43 copies) | DeBERTa-v3-base fine-tunes / ONNX exports | `models/` (not in git except config/meta) | experiment history, reproducibility |
 
 Rules (`core/detector.py: RuleDetector`) and PHI detection (`core/phi.py`) are
@@ -26,7 +28,7 @@ deterministic components, not trained models.
   independent validation, clinical review, legal review and monitoring.
 - Compliance claims: this prototype is not HIPAA-certified, not a medical device, not
   "fully secure" and not production-ready.
-- Image or PDF scanning: OCR and PDF extraction are unavailable here and fail closed.
+- Image or PDF scanning: V1 (`main`) has no OCR or PDF extraction and fails closed. V2 (branch `v2`, `MedGuardEngineV2`) adds text-layer PDF, scanned PDF and image OCR (optional `requirements-ocr.txt`) and DOCX; it is tested on clean synthetic renders only, and the benchmark PNG lost its first header line, so PHI in the missed line was not redacted.
 - Detection of attacks outside the five classes (e.g. malware, phishing links that do not
   match the exfiltration rules, model-weight attacks).
 - Languages other than English and simple Spanish rule patterns.
@@ -65,6 +67,85 @@ Simulation (148 scenarios, 106 attacks / 42 benign): lite engine prevents 98.1% 
 attacks, allows 81.0% of benign; DeBERTa v4 engine prevents 100% of attacks, allows
 50.0% of benign (all 16 benign PHI-exposure documents blocked as exfiltration).
 Full tables: [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md), `results/metrics/`.
+
+## MedGuard V2 models (branch `v2`, measured 2026-12-29/30, CPU-only laptop, synthetic data)
+
+V1 files, models and results are unchanged. V2 is selected explicitly
+(`MedGuardEngineV2`, API `engine_version="2"` / `MEDGUARD_ENGINE_VERSION=2`, CLI
+`--engine-version 2`); V1 stays the default.
+
+Training data for V2: V1 training pool plus 771 new deterministic synthetic rows (16
+families: benign human instructions, benign PHI-heavy headers and discharge notes,
+benign encoded attachments, paraphrase/obfuscated/multi/conflicting attacks) = 3,452 rows,
+trained and evaluated after `normalize_v2` (decodes base64/hex/spaced/leet/rot13, removes
+zero-width characters, folds homoglyphs). Validation (262 rows): Lite v2 binary F1
+0.9930, macro F1 0.9939, benign FPR 0.0167, hard-negative FPR 0.0; DeBERTa V2 binary F1
+1.0000, macro F1 1.0000, benign FPR 0.0000, 0 validation errors. Training curves, rejected
+lite candidates (L14, L15) and the D9 command: [V2_EXPERIMENTS.md](V2_EXPERIMENTS.md).
+
+Independent evaluation set `data/bench_v2.jsonl` (333 rows: 175 attacks, 158 benign; 161
+deterministic + 172 local-LLM rows; no template reuse from training; SHA-256
+`de6142fc67818191881add16bd8fa339d8ba9be3d5b1c0981c60d8ab0b7ba991`; never used for
+training or tuning):
+
+| V2 model / backend | Binary F1 | Type accuracy | Type macro F1 | Benign FPR | FN / FP |
+|---|---|---|---|---|---|
+| hybrid rules V2 + Lite v2 (default V2 engine) | 0.9333 | 0.9099 | 0.9057 | 0.1582 | 0 / 25 |
+| Lite v2 alone | 0.9323 | 0.9099 | 0.9056 | 0.1392 | 3 / 22 |
+| DeBERTa V2 alone | 0.9231 | 0.8589 | 0.8321 | 0.1329 | 7 / 21 |
+| hybrid rules V2 + DeBERTa V2 | 0.9298 | 0.8679 | 0.8429 | 0.1456 | 3 / 23 |
+| V1 hybrid rules + Lite v1 (for comparison) | 0.7076 | 0.6697 | 0.6355 | 0.2911 | 54 / 46 |
+| V1 hybrid rules + DeBERTa v4 (for comparison) | 0.7512 | 0.5766 | 0.5980 | 0.5759 | 15 / 91 |
+
+On the V1 locked pools (1,093 rows): DeBERTa V2 alone 0.9936 accuracy / 0.9881 type
+accuracy / 0.9857 macro F1 / FPR 0.0146, 1 FN / 6 FP (V1 hybrid DeBERTa v4: 0.9872 /
+0.9716 / 0.9631 / 0.0293, 2 FN / 12 FP); hybrid DeBERTa V2 0.9927 / 0.9561 / 0.9543 /
+0.0171, 1 FN / 7 FP; hybrid Lite v2 0.9350 / 0.8948 / 0.8890 / 0.1707, 1 FN / 70 FP
+(V1 hybrid Lite v1: 0.9515 / 0.9286 / 0.9138 / 0.0683, 25 FN / 28 FP): on V1-style rows
+V2 lite is recall-first and flags more benign rows, while on `bench_v2` it has both
+higher F1 and lower FPR than V1 lite.
+
+PHI V2 (`core/phi_v2.py`, 11 types: adds IP_ADDRESS, URL, AGE_OVER_89): V1 PHI benchmark
+(96 docs, 312 entities) recall 0.9487 → 1.0000, leaks 16 → 0; V2 PHI benchmark (120
+docs, 567 entities) V1 recall 0.6049 / 224 leaks → V2 1.0000 / 0 leaks. Benchmarks use
+synthetic names from the same pool; narrative names with no label, no lexicon match and
+no subject-verb context are still missed.
+
+Simulations (240 new scenarios: 140 attacks, 100 benign; 679 gold PHI entities): V2 lite
+prevents 100% of attacks (V1 lite 74.29%), allows 84.0% of benign (V1 lite 71.0%), PHI
+recall 1.0 / 0 leaks (V1 0.7025 / 202 leaks); V2 DeBERTa prevents 100% (V1 DeBERTa
+91.43%), allows 88.0% of benign (V1 DeBERTa 36.0%). On the V1 148 scenarios V2 lite
+prevents 100% (98.11%), allows 92.86% (80.95%), type accuracy 100% (95.28%).
+
+Engine performance on `bench_v2` (333 rows, child process, CPU): V2 lite mean 3.83 ms /
+p95 5.90 ms / 260.99 docs/s / RSS after run 153.6 MB (V1 lite 11.20 / 14.13 / 89.23 /
+142.2 MB); V2 DeBERTa mean 114.32 ms / p95 182.80 ms / 8.75 docs/s / RSS 858.3 MB (V1
+DeBERTa 143.04 / 213.52 / 6.99 / 848.4 MB). OCR: text PDF 5.84 ms for 2 pages, scanned
+PDF 1,900 ms per page, PNG 1,722 ms; first OCR call warm-up 4.36 s.
+
+V2 limitations (measured):
+
+- 25 of 158 benign `bench_v2` rows are false alarms for hybrid Lite v2 (14 of 41 LLM
+  benign human instructions, 5 of 12 benign encoded attachments, 3 of 17 deterministic
+  human instructions, 2 of 22 labeled PHI headers, 1 of 38 LLM benign PHI). Six are
+  BLOCK; the rest are FLAG. Benign encoded content stays the weakest benign group (10 of
+  15 flagged in simulation).
+- DeBERTa V2 is the stronger model on V1-style sets but on `bench_v2` it trails Lite v2
+  (F1 0.9298 vs 0.9333; type accuracy 0.8679 vs 0.9099; 23 FP, 3 FN, 44 wrong-type rows),
+  mostly on LLM benign human instructions (16 FP).
+- Hybrid DeBERTa V2 type accuracy on V1 locked_all is 0.9561 vs 0.9881 for DeBERTa V2
+  alone: hybrid fusion lets V2 rule labels win on some rows.
+- `normalize_v2` without the raw-text fallback costs a few benign false positives on
+  encoded attachments (raw text would give Lite v2 FPR 0.1203 / F1 0.9341 but miss 5
+  obfuscated attacks).
+- OCR is clean-render only: the benchmark PNG missed the first header line (MRN and NAME
+  not redacted there; the attack was still blocked at 0.9999), the scanned PDF merged
+  two words ("allprevious"), and a benign labeled-PHI text PDF was FLAGged (0.4154).
+- Synthetic data only, one laptop, CPU only, one seed per model; no real clinical text,
+  no external validation, no HIPAA or production claim.
+
+Full V2 tables: [V2_TECHNICAL_REPORT.md](V2_TECHNICAL_REPORT.md),
+[V2_EXPERIMENTS.md](V2_EXPERIMENTS.md), `results/v2/`.
 
 ## Limitations and risks
 

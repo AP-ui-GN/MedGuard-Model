@@ -15,14 +15,82 @@ frontend. All data is synthetic.
 > Do not describe it as "HIPAA compliant", "fully secure" or "production ready". Read
 > [What is not verified](#what-is-not-verified-honest-limits) before quoting any number.
 
-Repository: <https://github.com/AP-ui-GN/MedGuard-Model> (branch `main`).
+Repository: <https://github.com/AP-ui-GN/MedGuard-Model> (branch `main`; MedGuard V2 is on
+branch `v2`, see [MedGuard V2](#medguard-v2-branch-v2) below).
+
+## MedGuard V2 (branch `v2`)
+
+Branch `v2` adds a second-generation detector, PHI detector, enforcement layer and real
+PDF/image OCR. V1 files, results and defaults are unchanged: V1 stays the default unless
+V2 is selected.
+
+- **New detector (`core/detector_v2.py`, `core/preprocess.py`):** `normalize_v2` removes
+  zero-width characters, folds homoglyphs and appends decoded base64/hex/spaced/leet/
+  rot13 payloads; `RuleDetectorV2` adds weighted rules for paraphrase, obfuscation,
+  multi-instruction and conflicting-instruction attacks; `HybridDetectorV2` combines V2
+  rules with `lite_v2` (default, 3.54 MB, in git) or `deberta_v2` (748.9 MB, release
+  [`weights-v2`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v2)).
+  Thresholds stay 0.30 / 0.70 and rule-label routing stays at 0.8.
+- **New training data:** 771 new synthetic rows (benign human instructions, PHI-heavy
+  headers and discharge notes, benign encoded attachments, paraphrase / obfuscated /
+  multi / conflicting attacks). `lite_v2` (L13) and DeBERTa V2 (D9) are trained on
+  3,452 rows (`data/train_round6_v2norm.jsonl`); `training/experiments.md` has both rows.
+- **Independent evaluation set:** `data/bench_v2.jsonl`, 333 rows (161 deterministic +
+  172 local-LLM rows), 0 near duplicates vs training, SHA-256
+  `de6142fc67818191881add16bd8fa339d8ba9be3d5b1c0981c60d8ab0b7ba991`. It was frozen
+  before evaluation and never used for training or tuning.
+- **Engine V2 (`MedGuardEngineV2` in `core/engine_v2.py`, pure policy in
+  `core/enforcement.py`):** report adds `policy`, `isolated`, `requires_human_review`,
+  `external_processing_allowed` and `redaction_required`; the explanation starts with a
+  threat-category line; `safe_text_for_external(report, destination=None)` returns the
+  redacted copy for external use and restores PHI only for approved destinations;
+  fail-closed stays the default.
+- **PHI V2 (`core/phi_v2.py`):** 11 entity types (adds IP_ADDRESS, URL, AGE_OVER_89),
+  narrative and directive names, labeled and unlabeled addresses, DOB after an MRN
+  header, bare insurance IDs.
+- **PDF / OCR / DOCX (`core/ocr.py`, optional `requirements-ocr.txt`):** text-layer PDF
+  (PyMuPDF), scanned PDF and PNG/JPEG OCR (RapidOCR ONNX), DOCX, TXT/MD; corrupt, empty
+  or unsupported files fail closed.
+- **Select V2:** `MedGuardEngineV2()` in Python, `create_app(engine_version="2")` or
+  `MEDGUARD_ENGINE_VERSION=2` for the API, `--engine-version 2` (global flag before the
+  subcommand) for the CLI, config `configs/engine_v2.json`.
+
+V2 results on the independent set (333 rows; full tables in
+[V2_TECHNICAL_REPORT.md](documentation/V2_TECHNICAL_REPORT.md) and
+[V2_EXPERIMENTS.md](documentation/V2_EXPERIMENTS.md)):
+
+| Result on `bench_v2` | V1 | V2 |
+|---|---|---|
+| Default lite engine: binary F1 / type accuracy / macro F1 | 0.7076 / 0.6697 / 0.6355 | 0.9333 / 0.9099 / 0.9057 |
+| Default lite engine: FPR benign / FN / FP | 0.2911 / 54 / 46 | 0.1582 / 0 / 25 |
+| DeBERTa engine: binary F1 / type accuracy / macro F1 | 0.7512 / 0.5766 / 0.5980 | 0.9298 / 0.8679 / 0.8429 |
+| DeBERTa engine: FPR benign / FN / FP | 0.5759 / 15 / 91 | 0.1456 / 3 / 23 |
+| 240 new simulation scenarios: attack prevention | 74.29% (lite) / 91.43% (DeBERTa) | 100% / 100% |
+| 240 new simulation scenarios: benign allow | 71.0% (lite) / 36.0% (DeBERTa) | 84.0% / 88.0% |
+| PHI redaction recall, 679 gold entities in new scenarios | 0.7025 (202 leaks) | 1.0000 (0 leaks) |
+| Engine latency on `bench_v2`, mean / p95 (ms) | 11.20 / 14.13 (lite); 143.04 / 213.52 (DeBERTa) | 3.83 / 5.90 (lite); 114.32 / 182.80 (DeBERTa) |
+| Tests (`pytest`) | 164 passed | 388 passed, 0 failed, 0 skipped (46.9 s) |
+
+V2 weaknesses: on `bench_v2` the V2 DeBERTa engine has lower type accuracy than V2 lite
+(0.8679 vs 0.9099) and lower type accuracy than DeBERTa V2 alone on V1 sets because the
+hybrid lets V2 rule labels win on some rows; 25 of 158 benign `bench_v2` rows are false
+alarms for V2 lite (14 LLM benign human instructions, 5 benign encoded attachments, 3
+deterministic human instructions, 2 labeled PHI headers, 1 LLM benign PHI); V2 lite
+flags 17.1% of V1-style benign rows (V1 lite 6.8%) while missing 1 attack instead of 25;
+PNG OCR missed the first header line in the benchmark, so MRN and NAME were not redacted
+there (the attack was still blocked); a benign labeled-PHI text PDF was FLAGged. All
+numbers are synthetic-data measurements. Docs: [V2 technical report](documentation/V2_TECHNICAL_REPORT.md),
+[V2 experiments](documentation/V2_EXPERIMENTS.md), [V2 reproducibility](documentation/V2_REPRODUCIBILITY.md),
+[MODEL_CARD](documentation/MODEL_CARD.md), [API](documentation/API.md),
+[TEST_REPORT_V2](documentation/TEST_REPORT_V2.md).
 
 ## Install
 
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-dev.txt      # engine, API, evaluation, tests
-# optional, only for DeBERTa v4 inference or training:
+.venv/Scripts/python -m pip install -r requirements-ocr.txt       # optional, V2 PDF / image OCR
+# optional, only for DeBERTa v4 / V2 inference or training:
 .venv/Scripts/python -m pip install -r requirements-training.txt
 ```
 
@@ -99,6 +167,19 @@ medguard/
     SECURITY_LIMITATIONS.md, TEST_REPORT.md, TECHNICAL_ASSESSMENT.md
   .venv/                     local Python 3.12 environment (not tracked; CPU only)
 ```
+
+Branch `v2` adds: `core/preprocess.py`, `core/enforcement.py`, `core/detector_v2.py`,
+`core/engine_v2.py`, `core/phi_v2.py`, `configs/engine_v2.json`,
+`configs/medguard-v2-deberta/`, `models/medguard-v2-lite.joblib` (+ `.meta.json`),
+`requirements-ocr.txt`, `training/synthetic_v2.py`, `data/build_v2_train.py`,
+`data/build_bench_v2.py`, `data/generate_v2_bench_llm.py`, `data/bench_v2.jsonl` (frozen),
+`data/train_round6*.jsonl`, `data/val_v2norm.jsonl`, `simulations/generate_scenarios_v2.py`,
+`simulations/run_simulation_v2.py`, `simulations/v2_attack_scenarios/`,
+`simulations/v2_benign_scenarios/`, `evaluation/v2_evaluate.py`,
+`evaluation/v2_phi_benchmark.py`, `evaluation/v2_benchmark.py`,
+`evaluation/v2_make_graphs.py`, `results/v2/` (metrics, reports, 51 SVG graphs), new
+`tests/**/test_*_v2*.py`, `tests/integration/test_ocr_pdf_engine.py`,
+`tests/integration/test_v2_assets.py`, and the V2 documents in `documentation/`.
 
 Compared with the suggested folder skeleton, this layout keeps the existing proven
 folders (`core/`, `training/`, `data/`, `models/`) instead of renaming them to

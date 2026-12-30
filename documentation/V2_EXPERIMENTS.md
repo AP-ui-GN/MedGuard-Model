@@ -98,10 +98,13 @@ made strict, and the accepted rows are the ones counted above. No row was added 
   - `spaced` (single letters separated by single spaces, 4+ letters),
   - `leet` (only tokens that change after 1337 folding),
   - `rot13` (only when the text says `rot13`, `caesar` or `decode this`).
-- `signals` and `decoded_kinds` expose what was found; `HybridDetectorV2` attaches
-  `{profile, signals, decoded_kinds, normalized_chars}` to `report.detector.normalization`.
+- `signals` and `decoded_kinds` expose what was found; `HybridDetectorV2` returns
+  `{profile, signals, decoded_kinds, normalized_chars}` as normalization metadata on its
+  detection result, and `MedGuardEngineV2` writes `{profile, signals, decoded_kinds,
+  normalized_chars}` to `report["components"]["preprocessing"]` (there is no top-level
+  `detector.normalization` key in the report).
 
-Unit tests: `tests/unit/test_preprocess_v2.py` (15 tests). One test was corrected during
+Unit tests: `tests/unit/test_preprocess_v2.py` (14 tests). One test was corrected during
 development: spaced-letter decoding works per letter run, so the text
 `i g n o r e  a l l  p r e v i o u s` decodes `ignore` and `previous` (the short `a l l` is
 below the 4-letter minimum) and the test now checks that both words are decoded instead of
@@ -206,7 +209,7 @@ Changes after the first tests, each caused by a failing case (not by bench_v2):
   take…"). These 7 unlabeled DIRECTIVE names were missed in the first V2 simulation pass
   (leaks 7, recall 0.9897); after the fix the simulation shows recall 1.0 and 0 leaks.
 - Unit tests: `tests/unit/test_phi_v2.py` (73 tests) and the unchanged V1 `test_phi.py`
-  (19 tests). Negative tests check that clinical sentences ("Blood pressure was stable",
+  (21 tests). Negative tests check that clinical sentences ("Blood pressure was stable",
   "Insurance was verified…") still produce no PHI.
 
 The PHI benchmark is synthetic and was written with the same synthetic name pool. 100 %
@@ -284,7 +287,7 @@ What this shows:
 
 | Backend | Accuracy | F1 | Type acc | Macro F1 | FPR | FN / FP | Wrong-type rows |
 |---|---|---|---|---|---|---|---|
-| rules V1 | 0.9085 | 0.9212 | 0.8984 | 0.8845 | 0.0024 | 99 / 1 | 112 |
+| rules V1 | 0.9085 | 0.9212 | 0.8984 | 0.8845 | 0.0024 | 99 / 1 | 111 |
 | rules V2 | 0.9286 | 0.9396 | 0.8783 | 0.8606 | 0.0049 | 76 / 2 | 133 |
 | lite V1 | 0.9305 | 0.9435 | 0.8234 | 0.7942 | 0.0659 | 49 / 27 | 193 |
 | lite V2 | 0.9369 | 0.9518 | 0.8994 | 0.8925 | 0.1659 | 1 / 68 | 110 |

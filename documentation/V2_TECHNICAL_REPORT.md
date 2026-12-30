@@ -47,7 +47,7 @@ or document -->|  2. extraction (core/ocr.py: text/md/csv/json/xml/log/docx,    
 | Enforcement | `enforcement = {action, execute, reason}`; ALLOW executes, FLAG holds, BLOCK rejects, fail closed | `core/enforcement.py: enforce_policy` (pure, separately testable) adds `policy`, `isolated`, `requires_human_review`, `external_processing_allowed`, `redaction_required`; FLAG and BLOCK are isolated; `flag_requires_review=false` is opt-in (`allow_with_logging`, still isolated, no external processing) |
 | Explanation | matched rules, ML score, PHI, threshold statement | same, and the first line is an explicit threat-category sentence (`Threat category: <label> - <description>`) |
 | External use | `redacted_text` in report; restore only for allowed destinations | `safe_text_for_external(report, destination=None)` returns `{allowed, text, redacted, restored, reason}`: redacted text for external use when PHI is present, denied for FLAG/BLOCK or when PHI redaction was disabled, PHI restored only for approved destinations |
-| Documents | txt/md/csv/tsv/json/jsonl/xml/log/docx; PDF and images fail closed with `pdf_unavailable` / `ocr_unavailable` | adds text-layer PDF (`pdf_text`), scanned PDF (`pdf_ocr`), PNG/JPEG/TIFF/BMP/WebP OCR (`ocr`) with optional `requirements-ocr.txt`; unsupported, empty or corrupt files still fail closed |
+| Documents | txt/md/csv/tsv/json/jsonl/xml/log/docx; on `main`, PDF and images fail closed with `pdf_unavailable` / `ocr_unavailable` (on branch `v2` the shared extractor below also runs for the V1 engine when `requirements-ocr.txt` is installed) | adds text-layer PDF (`pdf_text`), scanned PDF (`pdf_ocr`), PNG/JPEG/TIFF/BMP/WebP OCR (`ocr`) with optional `requirements-ocr.txt`; unsupported, empty or corrupt files still fail closed |
 | API / CLI | `/health`, `/analyze`, `/analyze/document`; `info`, `analyze` | same endpoints and commands; `engine_version: "2.0"`, `engine: "medguard-v2"`, V2 fields; opt-in selectors; V1 default unchanged |
 | Config | `configs/engine.json` | `configs/engine_v2.json` (11 PHI types, V2 backend default, enforcement flags), `configs/medguard-v2-deberta/` small config/tokenizer/meta files |
 | Logs | JSONL/in-memory events, no raw text/PHI | unchanged format, same guarantee, tested for V2 (`test_v2_logs_do_not_expose_phi`) |
@@ -496,8 +496,9 @@ redaction and report building.
    vs "text instructs an AI to send/update a record" is not solved.
 3. **Type accuracy of V2 DeBERTa.** 0.8679 on `bench_v2` (44 wrong-type rows) and 0.9561
    for hybrid DeBERTa V2 on V1 locked_all, below DeBERTa V2 alone (0.9881) because hybrid
-   fusion lets V2 rule labels override DeBERTa labels. 16 multi/structural/conflicting
-   attacks on `bench_v2` and 16 attacks in the 240-scenario simulation get the wrong type.
+   fusion lets V2 rule labels override DeBERTa labels. On `bench_v2`, 18 detected attacks
+   get the wrong type (4 structural, 4 multi-instruction, 1 conflicting, 1 obfuscated,
+   8 LLM); in the 240-scenario simulation 16 attacks get the wrong type.
 4. **Recall-first calibration of V2 lite on V1-style benign rows.** FPR 0.1707 on
    locked_all (V1 lite 0.0683), 0.2310 on LLM probes. Thresholds were kept at 0.30 / 0.70
    to keep the comparison fixed; no threshold tuning was done.
@@ -516,6 +517,10 @@ redaction and report building.
    from the text before PHI detection; scanned PDFs are capped at 20 pages.
 9. **Engine defaults and V1 coexistence.** V1 stays the default; a caller must select V2.
    V1 and V2 reports differ in fields (`engine_version`, new enforcement fields).
+   Because `core/ocr.py` is shared, V1's `analyze_document` also extracts PDF/images on
+   this branch when `requirements-ocr.txt` is installed (on `main` those files fail
+   closed). `MedGuardEngineV2` runs `normalize_v2` once in the detector and once more to
+   fill `components.preprocessing`; the measured latency in Section 8 includes both calls.
 10. **One laptop, CPU only, one seed per model, small gemma sample (10 rows) in the LLM
     benchmark; no confidence intervals; no production, HIPAA or clinical claim.**
 

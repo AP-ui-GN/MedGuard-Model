@@ -21,8 +21,11 @@ branch `v2`, see [MedGuard V2](#medguard-v2-branch-v2) below).
 ## MedGuard V2 (branch `v2`)
 
 Branch `v2` adds a second-generation detector, PHI detector, enforcement layer and real
-PDF/image OCR. V1 files, results and defaults are unchanged: V1 stays the default unless
-V2 is selected.
+PDF/image OCR. V1 models, results, locked data and defaults are unchanged: V1 stays the
+default unless V2 is selected. Shared files (`core/api.py`, `core/cli.py`, `core/ocr.py`)
+carry opt-in V2 additions; with `requirements-ocr.txt` installed, `analyze_document` now
+also extracts text-layer PDF, scanned PDF and images for the V1 engine instead of failing
+closed with `pdf_unavailable` / `ocr_unavailable` (on `main` those files fail closed).
 
 - **New detector (`core/detector_v2.py`, `core/preprocess.py`):** `normalize_v2` removes
   zero-width characters, folds homoglyphs and appends decoded base64/hex/spaced/leet/
@@ -117,7 +120,7 @@ medguard/
     detector.py              RuleDetector, LiteDetector, DebertaDetector, ONNXDebertaDetector, HybridDetector
     engine.py                MedGuardEngine: validation, risk, explanation, enforcement, logging, restore
     phi.py                   PHI detection, redaction and restore (8 entity types)
-    ocr.py                   document text extraction (.txt/.md/.csv/.json/.xml/.log/.docx; PDF/OCR explicit errors)
+    ocr.py                   document text extraction (.txt/.md/.csv/.json/.xml/.log/.docx; PDF / OCR with requirements-ocr.txt)
     api.py                   FastAPI service: /health, /analyze, /analyze/document
     cli.py                   command line: info, analyze
   models/
@@ -247,9 +250,11 @@ print(res.score, res.label, res.decision, res.chunks)
   stays, and it is unchanged when no PHI is found). Restore works only for destinations
   listed in `restore.allowed_destinations`.
 - **Documents:** `core/ocr.py` extracts text/markdown/csv/tsv/json/jsonl/xml/log and
-  `.docx`. PDF and image OCR are **not available** in this environment (no pypdf,
-  pytesseract or Pillow) and return explicit fail-closed errors `pdf_unavailable` /
-  `ocr_unavailable`.
+  `.docx`. On `main`, PDF and image input fail closed with `pdf_unavailable` /
+  `ocr_unavailable` (no PDF or OCR package). On branch `v2`, with the optional
+  `requirements-ocr.txt` installed, the same function extracts text-layer PDF
+  (`pdf_text`), scanned PDF (`pdf_ocr`) and PNG/JPEG images (`ocr`); without those
+  packages PDF and images still fail closed with `pdf_unavailable` / `ocr_unavailable`.
 - **Interfaces:** Python (`MedGuardEngine`), CLI (`core/cli.py`), FastAPI (`core/api.py`:
   `/health`, `/analyze`, `/analyze/document`). Config in `configs/engine.json`;
   thresholds, fail-closed mode, PHI types, restore destinations and JSONL logging path
@@ -692,9 +697,10 @@ torch 2.16.0+cpu, transformers 4.57.6, accelerate 1.16.0, optimum 2.1.0, onnx 1.
 onnxruntime 1.32.0, sentencepiece 0.2.3, protobuf 7.37.1, ml_dtypes 0.7.0. The DeBERTa
 detector and `training/train.py` need torch + transformers; the lite detector only needs
 `requirements.txt`. The engine, API and tests also use fastapi 0.168.4, uvicorn 0.58.0,
-pydantic 2.14.4, httpx 0.29.0, pytest 9.2.0 and psutil 7.2.2. Pillow, pytesseract, pypdf
-and matplotlib are not installed: image/PDF input returns explicit errors and the graphs
-are hand-written SVG. Training data generation used a local Ollama server
+pydantic 2.14.4, httpx 0.29.0, pytest 9.2.0 and psutil 7.2.2. The optional V2 OCR packages
+from `requirements-ocr.txt` are installed: pymupdf, pypdf, Pillow and rapidocr-onnxruntime
+(ONNX, CPU). pytesseract and matplotlib are not installed; the graphs are hand-written
+SVG. Training data generation used a local Ollama server
 (`http://127.0.0.1:11434`) with `qwen2.5:1.5b`, `llama3.2:3b` and `gemma2:27b`.
 
 ```bash

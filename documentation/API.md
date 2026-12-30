@@ -120,8 +120,9 @@ Start:
   `source` max 100 chars; Pydantic validation errors return HTTP 422 (`{"detail": ...}`).
 - Invalid base64 in `/analyze/document` returns HTTP 422 with detail
   `content_base64 is not valid base64`.
-- Unsupported files, PDFs and images return a fail-closed report (HTTP 200) with
-  `error.code` `unsupported_file_type`, `pdf_unavailable` or `ocr_unavailable`.
+- Unsupported files (always), and PDFs or images when the optional OCR stack is not
+  installed, return a fail-closed report (HTTP 200) with `error.code`
+  `unsupported_file_type`, `pdf_unavailable` or `ocr_unavailable`.
 - OpenAPI docs: `http://127.0.0.1:8000/docs`.
 
 Example:
@@ -150,15 +151,23 @@ ALLOW/FLAG/BLOCK and fail-closed reports); exit code 2 when the report has an
 
 Working without optional packages: `.txt .md .markdown .csv .tsv .json .jsonl .xml
 .log` (UTF-8, UTF-8 BOM, Latin-1 fallback) and `.docx` (paragraph text from
-`word/document.xml`, read with `zipfile`). Not available in this environment: `.pdf`
-(needs `pypdf`) and image OCR (needs `pytesseract`, `Pillow` and the Tesseract binary).
-Those paths raise `pdf_unavailable` / `ocr_unavailable`, which the engine turns into a
-fail-closed report. `engine.info()["ocr_available"]` is `false`.
+`word/document.xml`, read with `zipfile`).
+
+With the optional `requirements-ocr.txt` installed (PyMuPDF, RapidOCR ONNX, Pillow;
+pypdf is the PDF fallback): `.pdf` with a text layer (`method: "pdf_text"`), scanned PDF
+pages rendered at 150 DPI (`"pdf_ocr"`, max 20 pages per file, pages with fewer than 20
+non-space characters are treated as scanned) and `.png .jpg .jpeg .tif .tiff .bmp .webp`
+images (`"ocr"`). `engine.info()` then reports `ocr_available` / `pdf_available` as
+true with a reason string. Without those packages, PDF and image paths raise
+`pdf_unavailable` / `ocr_unavailable`, which the engine turns into a fail-closed report.
+On `main` these packages are not part of the requirements and those paths always fail
+closed; on branch `v2` the extraction is used by both engines when the packages exist.
 
 ## 6. V2 engine (branch `v2`, engine version 2.0)
 
-The V1 engine, API, CLI and configs above stay the default and are unchanged. V2 is
-selected explicitly:
+The V1 engine, API, CLI and configs above stay the default; V1 models, detection results
+and locked data are unchanged (the shared OCR extractor now works when the optional
+packages are installed, see Section 5). V2 is selected explicitly:
 
 ```python
 from core.engine_v2 import MedGuardEngineV2
@@ -172,16 +181,16 @@ report = engine.analyze_text(text, trust_level="untrusted")
 - `/health` adds `engine: "medguard-v2"`, `engine_version: "2.0"`, `phi_types` (11),
   `ocr_available`, `pdf_available`. V1 reports `engine_version: "1.0"`.
 - V2 report fields added to the V1 report:
-  - `engine_version`, `engine`;
-  - `enforcement`: `{action, execute, policy, decision, isolated,
-    requires_human_review, external_processing_allowed, redaction_required,
-    threshold_reason}` (built by `core/enforcement.py: enforce_policy`, separate from
-    the detectors);
+  - `engine_version` (`"2.0"`), `engine` = `{name, version, profile}`;
+  - `enforcement`: `{action, execute, reason, policy, isolated, requires_human_review,
+    external_processing_allowed, redaction_required}` (built by
+    `core/enforcement.py: enforce_policy`, separate from the detectors); the binary
+    decision is the top-level `decision` field (`allow` / `flag` / `block`);
   - `threat_category_description`, and `explanation[0]` starts with
     `Threat category: <label> - <description>.`;
-  - `components.preprocessing` (normalization profile, signals, decoded kinds) and
-    `components.enforcement`;
-  - `detector.normalization` = `{profile, signals, decoded_kinds, normalized_chars}`.
+  - `components.preprocessing` = `{profile, signals, decoded_kinds, normalized_chars}`
+    (the same metadata `HybridDetectorV2` returns on its detection result; it is not a
+    top-level `detector.normalization` key) and `components.enforcement` (policy flags).
 - Enforcement mapping: ALLOW executes (`action: "allow"`, `isolated: false`); FLAG does
   not execute, is isolated and needs human review (`action: "hold_for_review"`); BLOCK
   does not execute and is isolated (`action: "block"`). Error/failure reports are BLOCK

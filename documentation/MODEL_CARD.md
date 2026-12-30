@@ -70,7 +70,11 @@ Full tables: [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md), `results/metrics/`.
 
 ## MedGuard V2 models (branch `v2`, measured 2026-12-29/30, CPU-only laptop, synthetic data)
 
-V1 files, models and results are unchanged. V2 is selected explicitly
+V1 models, results, locked data and defaults are unchanged. Shared files (`core/api.py`,
+`core/cli.py`, `core/ocr.py`) carry opt-in V2 additions: with `requirements-ocr.txt`
+installed, `analyze_document` extracts text-layer PDF, scanned PDF and images for the V1
+engine too (on `main` those files fail closed with `pdf_unavailable` / `ocr_unavailable`).
+V2 is selected explicitly
 (`MedGuardEngineV2`, API `engine_version="2"` / `MEDGUARD_ENGINE_VERSION=2`, CLI
 `--engine-version 2`); V1 stays the default.
 

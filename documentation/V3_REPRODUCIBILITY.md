@@ -130,8 +130,9 @@ and refuses a hash mismatch.
 
 - Branch `v3` of <https://github.com/AP-ui-GN/MedGuard-Model>: code, configs, synthetic
   data, simulations, results, graphs, docs, small Lite/DeBERTa config files.
-- GitHub release `weights-v3`: `medguard-v3-security-deberta.tar.gz` with the DeBERTa V3
-  weight folder (root `models/medguard-v3-security-deberta/`), not stored in git.
+- GitHub release `weights-v3`: `medguard-v3-security-deberta.tar.gz` (574,336,379 bytes,
+  SHA-256 `81f5b4edb631f0f129f4daf704b614f4c45cce8090dcc2f8ca200597dd430336`) with the
+  DeBERTa V3 weight folder (root `models/medguard-v3-security-deberta/`), not stored in git.
 - V1 (`main`) and V2 (`v2`) branches, models, locks and results are unchanged.
 
 ## 6. Known reproduction notes

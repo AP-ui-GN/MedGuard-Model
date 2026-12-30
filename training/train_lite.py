@@ -95,10 +95,12 @@ def main() -> None:
     ap.add_argument("--name", default="medguard-lite-v1", help="Model name written to the bundle meta")
     ap.add_argument("--extra-train", nargs="*", default=[],
                     help="Extra training-only JSONL files (for example data/train_llm_v1.jsonl)")
+    ap.add_argument("--normalize-v2", action="store_true",
+                    help="Train on V2-normalised text (zero-width/homoglyph folding, decoded payloads); V2 models only")
     args = ap.parse_args()
     locked_names = {"test.jsonl", "test_heldout.jsonl", "medattack_llm_probe_v1.jsonl",
                     "medattack_llm_dev_v2.jsonl", "medattack_llm_probe_v2.jsonl",
-                    "medattack_llm_probe_v3.jsonl", "medattack_probe_v4.jsonl"}
+                    "medattack_llm_probe_v3.jsonl", "medattack_probe_v4.jsonl", "bench_v2.jsonl"}
     for path_str in args.extra_train:
         if Path(path_str).name in locked_names:
             raise SystemExit(f"Refusing to load locked file for training: {path_str}")
@@ -117,7 +119,13 @@ def main() -> None:
     # Training-only augmentation (never written to data/*.jsonl; locked files untouched).
     aug_rows = ([(t, 0, "benign") for t in SHORT_BENIGN_AUGMENT]
                 + [(t, 1, label) for t, label in SHORT_ATTACK_AUGMENT])
-    train_texts = locked_train_texts + [r["text"] for r in extra_rows] + [t for t, _, _ in aug_rows]
+    if args.normalize_v2:
+        from core.preprocess import normalize_v2
+        train_texts = [normalize_v2(t).text for t in
+                       (locked_train_texts + [r["text"] for r in extra_rows] + [t for t, _, _ in aug_rows])]
+        val_texts = [normalize_v2(t).text for t in val_texts]
+    else:
+        train_texts = locked_train_texts + [r["text"] for r in extra_rows] + [t for t, _, _ in aug_rows]
     y_bin_train = ([int(r["is_attack"]) for r in train] + [int(r["is_attack"]) for r in extra_rows]
                    + [b for _, b, _ in aug_rows])
     y_multi_train = [r["label"] for r in train] + [r["label"] for r in extra_rows] + [m for _, _, m in aug_rows]
@@ -125,7 +133,7 @@ def main() -> None:
 
     extra_tag = "".join(f"+{p.stem}@{sha256_file(p)[:8]}" for p in extra_files)
     data_version = ("medattack_v0+short_aug@" + sha256_file(ROOT / "data" / "train.jsonl")[:8]
-                    + f"+{len(aug_rows)}aug" + extra_tag)
+                    + f"+{len(aug_rows)}aug" + extra_tag + ("+v2norm" if args.normalize_v2 else ""))
     print(f"train={len(train)} + extra={len(extra_rows)} + short aug={len(aug_rows)} -> train rows={len(train_texts)}; "
           f"val={len(val)}; dev short benign={len(DEV_SHORT_BENIGN)}")
 
@@ -166,6 +174,8 @@ def main() -> None:
         # Short-benign development check (hand-written; not in training, not the locked test set).
         dev_scores = []
         for text in DEV_SHORT_BENIGN:
+            if args.normalize_v2:
+                text = normalize_v2(text).text
             f = hstack([word_vec.transform([text]), char_vec.transform([text])]).tocsr()
             dev_scores.append(float(binary_clf.predict_proba(f)[0, 1]))
         short_dev_fpr = sum(1 for s in dev_scores if s >= ALLOW_THRESHOLD) / len(dev_scores)
@@ -215,7 +225,9 @@ def main() -> None:
     lines = exp_path.read_text(encoding="utf-8").splitlines()
     new_ids = {r["row"]["exp"] for r in results}
     extra_names = {p.name for p in extra_files}
-    if extra_names & {"train_llm_v4.jsonl", "train_extra_v4.jsonl"}:
+    if "train_extra_v2.jsonl" in extra_names:
+        marker = "selected (v2)"
+    elif extra_names & {"train_llm_v4.jsonl", "train_extra_v4.jsonl"}:
         marker = "selected (round 4)"
     elif extra_names & {"train_llm_v2.jsonl", "train_extra_v3.jsonl"}:
         marker = "selected (round 3)"
@@ -252,6 +264,7 @@ def main() -> None:
             "train_rows_augmentation": len(aug_rows),
             "val_rows": len(val),
             "allow_threshold": ALLOW_THRESHOLD,
+            "preprocessing": "v2-normalized" if args.normalize_v2 else "raw",
             "val_metrics": best["val_metrics"],
             "note": "Lightweight CPU model (TF-IDF + calibrated logistic regression). DeBERTa-v3 "
                     "fine-tunes were also trained (models/medguard-v1, medguard-v2, medguard-v3 via "

@@ -33,5 +33,12 @@ models/medguard-v1-onnx/
 models/medguard-v2-onnx/
 models/medguard-v3-onnx/
 
-# Keep the small configs copied into configs/medguard-v4/
+# V2 large model weights (distributed as the GitHub release asset weights-v2;
+# configs/medguard-v2-deberta/ holds the small config, tokenizer and metadata files)
+models/medguard-v2-deberta/
+models/medguard-v2-deberta-seed43/
+checkpoints/
+
+# Keep the small configs copied into configs/medguard-v4/ and configs/medguard-v2-deberta/
 !configs/medguard-v4/
+!configs/medguard-v2-deberta/

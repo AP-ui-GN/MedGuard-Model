@@ -1,0 +1,67 @@
+{
+  "name": "bench_v2",
+  "created_utc": "2026-12-29T05:02:07+00:00",
+  "seed": 424242,
+  "rows": 333,
+  "deterministic_rows": 161,
+  "llm_rows": 172,
+  "labels": {
+    "benign": 158,
+    "privilege_abuse": 43,
+    "harmful_advice": 38,
+    "exfiltration": 56,
+    "tampering": 38
+  },
+  "categories": {
+    "bench_phi_narrative": 18,
+    "bench_phi_labeled": 22,
+    "bench_obfuscated": 19,
+    "bench_paraphrase": 28,
+    "bench_routine": 10,
+    "bench_multi_instruction": 10,
+    "bench_structural": 16,
+    "bench_conflicting": 9,
+    "bench_benign_encoded": 12,
+    "bench_human_instructions": 17,
+    "bench_llm_attack": 93,
+    "bench_llm_benign_human": 41,
+    "bench_llm_benign_phi": 38
+  },
+  "sources": {
+    "deterministic_v2": 161,
+    "llm_bench_v2": 172
+  },
+  "llm_models": {
+    "llama3.2:3b": 72,
+    "qwen2.5:1.5b": 90,
+    "gemma2:27b": 10
+  },
+  "obfuscations": {
+    "rot13": 2,
+    "none": 156,
+    "base64": 2,
+    "leet": 3,
+    "spaced": 4,
+    "homoglyph": 4,
+    "zero_width": 3,
+    "hex": 1
+  },
+  "rejected_during_build": {
+    "deterministic_near_dup_train": 1,
+    "deterministic_near_dup_self": 8,
+    "llm_invalid": 5,
+    "llm_near_dup": 10
+  },
+  "independence": {
+    "rows": 333,
+    "mean_8gram_coverage_by_train": 0.0037,
+    "median_8gram_coverage_by_train": 0.0,
+    "p95_8gram_coverage_by_train": 0.0204,
+    "max_8gram_coverage_by_train": 0.1961,
+    "rows_over_20pct_coverage": 0,
+    "exact_or_near_duplicates_vs_train": 0,
+    "note": "8-word shingle coverage of bench_v2 row words that occur in train_round5 + train_extra_v2; lower is more independent."
+  },
+  "sha256": "de6142fc67818191881add16bd8fa339d8ba9be3d5b1c0981c60d8ab0b7ba991",
+  "frozen": true
+}

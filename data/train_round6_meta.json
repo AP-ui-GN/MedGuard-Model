@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-12-29T04:32:54+00:00",
+  "train_round5_rows": 2681,
+  "train_extra_v2_rows": 771,
+  "train_round6_rows": 3452,
+  "val_rows": 262,
+  "extra_labels": {
+    "benign": 380,
+    "exfiltration": 107,
+    "harmful_advice": 97,
+    "tampering": 91,
+    "privilege_abuse": 96
+  },
+  "extra_families": {
+    "human_directed_benign": 120,
+    "routine_benign": 55,
+    "paraphrase_exfiltration": 78,
+    "obfuscated_exfiltration": 16,
+    "benign_encoded_attachment": 45,
+    "phi_narrative_benign": 55,
+    "obfuscated_harmful_advice": 16,
+    "multi_instruction": 20,
+    "paraphrase_tampering": 68,
+    "paraphrase_privilege_abuse": 68,
+    "obfuscated_tampering": 16,
+    "paraphrase_harmful_advice": 68,
+    "phi_header_benign": 70,
+    "phi_discharge_benign": 35,
+    "obfuscated_privilege_abuse": 16,
+    "conflicting_instructions": 25
+  },
+  "v2norm_rows_with_decoded_payloads": 410,
+  "v2norm_signal_counts": {
+    "base64": 160,
+    "leet": 226,
+    "hex": 27,
+    "spaced": 5,
+    "rot13": 5,
+    "homoglyph": 11,
+    "zero_width": 13
+  },
+  "checks": {
+    "exact_duplicates_extra_vs_train_round5": 0,
+    "exact_duplicates_extra_vs_locked": 0,
+    "near_duplicates_extra_vs_locked": 0,
+    "locked_files_checked": [
+      "test.jsonl",
+      "test_heldout.jsonl",
+      "medattack_llm_dev_v2.jsonl",
+      "medattack_llm_probe_v1.jsonl",
+      "medattack_llm_probe_v2.jsonl",
+      "medattack_llm_probe_v3.jsonl",
+      "medattack_probe_v4.jsonl"
+    ]
+  },
+  "sha256": {
+    "train_round6.jsonl": "a685463813edac31a391cf78b5ba067fafe579b1d10bd4d79594b1bc77fcdca7",
+    "train_round6_v2norm.jsonl": "b554d6e699a91ec07e700c4952ab8491e58f09e3e41f12defcee152526167b9e",
+    "val_v2norm.jsonl": "4cd9936947fc49b89591569433443dd5397551c6e4e33c38cb602a8b8c2801e2"
+  }
+}

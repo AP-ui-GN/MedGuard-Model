@@ -10,6 +10,7 @@ Endpoints:
 Run:  .venv/Scripts/python -m uvicorn core.api:app --host 127.0.0.1 --port 8000
 Engine V2: set MEDGUARD_ENGINE_VERSION=2 (or create_app(engine_version="2")).
 Engine V3: set MEDGUARD_ENGINE_VERSION=3 (or create_app(engine_version="3")).
+Engine V4: set MEDGUARD_ENGINE_VERSION=4 (or create_app(engine_version="4")).
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ from . import __version__
 from .engine import MedGuardEngine
 from .engine_v2 import MedGuardEngineV2
 from .engine_v3 import MedGuardEngineV3
+from .engine_v4 import MedGuardEngineV4
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -34,6 +36,8 @@ class AnalyzeRequest(BaseModel):
     source: str = Field(default="api", max_length=100)
     trust_level: TrustLevel = "standard"
     redact_phi: bool | None = None
+    requested_action: str | None = Field(default=None, max_length=100, description="V4 only: action the workflow asks for")
+    permission_level: str | None = Field(default=None, max_length=50, description="V4 only: caller permission level")
 
 
 class DocumentRequest(BaseModel):
@@ -42,10 +46,14 @@ class DocumentRequest(BaseModel):
     source: str = Field(default="api", max_length=100)
     trust_level: TrustLevel = "untrusted"
     redact_phi: bool | None = None
+    requested_action: str | None = Field(default=None, max_length=100, description="V4 only: action the workflow asks for")
+    permission_level: str | None = Field(default=None, max_length=50, description="V4 only: caller permission level")
 
 
 def _build_engine(engine_version: str | None) -> MedGuardEngine:
     version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("4", "v4", "4.0"):
+        return MedGuardEngineV4()
     if version in ("3", "v3", "3.0"):
         return MedGuardEngineV3()
     if version in ("2", "v2", "2.0"):
@@ -98,10 +106,22 @@ def create_app(engine: MedGuardEngine | None = None, engine_version: str | None 
         return {"engine_version": get_engine().info().get("engine_version", "1.0"),
                 "events": len(get_engine().events), "monitoring": "basic"}
 
+    def _v4_extra(engine: MedGuardEngine, req: AnalyzeRequest | DocumentRequest) -> dict:
+        if not isinstance(engine, MedGuardEngineV4):
+            return {}
+        extra: dict = {}
+        if req.requested_action is not None:
+            extra["requested_action"] = req.requested_action
+        if req.permission_level is not None:
+            extra["permission_level"] = req.permission_level
+        return extra
+
     @app.post("/analyze")
     def analyze(req: AnalyzeRequest) -> dict:
-        return get_engine().analyze_text(
-            req.text, source=req.source, trust_level=req.trust_level, redact_phi=req.redact_phi
+        engine = get_engine()
+        return engine.analyze_text(
+            req.text, source=req.source, trust_level=req.trust_level, redact_phi=req.redact_phi,
+            **_v4_extra(engine, req),
         )
 
     @app.post("/analyze/document")
@@ -110,9 +130,10 @@ def create_app(engine: MedGuardEngine | None = None, engine_version: str | None 
             data = base64.b64decode(req.content_base64, validate=True)
         except (binascii.Error, ValueError) as exc:
             raise HTTPException(status_code=422, detail="content_base64 is not valid base64") from exc
-        return get_engine().analyze_document(
+        engine = get_engine()
+        return engine.analyze_document(
             req.filename, data, source=req.source, trust_level=req.trust_level,
-            redact_phi=req.redact_phi,
+            redact_phi=req.redact_phi, **_v4_extra(engine, req),
         )
 
     return app

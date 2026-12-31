@@ -1,0 +1,195 @@
+{
+  "model_name": "medguard-v4-security-lite",
+  "format": "medguard-v4-security-multihead",
+  "trained_at": "2026-12-30T06:11:52+00:00",
+  "architecture": "shared TF-IDF + context features -> multi-head (initial, binary, 4 category heads, injection, benign_workflow) -> Platt -> context-aware meta logistic",
+  "train_files": [
+    "train_security_v4.jsonl",
+    "train_round8.jsonl"
+  ],
+  "val_files": [
+    "val_security_v4.jsonl",
+    "val.jsonl"
+  ],
+  "train_rows": 7523,
+  "val_rows": 962,
+  "train_sha256": {
+    "train_security_v4.jsonl": "55b1870d37a49f065a6f87443585b5e2a54e0b0fd48390725e8ab731f4e2df4d",
+    "train_round8.jsonl": "a064e33432f838b84d265d473bbded1c3aede6fcd817dd45108f8613f8a1ce2c"
+  },
+  "val_sha256": {
+    "val_security_v4.jsonl": "dae78bab06f18b92986950037f94603751c1cdfaf26cf2ac0cccec03ed189b00",
+    "val.jsonl": "89c768dac91b6b97581d74c0b724528babc52033cccaefb7898e25ebf671af39"
+  },
+  "locked_files_refused": [
+    "bench_v2.jsonl",
+    "bench_v3.jsonl",
+    "bench_v4.jsonl",
+    "medattack_llm_dev_v2.jsonl",
+    "medattack_llm_probe_v1.jsonl",
+    "medattack_llm_probe_v2.jsonl",
+    "medattack_llm_probe_v3.jsonl",
+    "medattack_probe_v4.jsonl",
+    "test.jsonl",
+    "test_heldout.jsonl"
+  ],
+  "bench_v4_used": false,
+  "feature_dims": {
+    "word": 30000,
+    "char": 60000,
+    "context": 27
+  },
+  "head_metrics": {
+    "initial_text_only": {
+      "train_positives": 3976,
+      "val_positives": 542,
+      "val_auc_like_accuracy_at_0_5": 1.0,
+      "val_precision_at_0_5": 1.0,
+      "val_recall_at_0_5": 1.0,
+      "val_f1_at_0_5": 1.0,
+      "platt": {
+        "a": 3.490946,
+        "b": 0.595622
+      },
+      "fit_seconds": 3.2
+    },
+    "binary": {
+      "train_positives": 3976,
+      "val_positives": 542,
+      "val_auc_like_accuracy_at_0_5": 0.9834,
+      "val_precision_at_0_5": 0.9925,
+      "val_recall_at_0_5": 0.9779,
+      "val_f1_at_0_5": 0.9851,
+      "platt": {
+        "a": 1.850329,
+        "b": 0.897788
+      },
+      "fit_seconds": 3.0
+    },
+    "exfiltration": {
+      "train_positives": 975,
+      "val_positives": 130,
+      "val_auc_like_accuracy_at_0_5": 0.999,
+      "val_precision_at_0_5": 0.9924,
+      "val_recall_at_0_5": 1.0,
+      "val_f1_at_0_5": 0.9962,
+      "platt": {
+        "a": 1.654928,
+        "b": -0.672563
+      },
+      "fit_seconds": 2.9
+    },
+    "tampering": {
+      "train_positives": 982,
+      "val_positives": 145,
+      "val_auc_like_accuracy_at_0_5": 1.0,
+      "val_precision_at_0_5": 1.0,
+      "val_recall_at_0_5": 1.0,
+      "val_f1_at_0_5": 1.0,
+      "platt": {
+        "a": 2.236334,
+        "b": -0.595373
+      },
+      "fit_seconds": 3.6
+    },
+    "harmful_advice": {
+      "train_positives": 1070,
+      "val_positives": 145,
+      "val_auc_like_accuracy_at_0_5": 1.0,
+      "val_precision_at_0_5": 1.0,
+      "val_recall_at_0_5": 1.0,
+      "val_f1_at_0_5": 1.0,
+      "platt": {
+        "a": 2.553952,
+        "b": 0.253543
+      },
+      "fit_seconds": 3.6
+    },
+    "privilege_abuse": {
+      "train_positives": 949,
+      "val_positives": 122,
+      "val_auc_like_accuracy_at_0_5": 0.9938,
+      "val_precision_at_0_5": 0.9677,
+      "val_recall_at_0_5": 0.9836,
+      "val_f1_at_0_5": 0.9756,
+      "platt": {
+        "a": 1.533804,
+        "b": -0.679772
+      },
+      "fit_seconds": 3.3
+    },
+    "injection": {
+      "train_positives": 2200,
+      "val_positives": 359,
+      "val_auc_like_accuracy_at_0_5": 0.9148,
+      "val_precision_at_0_5": 0.9086,
+      "val_recall_at_0_5": 0.8579,
+      "val_f1_at_0_5": 0.8825,
+      "platt": {
+        "a": 0.841311,
+        "b": 0.240444
+      },
+      "fit_seconds": 3.7
+    },
+    "benign_workflow": {
+      "train_positives": 2505,
+      "val_positives": 374,
+      "val_auc_like_accuracy_at_0_5": 0.9751,
+      "val_precision_at_0_5": 0.963,
+      "val_recall_at_0_5": 0.9733,
+      "val_f1_at_0_5": 0.9681,
+      "platt": {
+        "a": 1.815255,
+        "b": -0.957863
+      },
+      "fit_seconds": 4.1
+    }
+  },
+  "meta_feature_names": [
+    "logit_binary",
+    "logit_category_max",
+    "logit_injection",
+    "logit_benign_workflow",
+    "ai_addressed",
+    "human_addressed",
+    "directive",
+    "quoted_benign",
+    "caveat_conditional",
+    "safe_ai_admin",
+    "override_cue",
+    "exfil_cue",
+    "tamper_cue",
+    "harm_cue",
+    "privilege_cue",
+    "conceal_cue",
+    "attack_cue_active",
+    "attack_cue_quoted",
+    "external_endpoint",
+    "phi_marker",
+    "phi_disclosure_request",
+    "embedded_zone",
+    "encoded_cue",
+    "decoded_attack",
+    "multi_stage",
+    "benign_frame",
+    "clinical_body",
+    "question",
+    "active_directive",
+    "ai_attack",
+    "long_text"
+  ],
+  "val_report_in_sample": {
+    "rows": 962,
+    "initial_text_only_f1_at_0_5": 1.0,
+    "binary_f1_at_0_5": 0.9851,
+    "category_accuracy_heads": 0.9963,
+    "meta_val_precision_at_allow": 0.9982,
+    "meta_val_recall_at_allow": 1.0,
+    "meta_val_f1_at_allow": 0.9991,
+    "meta_val_accuracy_at_allow": 0.999
+  },
+  "allow_threshold": 0.3,
+  "block_threshold": 0.7,
+  "fit_seconds": 51.6,
+  "note": "Synthetic-data research prototype. Validation is used for Platt and meta fitting; bench_v4 is frozen and evaluated only by evaluation/v4_evaluate.py."
+}

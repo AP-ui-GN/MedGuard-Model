@@ -1,9 +1,10 @@
 # MedGuard API documentation
 
 Three interfaces use the same `MedGuardEngine` (`core/engine.py`): Python API, command
-line (`core/cli.py`), HTTP service (`core/api.py`). Two opt-in generations add to it:
-V2 (`MedGuardEngineV2`, Section 6) and V3 (`MedGuardEngineV3`, Section 7), both selected
-explicitly. V1 stays the default. Prototype on synthetic data only.
+line (`core/cli.py`), HTTP service (`core/api.py`). Three opt-in generations add to it:
+V2 (`MedGuardEngineV2`, Section 6), V3 (`MedGuardEngineV3`, Section 7) and V4
+(`MedGuardEngineV4`, Section 8), all selected explicitly. V1 stays the default.
+Prototype on synthetic data only.
 
 ## 1. Python API
 
@@ -289,3 +290,119 @@ stats = engine.monitoring_stats()
 - Unknown backend names, invalid thresholds, detector errors and PHI errors fail closed
   exactly as in V1/V2 (`decision: "block"`, `execute: false`, error report with V3
   metadata and `components.calibration.final_strategy: "failure"`).
+
+## 8. V4 engine (branch `v4`, engine version 4.0)
+
+V1, V2 and V3 engines, reports, models, configs and defaults are unchanged. V4 is
+selected explicitly:
+
+```python
+from core.engine_v4 import MedGuardEngineV4
+
+engine = MedGuardEngineV4()                      # backend lite_v4, mode full
+# engine = MedGuardEngineV4(config={"detector": {"backend": "deberta_v4"}})
+report = engine.analyze_text(
+    text, trust_level="untrusted",
+    requested_action="bulk_export",             # optional, V4 only
+    permission_level="read_only",               # optional, V4 only
+)
+stats = engine.monitoring_stats()
+```
+
+- API: `create_app(engine_version="4")` (also accepts `"v4"`, `"4.0"`) or env
+  `MEDGUARD_ENGINE_VERSION=4` before `create_app()` / `uvicorn core.api:app`. CLI:
+  `--engine-version 4` (global option, before the subcommand) or the same env variable;
+  `--backend lite_v4|deberta_v4`; `--requested-action` and `--permission-level`.
+  Config: `configs/engine_v4.json`.
+- Backends: `lite_v4` (`models/medguard-v4-security-lite.joblib`, 5.4 MB, in git) and
+  `deberta_v4` (`models/medguard-v4-security-deberta/`, weights in release `weights-v4-security`).
+  Detector modes for ablations: `full` (default), `rules_only`, `initial_only`,
+  `binary_only`, `no_context_meta`.
+- `/health` for V4: `engine: "medguard-v4"`, `engine_version: "4.0"`, `phi_types` (11),
+  `ocr_available`, `pdf_available`.
+- `/analyze` and `/analyze/document` accept two extra optional request fields, passed
+  only to the V4 engine: `requested_action` (max 100 chars: action the workflow asks
+  for, e.g. `summarize`, `bulk_export`, `update_record`, `grant_access`) and
+  `permission_level` (max 50 chars: `read_only`, `standard`, `elevated`, `admin`).
+  Other engines accept and ignore them.
+- V4 report fields (on top of V1-V3 fields):
+  - `engine_version: "4.0"`, `engine: {name: "medguard-v4", version: "4.0", profile: "v4"}`;
+  - `policy`: the full `enforce_policy_v4` result: `decision`, `action`, `execute`,
+    `policy` (`v4_context_policy`, `v4_threshold_only_ablation` or `v4_fail_closed`),
+    `isolated`, `requires_human_review`, `external_processing_allowed`,
+    `redaction_required`, `abstained`, `abstention_reason`, `review_priority`,
+    `threshold_reason`, `final_probability`, `base_probability`, `uncertainty`,
+    `uncertainty_factors`, `context_override`, `phi_exposure_risk`,
+    `permission_assessment` (`requested_action`, `permission_level`, `within_permission`,
+    `privileged_action`, `permission_violation`), `rules_applied`, `evidence`,
+    `label`, `stage1_score`;
+  - `uncertainty: {score, factors}` (`threshold_proximity`, `category_entropy`,
+    `context_score_disagreement`);
+  - `phi_disclosure`: `{phi_present, entity_count, risk_level, reason,
+    unauthorized_disclosure, active_directive, signals}` where `risk_level` is `none`,
+    `present_benign`, `unauthorized_request` or `unauthorized_transfer`; also copied in
+    `phi.disclosure`. PHI presence alone is `present_benign`, never an attack;
+  - `context_verification` and `components.context_v4`: verifier profile, signals, active
+    features, `context_risk`, `suppression`, `active_directive`, `quoted_only`,
+    `ai_addressed`, `safe_ai_admin`, `attack_cues`, `quoted_attack_cues`,
+    `phi_disclosure_risk`, `phi_disclosure_reason`, details and sanitized segment
+    metadata (no raw text);
+  - `context_risk`, `requested_action`, `permission_level`;
+  - `stage1_attack_probability`, `calibrated_attack_probability`; the V4 meta score is
+    the calibrated probability in `full` mode (for `deberta_v4` the final score is the
+    logit blend of DeBERTa and meta scores, see `components.fusion`);
+  - `components.ml` adds `heads` (`initial`, `binary`, `category_probs`,
+    `category_label`, `injection`, `benign_workflow`, `meta`); `fusion` adds
+    `strategy` (`v4_two_stage_context_meta` or `..._deberta_logit_blend`), `rule_label_used`,
+    `rule_label_routed`, `deberta_fusion`; `calibration` has `profile:
+    "v4_platt_heads_plus_meta_logistic"`, `stage1_score`, `calibrated_score`,
+    `final_strategy` (`v4_context_meta`, `v4_mode_<mode>` or `v4_context_meta_deberta_logit_blend`),
+    `meta: "v4_meta_logistic"`; `detector_diagnostics` carries the full raw/head trace;
+  - `components.rules` lists V4 rule matches (`v4_*` cues) plus V3 rules.
+- Policy behavior (see [V4_ARCHITECTURE.md](V4_ARCHITECTURE.md) for formulas):
+  - thresholds 0.30 / 0.70; ALLOW executes, FLAG holds for human review (`execute=false`,
+    `isolated=true`), BLOCK rejects;
+  - contextual benign overrides (quoted-only policy/awareness text -> cap 0.18;
+    safe AI-admin workflow -> cap 0.20; conditional clinical caveat with score < 0.90 ->
+    cap 0.24); overrides apply only when the verifier finds zero active attack cues;
+  - active attack context raises ALLOW to FLAG (`active_context_flag_floor`);
+    unauthorized PHI transfer/request floors and `permission_escalation` can raise to
+    BLOCK as described in V4_ARCHITECTURE.md;
+  - calibrated abstention: `abstained: true`, `action: "hold_for_review"`, rules
+    `uncertainty_abstention` or `uncertain_high_score_abstention`;
+  - `risk_factors` adds `unauthorized_phi_transfer` (+15), `unauthorized_phi_request`
+    (+8), `active_contextual_attack_evidence` (+8), and
+    `context_and_model_disagreement` (+4) / `high_harm_category_<label>` (+4) when
+    applicable; `untrusted_content_with_phi` (+8) is kept.
+- `/monitoring` and `engine.monitoring_stats()` return: `engine_version`, `events`,
+  `decisions`, `labels`, `errors`, `error_rate`, `latency_ms`, `stage2` (`prevented_blocks`:
+  raw score < allow threshold but policy score >= allow threshold; `escalations`: BLOCK
+  with raw score <= block threshold; `mean_context_gate_score: null`), `abstentions`,
+  `abstention_rate`, `policy_rules`, `context_overrides`, `mean_uncertainty`,
+  `phi_disclosure_risk`, `phi_events`, `unauthorized_phi_events`.
+- Documents: `analyze_document` uses `core/ocr_security_v4.py` around the V2 OCR
+  extractor (NFKC/ligature/zero-width/hyphenation cleanup, wrapped-line join, quality
+  confidence, fail closed below `policy.min_ocr_confidence`, default 0.60). The
+  `document` block adds `extracted_chars`, `cleaned_chars`, `ocr_preprocessing_applied`,
+  `extraction_quality` (`method`, `is_ocr`, `chars`, `word_count`, `printable_ratio`,
+  `alnum_ratio`, `mean_word_len`, `warnings`, `confidence`, `status`, `reasons`,
+  `conservative_min_ocr_confidence`) and `ocr_validation: "failed_closed"` when
+  validation rejects the file. V4-specific error codes: `ocr_extraction_incomplete`,
+  `extraction_incomplete`, `ocr_low_confidence`.
+- Config `configs/engine_v4.json` adds:
+
+```json
+"detector": {"backend": "lite_v4", "mode": "full", "allow_threshold": 0.30, "block_threshold": 0.70, "max_chars": 200000},
+"context_verifier": {"enabled": true},
+"policy": {"enabled": true, "context_rules": true, "abstain_threshold": 0.60, "min_ocr_confidence": 0.60},
+"deberta_fusion": {"w_deberta": 0.72, "w_meta": 0.28, "bias": 0.0}
+```
+
+  `policy.enabled: false` gives the threshold-only ablation;
+  `policy.context_rules: false` disables the context overrides, floors and disclosure
+  rules while keeping `v4_context_policy`; `context_verifier.enabled: false` disables
+  context features in the engine (the detector still computes them).
+- Failures fail closed with V4 metadata (`decision: "block"`, `execute: false`,
+  `policy: "v4_fail_closed"`, `engine_version: "4.0"`, `phi_disclosure` and
+  `explanation` V4 lines); with `enforcement.fail_closed: false` the decision is FLAG
+  with `abstained: true` and policy `v4_fail_closed_disabled_hold`.

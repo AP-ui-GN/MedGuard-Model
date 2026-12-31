@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Independent V4 PHI benchmark - F1 by group (V3 vs V4)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">PHI V3 F1</text>
+<rect x="166.2" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="183.2" y="54.0" fill="#374151">PHI V4 F1</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">F1</text>
+<rect x="85.6" y="85.7" width="42.6" height="246.3" fill="#2563eb"><title>PHI V3 F1 | contact_formats: 0.955</title></rect>
+<text x="106.9" y="81.7" text-anchor="middle" font-size="9" fill="#374151">0.955</text>
+<rect x="134.0" y="74.0" width="42.6" height="258.0" fill="#dc2626"><title>PHI V4 F1 | contact_formats: 1.000</title></rect>
+<text x="155.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="134.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 134.0 348.0)">contact_formats</text>
+<rect x="209.6" y="86.3" width="42.6" height="245.7" fill="#2563eb"><title>PHI V3 F1 | disclosure_scenarios: 0.952</title></rect>
+<text x="230.9" y="82.3" text-anchor="middle" font-size="9" fill="#374151">0.952</text>
+<rect x="258.0" y="86.3" width="42.6" height="245.7" fill="#dc2626"><title>PHI V4 F1 | disclosure_scenarios: 0.952</title></rect>
+<text x="279.3" y="82.3" text-anchor="middle" font-size="9" fill="#374151">0.952</text>
+<text x="258.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 258.0 348.0)">disclosure_scenarios</text>
+<rect x="333.6" y="81.9" width="42.6" height="250.1" fill="#2563eb"><title>PHI V3 F1 | narrative_unlabeled: 0.969</title></rect>
+<text x="354.9" y="77.9" text-anchor="middle" font-size="9" fill="#374151">0.969</text>
+<rect x="382.0" y="74.0" width="42.6" height="258.0" fill="#dc2626"><title>PHI V4 F1 | narrative_unlabeled: 1.000</title></rect>
+<text x="403.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="382.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 382.0 348.0)">narrative_unlabeled</text>
+<rect x="457.6" y="117.4" width="42.6" height="214.6" fill="#2563eb"><title>PHI V3 F1 | structured_records: 0.832</title></rect>
+<text x="478.9" y="113.4" text-anchor="middle" font-size="9" fill="#374151">0.832</text>
+<rect x="506.0" y="74.0" width="42.6" height="258.0" fill="#dc2626"><title>PHI V4 F1 | structured_records: 1.000</title></rect>
+<text x="527.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="506.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 506.0 348.0)">structured_records</text>
+<rect x="581.6" y="118.4" width="42.6" height="213.6" fill="#2563eb"><title>PHI V3 F1 | tables: 0.828</title></rect>
+<text x="602.9" y="114.4" text-anchor="middle" font-size="9" fill="#374151">0.828</text>
+<rect x="630.0" y="74.0" width="42.6" height="258.0" fill="#dc2626"><title>PHI V4 F1 | tables: 1.000</title></rect>
+<text x="651.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="630.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 630.0 348.0)">tables</text>
+<rect x="705.6" y="92.0" width="42.6" height="240.0" fill="#2563eb"><title>PHI V3 F1 | unexpected_contexts: 0.930</title></rect>
+<text x="726.9" y="88.0" text-anchor="middle" font-size="9" fill="#374151">0.930</text>
+<rect x="754.0" y="79.7" width="42.6" height="252.3" fill="#dc2626"><title>PHI V4 F1 | unexpected_contexts: 0.978</title></rect>
+<text x="775.3" y="75.7" text-anchor="middle" font-size="9" fill="#374151">0.978</text>
+<text x="754.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 754.0 348.0)">unexpected_contexts</text>
+</svg>

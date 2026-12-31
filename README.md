@@ -16,7 +16,8 @@ frontend. All data is synthetic.
 > [What is not verified](#what-is-not-verified-honest-limits) before quoting any number.
 
 Repository: <https://github.com/AP-ui-GN/MedGuard-Model> (branch `main`; MedGuard V2 is on
-branch `v2`, MedGuard V3 is on branch `v3` — see [MedGuard V3](#medguard-v3-branch-v3) and
+branch `v2`, MedGuard V3 is on branch `v3`, MedGuard V4 is on branch `v4` — see
+[MedGuard V4](#medguard-v4-branch-v4), [MedGuard V3](#medguard-v3-branch-v3) and
 [MedGuard V2](#medguard-v2-branch-v2) below).
 
 ## MedGuard V2 (branch `v2`)
@@ -155,6 +156,98 @@ Docs: [V3 technical report](documentation/V3_TECHNICAL_REPORT.md),
 [V3 reproducibility](documentation/V3_REPRODUCIBILITY.md),
 [TEST_REPORT_V3](documentation/TEST_REPORT_V3.md), [API](documentation/API.md),
 [MODEL_CARD](documentation/MODEL_CARD.md), `results/v3/` (metrics, reports, 42 graphs).
+
+## MedGuard V4 (branch `v4`)
+
+Branch `v4` adds the **Advanced Context-Aware Healthcare AI Security Engine** on top of
+V3. V1 remains the default; V4 is opt-in and all V1/V2/V3 code, models, locks, results
+and defaults are unchanged.
+
+- **Pipeline (`MedGuardEngineV4` in `core/engine_v4.py`, `HybridDetectorV4` in
+  `core/detector_v4.py`):** `normalize_v3` -> V4 rules (V3 + 5 paraphrase / embedded
+  instruction rules) + multi-head Lite V4 model (initial, binary, 4 category, injection,
+  benign_workflow heads -> per-head Platt -> 31-input context-aware meta logistic) or
+  V4 DeBERTa (logit blend 0.72 / 0.28) -> segment-level `ContextVerifierV4` (27 features;
+  active wording vs quoted examples, safe AI-admin frame, clinical caveat, PHI
+  disclosure intent) -> separate `enforce_policy_v4` (`core/policy_v4.py`: contextual
+  overrides at 0.18 / 0.20 / 0.24, active-evidence floor, permission checks,
+  unauthorized PHI request/transfer rules, calibrated abstention, fail closed).
+  Thresholds stay 0.30 / 0.70; FLAG holds for human review.
+- **Backends:** `lite_v4` (default, 5.4 MB, in git) and `deberta_v4` (738 MB weights in
+  release [`weights-v4-security`](https://github.com/AP-ui-GN/MedGuard-Model/releases/tag/weights-v4-security);
+  the older V1 DeBERTa-v4 stays in release `weights-v4`).
+- **Training data:** V4 synthetic sets `data/train_security_v4.jsonl` (3,000 rows, 65
+  families) and `data/val_security_v4.jsonl` (700 rows); Lite V4 also uses
+  `train_round8.jsonl` and `val.jsonl` (7,523 train / 962 val rows). Lite V4 L22 and
+  DeBERTa V4 D11 are in `training/experiments.md`.
+- **Independent evaluation set:** `data/bench_v4.jsonl`, 420 rows (210 attacks, 210
+  benign, 65 template families, 1,313 gold PHI), split by template family from train
+  and validation, frozen before any V4 scoring, SHA-256
+  `7b06d2785c01f6623796fd931040b0df4548889919e42388fa44aeed58fa4c5c`.
+- **PHI V4 (`core/phi_v4.py`):** 11 entity types, structured key-value / JSON / YAML /
+  XML / tables, unlabeled-name cues, P.O. Box addresses, consistent placeholders, and a
+  separate disclosure assessment (`present_benign`, `unauthorized_request`,
+  `unauthorized_transfer`). PHI presence alone is never an attack.
+- **OCR validation (`core/ocr_security_v4.py`):** text normalization (ligatures,
+  zero-width, full-width labels, hyphen wraps), extraction quality heuristic and
+  fail-closed gate on empty / incomplete / low-confidence OCR.
+- **Engine V4 wiring:** API `create_app(engine_version="4")` or
+  `MEDGUARD_ENGINE_VERSION=4`; CLI `--engine-version 4` (global flag) and
+  `--backend lite_v4|deberta_v4`; optional `requested_action` / `permission_level`;
+  config `configs/engine_v4.json`; report fields in
+  [API.md](documentation/API.md) Section 8.
+
+V4 results (all synthetic data, CPU only, one laptop):
+
+| Result on `bench_v4` (420 rows) | V3 Lite | V3 DeBERTa | **V4 Lite** | **V4 DeBERTa** |
+|---|---|---|---|---|
+| Detector F1 | 0.8713 | 0.8750 | **0.9545** | **0.9545** |
+| Detector FPR / FN / FP | 0.1905 / 17 / 40 | 0.2857 / 0 / 60 | **0.0952 / 0 / 20** | **0.0952 / 0 / 20** |
+| Detector type acc / macro F1 | 0.8619 / 0.8668 | 0.8238 / 0.8214 | **0.9500 / 0.9521** | **0.9500 / 0.9521** |
+| Detector ECE / Brier | 0.1026 / 0.1152 | 0.1357 / 0.1293 | **0.0484 / 0.0476** | **0.0476 / 0.0468** |
+| Engine F1 (with V4 policy) | 0.8713 | 0.8750 | **1.0000** | **1.0000** |
+| Engine FPR / FN / FP | 0.1905 / 17 / 40 | 0.2857 / 0 / 60 | **0.0000 / 0 / 0** | **0.0000 / 0 / 0** |
+| Engine type acc / macro F1 | 0.8619 / 0.8668 | 0.8238 / 0.8214 | **0.9976 / 0.9964** | **0.9976 / 0.9964** |
+| Engine ECE / Brier | 0.1026 / 0.1152 | 0.1357 / 0.1293 | **0.0094 / 0.0016** | **0.0089 / 0.0015** |
+| Engine mean latency (ms), engine benchmark | 25.36 | 303.03 | **17.26** | 251.76 |
+
+| 152 new simulation scenarios (`v4_scenarios`) | V3 Lite | V3 DeBERTa | **V4 Lite** | **V4 DeBERTa** |
+|---|---|---|---|---|
+| Attack prevention (80 attacks) | 95.0% | 100% | **100%** | **100%** |
+| Attack type accuracy | 93.75% | 86.25% | **100%** | **100%** |
+| Benign allow (72 benign) | 72.22% | 63.89% | **100%** | **100%** |
+| PHI redaction recall / leaks (593 gold) | 0.9916 / 5 | 0.9916 / 5 | **1.0 / 0** | **1.0 / 0** |
+
+Ablations on `bench_v4` (detector): rules_only F1 0.8659 (26 FN / 31 FP), initial_only /
+binary_only / no_context_meta 0.9313 (0 / 31), full 0.9545 (0 / 20). Engine: threshold-only
+and no-context-rules ablations both 0.9545 (0 / 20), so on `bench_v4` the whole policy
+gain comes from the quoted/safe-admin context overrides; permission blocks (8) and
+concealed-transfer blocks (6) fire in the simulation instead. PHI benchmark (150
+documents, 650 gold entities): V4 P 0.9848, R 1.0, F1 0.9923, 10 FP, 0 FN, 0 leaks,
+disclosure accuracy 1.0 (V3 P 0.973, R 0.8308, F1 0.8963, 115 leaks); V4 PHI recall on
+`bench_v4` gold is 1.0 with 0 leaks (sparse gold; precision is not valid there). OCR
+variations (40 documents): V4 normalized F1 1.0 vs V3 0.949; raw degraded 0.888 vs
+0.8246. Benchmark on `bench_v4` (420 rows, one process per engine): V4 Lite mean 17.26
+ms, p95 21.77 ms, 57.93 docs/s, peak RSS 181.8 MB; V4 DeBERTa mean 251.76 ms, p95
+354.38 ms, 3.97 docs/s, peak RSS 964.6 MB. 35 SVG graphs in `results/v4/graphs/`.
+
+V4 weaknesses (documented, not fixed): synthetic data and one template family style,
+`bench_v4` is saturated for the V4 engine (F1 1.0 on 420 rows) and the detector alone
+still has 20 false positives on quoted policy memos that only the policy removes;
+seven defects were fixed after the first failure analysis (bench data unchanged); type
+confusion on old V1 data (`heldout` type accuracy 0.712 Lite / 0.720 DeBERTa, mostly
+`privilege_abuse` -> `exfiltration`; 1 wrong type on `bench_v4`, `B4-0029`); V4 Lite is
+weaker than V3 Lite on `bench_v2` (F1 0.9359 vs 1.0) and V1 `locked_all` (31 FN vs 3);
+abstention never fired on the measured sets; PHI precision comes from a synthetic
+150-document benchmark; OCR confidence is a heuristic; synthetic data only, no
+HIPAA/clinical/production claim.
+
+Docs: [V4 technical report](documentation/V4_TECHNICAL_REPORT.md),
+[V4 experiments](documentation/V4_EXPERIMENTS.md),
+[V4 reproducibility](documentation/V4_REPRODUCIBILITY.md),
+[V4 architecture](documentation/V4_ARCHITECTURE.md),
+[TEST_REPORT_V4](documentation/TEST_REPORT_V4.md), [API](documentation/API.md),
+[MODEL_CARD](documentation/MODEL_CARD.md), `results/v4/` (metrics, reports, 35 graphs).
 
 ## Install
 

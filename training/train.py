@@ -92,7 +92,7 @@ def main() -> None:
     ap.add_argument("--no-class-weights", action="store_true")
     ap.add_argument("--max-train-rows", type=int, default=0, help="Smoke-test only; 0 = use all rows")
     args = ap.parse_args()
-    locked_names = {"bench_v2.jsonl", "bench_v3.jsonl", "test.jsonl", "test_heldout.jsonl", "medattack_llm_probe_v1.jsonl",
+    locked_names = {"bench_v2.jsonl", "bench_v3.jsonl", "bench_v4.jsonl", "test.jsonl", "test_heldout.jsonl", "medattack_llm_probe_v1.jsonl",
                     "medattack_llm_dev_v2.jsonl", "medattack_llm_probe_v2.jsonl",
                     "medattack_llm_probe_v3.jsonl", "medattack_probe_v4.jsonl"}
     for flag, value in (("--train", args.train), ("--val", args.val)):

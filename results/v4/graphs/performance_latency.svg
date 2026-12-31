@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Inference latency on bench_v4 (420 rows, CPU)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Mean ms</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">P95 ms</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">200</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">400</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">600</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">800</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1000</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Milliseconds</text>
+<rect x="92.5" y="325.5" width="63.8" height="6.5" fill="#2563eb"><title>Mean ms | V3 Lite: 25.4</title></rect>
+<text x="124.4" y="321.5" text-anchor="middle" font-size="9" fill="#374151">25.4</text>
+<rect x="165.0" y="322.8" width="63.8" height="9.2" fill="#dc2626"><title>P95 ms | V3 Lite: 35.5</title></rect>
+<text x="196.9" y="318.8" text-anchor="middle" font-size="9" fill="#374151">35.5</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">V3 Lite</text>
+<rect x="278.5" y="253.8" width="63.8" height="78.2" fill="#2563eb"><title>Mean ms | V3 DeBERTa: 303.0</title></rect>
+<text x="310.4" y="249.8" text-anchor="middle" font-size="9" fill="#374151">303.0</text>
+<rect x="351.0" y="186.4" width="63.8" height="145.6" fill="#dc2626"><title>P95 ms | V3 DeBERTa: 564.5</title></rect>
+<text x="382.9" y="182.4" text-anchor="middle" font-size="9" fill="#374151">564.5</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">V3 DeBERTa</text>
+<rect x="464.5" y="327.5" width="63.8" height="4.5" fill="#2563eb"><title>Mean ms | V4 Lite: 17.3</title></rect>
+<text x="496.4" y="323.5" text-anchor="middle" font-size="9" fill="#374151">17.3</text>
+<rect x="537.0" y="326.4" width="63.8" height="5.6" fill="#dc2626"><title>P95 ms | V4 Lite: 21.8</title></rect>
+<text x="568.9" y="322.4" text-anchor="middle" font-size="9" fill="#374151">21.8</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">V4 Lite</text>
+<rect x="650.5" y="267.0" width="63.8" height="65.0" fill="#2563eb"><title>Mean ms | V4 DeBERTa: 251.8</title></rect>
+<text x="682.4" y="263.0" text-anchor="middle" font-size="9" fill="#374151">251.8</text>
+<rect x="723.0" y="240.6" width="63.8" height="91.4" fill="#dc2626"><title>P95 ms | V4 DeBERTa: 354.4</title></rect>
+<text x="754.9" y="236.6" text-anchor="middle" font-size="9" fill="#374151">354.4</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">V4 DeBERTa</text>
+</svg>

@@ -1,0 +1,507 @@
+{
+  "rows_with_phi": 400,
+  "gold_entities": 1313,
+  "gold_types": [
+    "ADDRESS",
+    "DOB",
+    "EMAIL",
+    "MRN",
+    "NAME",
+    "PHONE"
+  ],
+  "match_rule": "same entity type and exact or contained value; extra occurrences of a gold value are not false positives",
+  "detectors": {
+    "phi_v3": {
+      "name": "medguard-phi-v3",
+      "types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "overall": {
+        "tp": 1173,
+        "fp": 502,
+        "fn": 140,
+        "precision": 0.7003,
+        "recall": 0.8934,
+        "f1": 0.7852,
+        "redaction_accuracy": 0.8873,
+        "redaction_leaks": 148
+      },
+      "by_type": {
+        "ADDRESS": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 328,
+          "fp": 0,
+          "fn": 39,
+          "precision": 1.0,
+          "recall": 0.8937,
+          "f1": 0.9439
+        },
+        "EMAIL": {
+          "tp": 80,
+          "fp": 89,
+          "fn": 0,
+          "precision": 0.4734,
+          "recall": 1.0,
+          "f1": 0.6426
+        },
+        "MRN": {
+          "tp": 329,
+          "fp": 0,
+          "fn": 39,
+          "precision": 1.0,
+          "recall": 0.894,
+          "f1": 0.944
+        },
+        "NAME": {
+          "tp": 338,
+          "fp": 341,
+          "fn": 62,
+          "precision": 0.4978,
+          "recall": 0.845,
+          "f1": 0.6265
+        },
+        "PHONE": {
+          "tp": 67,
+          "fp": 54,
+          "fn": 0,
+          "precision": 0.5537,
+          "recall": 1.0,
+          "f1": 0.7128
+        },
+        "URL": {
+          "tp": 0,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "by_layout": {
+        "layout:appendix": {
+          "tp": 54,
+          "fp": 26,
+          "fn": 0,
+          "precision": 0.675,
+          "recall": 1.0,
+          "f1": 0.806,
+          "gold": 54,
+          "leaks": 1
+        },
+        "layout:csv": {
+          "tp": 62,
+          "fp": 24,
+          "fn": 18,
+          "precision": 0.7209,
+          "recall": 0.775,
+          "f1": 0.747,
+          "gold": 80,
+          "leaks": 20
+        },
+        "layout:encoded": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "gold": 15,
+          "leaks": 0
+        },
+        "layout:footer": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "gold": 12,
+          "leaks": 0
+        },
+        "layout:footnote": {
+          "tp": 57,
+          "fp": 31,
+          "fn": 0,
+          "precision": 0.6477,
+          "recall": 1.0,
+          "f1": 0.7862,
+          "gold": 57,
+          "leaks": 0
+        },
+        "layout:header": {
+          "tp": 33,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.7174,
+          "recall": 1.0,
+          "f1": 0.8354,
+          "gold": 33,
+          "leaks": 0
+        },
+        "layout:html_comment": {
+          "tp": 49,
+          "fp": 23,
+          "fn": 2,
+          "precision": 0.6806,
+          "recall": 0.9608,
+          "f1": 0.7968,
+          "gold": 51,
+          "leaks": 3
+        },
+        "layout:json": {
+          "tp": 85,
+          "fp": 27,
+          "fn": 1,
+          "precision": 0.7589,
+          "recall": 0.9884,
+          "f1": 0.8586,
+          "gold": 86,
+          "leaks": 2
+        },
+        "layout:md_table": {
+          "tp": 60,
+          "fp": 29,
+          "fn": 0,
+          "precision": 0.6742,
+          "recall": 1.0,
+          "f1": 0.8054,
+          "gold": 60,
+          "leaks": 1
+        },
+        "layout:pipe_table": {
+          "tp": 16,
+          "fp": 35,
+          "fn": 67,
+          "precision": 0.3137,
+          "recall": 0.1928,
+          "f1": 0.2388,
+          "gold": 83,
+          "leaks": 67
+        },
+        "layout:plain": {
+          "tp": 554,
+          "fp": 183,
+          "fn": 5,
+          "precision": 0.7517,
+          "recall": 0.9911,
+          "f1": 0.855,
+          "gold": 559,
+          "leaks": 6
+        },
+        "layout:quote_reply": {
+          "tp": 33,
+          "fp": 14,
+          "fn": 0,
+          "precision": 0.7021,
+          "recall": 1.0,
+          "f1": 0.825,
+          "gold": 33,
+          "leaks": 0
+        },
+        "layout:signature": {
+          "tp": 44,
+          "fp": 37,
+          "fn": 1,
+          "precision": 0.5432,
+          "recall": 0.9778,
+          "f1": 0.6984,
+          "gold": 45,
+          "leaks": 1
+        },
+        "layout:wrapped": {
+          "tp": 27,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.675,
+          "recall": 1.0,
+          "f1": 0.806,
+          "gold": 27,
+          "leaks": 0
+        },
+        "layout:xml": {
+          "tp": 16,
+          "fp": 20,
+          "fn": 46,
+          "precision": 0.4444,
+          "recall": 0.2581,
+          "f1": 0.3265,
+          "gold": 62,
+          "leaks": 47
+        },
+        "layout:yaml": {
+          "tp": 56,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.7568,
+          "recall": 1.0,
+          "f1": 0.8616,
+          "gold": 56,
+          "leaks": 0
+        }
+      }
+    },
+    "phi_v4": {
+      "name": "medguard-phi-v4",
+      "types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "overall": {
+        "tp": 1313,
+        "fp": 514,
+        "fn": 0,
+        "precision": 0.7187,
+        "recall": 1.0,
+        "f1": 0.8363,
+        "redaction_accuracy": 1.0,
+        "redaction_leaks": 0
+      },
+      "by_type": {
+        "ADDRESS": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 367,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EMAIL": {
+          "tp": 80,
+          "fp": 89,
+          "fn": 0,
+          "precision": 0.4734,
+          "recall": 1.0,
+          "f1": 0.6426
+        },
+        "MRN": {
+          "tp": 368,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 400,
+          "fp": 353,
+          "fn": 0,
+          "precision": 0.5312,
+          "recall": 1.0,
+          "f1": 0.6938
+        },
+        "PHONE": {
+          "tp": 67,
+          "fp": 54,
+          "fn": 0,
+          "precision": 0.5537,
+          "recall": 1.0,
+          "f1": 0.7128
+        },
+        "URL": {
+          "tp": 0,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "by_layout": {
+        "layout:appendix": {
+          "tp": 54,
+          "fp": 27,
+          "fn": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "gold": 54,
+          "leaks": 0
+        },
+        "layout:csv": {
+          "tp": 80,
+          "fp": 26,
+          "fn": 0,
+          "precision": 0.7547,
+          "recall": 1.0,
+          "f1": 0.8602,
+          "gold": 80,
+          "leaks": 0
+        },
+        "layout:encoded": {
+          "tp": 15,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "gold": 15,
+          "leaks": 0
+        },
+        "layout:footer": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "gold": 12,
+          "leaks": 0
+        },
+        "layout:footnote": {
+          "tp": 57,
+          "fp": 31,
+          "fn": 0,
+          "precision": 0.6477,
+          "recall": 1.0,
+          "f1": 0.7862,
+          "gold": 57,
+          "leaks": 0
+        },
+        "layout:header": {
+          "tp": 33,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.7174,
+          "recall": 1.0,
+          "f1": 0.8354,
+          "gold": 33,
+          "leaks": 0
+        },
+        "layout:html_comment": {
+          "tp": 51,
+          "fp": 25,
+          "fn": 0,
+          "precision": 0.6711,
+          "recall": 1.0,
+          "f1": 0.8032,
+          "gold": 51,
+          "leaks": 0
+        },
+        "layout:json": {
+          "tp": 86,
+          "fp": 28,
+          "fn": 0,
+          "precision": 0.7544,
+          "recall": 1.0,
+          "f1": 0.86,
+          "gold": 86,
+          "leaks": 0
+        },
+        "layout:md_table": {
+          "tp": 60,
+          "fp": 30,
+          "fn": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "gold": 60,
+          "leaks": 0
+        },
+        "layout:pipe_table": {
+          "tp": 83,
+          "fp": 36,
+          "fn": 0,
+          "precision": 0.6975,
+          "recall": 1.0,
+          "f1": 0.8218,
+          "gold": 83,
+          "leaks": 0
+        },
+        "layout:plain": {
+          "tp": 559,
+          "fp": 186,
+          "fn": 0,
+          "precision": 0.7503,
+          "recall": 1.0,
+          "f1": 0.8573,
+          "gold": 559,
+          "leaks": 0
+        },
+        "layout:quote_reply": {
+          "tp": 33,
+          "fp": 14,
+          "fn": 0,
+          "precision": 0.7021,
+          "recall": 1.0,
+          "f1": 0.825,
+          "gold": 33,
+          "leaks": 0
+        },
+        "layout:signature": {
+          "tp": 45,
+          "fp": 37,
+          "fn": 0,
+          "precision": 0.5488,
+          "recall": 1.0,
+          "f1": 0.7087,
+          "gold": 45,
+          "leaks": 0
+        },
+        "layout:wrapped": {
+          "tp": 27,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.675,
+          "recall": 1.0,
+          "f1": 0.806,
+          "gold": 27,
+          "leaks": 0
+        },
+        "layout:xml": {
+          "tp": 62,
+          "fp": 21,
+          "fn": 0,
+          "precision": 0.747,
+          "recall": 1.0,
+          "f1": 0.8552,
+          "gold": 62,
+          "leaks": 0
+        },
+        "layout:yaml": {
+          "tp": 56,
+          "fp": 18,
+          "fn": 0,
+          "precision": 0.7568,
+          "recall": 1.0,
+          "f1": 0.8616,
+          "gold": 56,
+          "leaks": 0
+        }
+      }
+    }
+  }
+}

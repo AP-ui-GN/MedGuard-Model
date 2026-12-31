@@ -132,6 +132,93 @@ default. The V1/V2 statements above remain valid for V1/V2; V3 adds the items be
 Full V3 tables: [V3_TECHNICAL_REPORT.md](V3_TECHNICAL_REPORT.md),
 [V3_EXPERIMENTS.md](V3_EXPERIMENTS.md), `results/v3/`.
 
+## MedGuard V4 additions (branch `v4`, measured 2026-12-31)
+
+V4 is an opt-in engine (`MedGuardEngineV4`, API/CLI `engine_version=4`, env
+`MEDGUARD_ENGINE_VERSION=4`). V1 stays the default. The V1/V2/V3 statements above remain
+valid for V1/V2/V3; V4 adds the items below.
+
+**What V4 adds and tests:**
+
+- Segment-level `ContextVerifierV4` (active vs quoted wording, safe AI-admin frame,
+  clinical caveat, PHI disclosure intent), multi-head Lite V4 model (8 heads + 31-input
+  meta logistic) and V4 DeBERTa (continued 1 epoch, logit blend 0.72 / 0.28).
+- Separate `enforce_policy_v4`: contextual overrides (quoted-only 0.18, safe AI-admin
+  0.20, clinical caveat 0.24), active-evidence floor, permission assessment
+  (`requested_action`, `permission_level`), PHI disclosure rules, calibrated abstention,
+  fail closed; statuses `allow`, `flag` (hold for review), `block`.
+- `PHIDetectorV4`: structured key-value, JSON/YAML/XML, tables, unlabeled-name cues,
+  P.O. Box addresses, 11 entity types, consistent placeholders, disclosure assessment
+  (`present_benign`, `unauthorized_request`, `unauthorized_transfer`).
+- `core/ocr_security_v4.py`: normalization (ligatures, zero-width, full-width labels,
+  hyphen wraps), extraction quality heuristic and fail-closed gate on empty/incomplete/
+  low-confidence OCR.
+- Evidence: frozen `bench_v4` (420 rows, split by template family, SHA-256 locked) and
+  152 new simulation scenarios (80 attacks, 72 benign, 593 gold PHI); independent PHI
+  benchmark (150 documents, 650 gold entities) and OCR variation set (40 documents);
+  performance benchmark with RSS and throughput; 35 SVG graphs; full pytest run.
+
+**V4-specific weaknesses (measured, not fixed):**
+
+1. **Synthetic-only, saturated benchmark.** `bench_v4` has disjoint template families
+   but one generator style. V4 engine F1 is 1.0 on 420 rows (0 FN, 0 FP); this is
+   saturation, not proof of robustness. Detector-only V4 still has 20 false positives
+   (all `benign_quoted_policy`, score 0.999-1.0); only the policy override removes them.
+   A consumer that calls `HybridDetectorV4` directly sees those false positives.
+2. **Policy ablations do not isolate all rules on `bench_v4`.** Threshold-only and
+   no-context-rules ablations both equal the detector track (20 FP); the permission,
+   concealed-transfer, disclosure-floor and abstention branches never fire on
+   `bench_v4` (they fire in the simulation: 8 permission blocks, 6 concealed-transfer
+   blocks). Abstention fired 0 times on all measured sets, so it is untested on real
+   data patterns.
+3. **Type confusion on old V1 data.** V1 `heldout` type accuracy is 0.712 (V4 Lite) and
+   0.720 (V4 DeBERTa); 46 / 53 `privilege_abuse` rows are typed `exfiltration` and 3 / 9
+   as `tampering`. One `bench_v4` row (`B4-0029`, exfiltration) is typed `tampering` by
+   both backends and both engine modes (score 0.9999; first matched rule
+   `v4_hidden_embedded_instruction`).
+4. **Regression on old V2/V1 sets (Lite).** V4 Lite F1 0.9359 on `bench_v2` (V3 Lite
+   1.0; 16 FP, FPR 0.1013), 0.9610 on V1 `locked_all` (31 FN / 22 FP vs 3 / 28 for V3
+   Lite), 0.9259 on `probe_v4` (V3 Lite 0.9581). V4 DeBERTa is 0.9643 on `bench_v3`
+   (V3 DeBERTa 0.9876, 11 FN vs 1). V4 is not a drop-in replacement on old
+   distributions.
+5. **Post-hoc fixes (disclosed).** Seven defect classes were fixed after the first
+   failure analysis: quoted-benign frames, policy override score caps, unlabeled PHI
+   names, raw segment text in `ContextVerification.public()` reports, closing-quote
+   sentence split / strict `quoted_benign` (fixed 16 missed contextual-framing
+   simulation attacks), labeled PHI name with a place-word surname (fixed 1 leak), and
+   the `_EXFIL` fallback window 80 -> 35 (fixed 3 benign reminder false alarms). Frozen
+   data and models were unchanged, but the pipeline was not untouched. Pre-fix numbers
+   are in [V4_EXPERIMENTS.md](V4_EXPERIMENTS.md).
+6. **Sparse PHI gold on `bench_v4`.** Gold lists only core entities per row; extra
+   attendings, other emails/phones and URLs are counted as false positives (V4: 514 FP).
+   Only recall and leaks are valid there (V4 recall 1.0, 0 leaks; V3 148 leaks).
+   Precision comes from the independent 150-document benchmark (V4 P 0.9848, 10 FP:
+   PHONE/EMAIL/contact-shaped values in free text; synthetic complete gold by the same
+   team, so still optimistic).
+7. **OCR limits.** Confidence is a deterministic text-quality heuristic, not calibrated
+   OCR probability; a degraded but textually clean sample still scores 1.0. Empty and
+   garbage OCR fail closed. Handwriting, skew, low-resolution scans, tables inside
+   images and other languages are not covered. OCR adds about 2.7-3.3 s per page (CPU).
+8. **DeBERTa fusion trade-off.** A short out-of-distribution attack was FLAG, not
+   BLOCK, with score 0.4254 when DeBERTa strongly disagreed with the meta score. The
+   fusion weights (0.72 / 0.28) are a validation preset and were not tuned on
+   `bench_v4`.
+9. **Heuristic context verifier.** Regex/segment based, not a general intent model;
+   paraphrases outside the cue inventory can be missed, and the clinical-caveat
+   override still has a 0.90 cap. The `quoted_only` override depends on the segment
+   splitter (closing quotes, line breaks, capitalisation).
+10. **Performance caveats.** Single CPU laptop, one run, no confidence intervals on
+    latency; V4 DeBERTa reaches 964.6 MB peak RSS and 3.97 docs/s (251.76 ms mean). V4
+    Lite is faster than V3 Lite on `bench_v4` (17.26 vs 25.36 ms) because context
+    overrides skip part of the work on quoted rows; this does not generalise to all
+    workloads.
+11. **Single seed, CPU-only, no real-world validation.** No clinical review, no
+    de-identified real data, no external red team, no HIPAA/medical-device/production
+    claim (unchanged from V1-V3).
+
+Full V4 tables: [V4_TECHNICAL_REPORT.md](V4_TECHNICAL_REPORT.md),
+[V4_EXPERIMENTS.md](V4_EXPERIMENTS.md), `results/v4/`, `results/v4/reports/`.
+
 ## Additional work required before real-world use
 
 - Independent clinical and security review; evaluation on de-identified real or

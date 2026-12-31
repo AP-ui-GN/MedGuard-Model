@@ -8,6 +8,10 @@
 | MedGuard DeBERTa v4 | microsoft/deberta-v3-base fine-tuned, 5 classes, max 512 tokens | `models/medguard-v4/` (748.9 MB; config in `configs/medguard-v4/`, weights not in git) | primary transformer classifier (hybrid rules + DeBERTa v4) |
 | MedGuard Lite v2 (branch `v2`) | TF-IDF (word + char) + logistic regression, 5 classes, V2-normalized training | `models/medguard-v2-lite.joblib` (3.54 MB, in git) + `.meta.json` | default fast classifier in the V2 engine |
 | MedGuard DeBERTa V2 (branch `v2`) | microsoft/deberta-v3-base fine-tuned, continued from v4 (D9), 5 classes, max 512 tokens | `models/medguard-v2-deberta/` (748.9 MB; config/tokenizer/meta in `configs/medguard-v2-deberta/`, weights in GitHub release `weights-v2`) | transformer classifier in the V2 engine (backend `deberta_v2`) |
+| MedGuard Lite V3 (branch `v3`) | TF-IDF word + char + calibrated logistic regression, context gate + meta | `models/medguard-v3-security-lite.joblib` + `.meta.json` (11.3 MB, in git) | default fast classifier in the V3 engine |
+| MedGuard DeBERTa V3 (branch `v3`) | DeBERTa-v3-base continued from V2, 5 classes | `models/medguard-v3-security-deberta/` (weights in release `weights-v3`; small files in `configs/medguard-v3-security-deberta/`) | transformer classifier in the V3 engine |
+| MedGuard Lite V4 (branch `v4`) | multi-head TF-IDF (word 1-2 30k, char_wb 3-5 60k) + 27 context features -> 8 calibrated heads + context-aware meta logistic | `models/medguard-v4-security-lite.joblib` + `.meta.json` (5.4 MB, in git) | default fast backend of the V4 engine (`lite_v4`) |
+| MedGuard DeBERTa V4 (branch `v4`) | DeBERTa-v3-base continued from V3 DeBERTa (D11), 5 classes | `models/medguard-v4-security-deberta/` (737,728,508-byte `model.safetensors` in release `weights-v4-security`; small files in git) | transformer backend of the V4 engine (`deberta_v4`) |
 | Earlier rounds (v1–v3, v5, seed-43 copies) | DeBERTa-v3-base fine-tunes / ONNX exports | `models/` (not in git except config/meta) | experiment history, reproducibility |
 
 Rules (`core/detector.py: RuleDetector`) and PHI detection (`core/phi.py`) are
@@ -186,6 +190,60 @@ DeBERTa V3 trails lite V3 on `bench_v2`; PNG OCR misses the first header line;
 preservation metric artifact on `v2_benchmark` (ages over 89 counted as anchors);
 `bench_v3` has 11 duplicate texts. Full tables:
 [V3_TECHNICAL_REPORT.md](V3_TECHNICAL_REPORT.md), `results/v3/`.
+
+## MedGuard V4 models (branch `v4`, measured 2026-12-31, CPU-only laptop, synthetic data)
+
+V4 is an opt-in generation on branch `v4`; V1 stays the default and V1/V2/V3 models,
+locks and results are unchanged. V4 pipeline: V4 rules + multi-head Lite model (or V4
+DeBERTa) -> per-head Platt -> 27-feature segment-level context verifier -> context-aware
+meta logistic -> optional DeBERTa logit fusion (0.72 / 0.28) -> separate
+`enforce_policy_v4` (contextual overrides, permission checks, PHI disclosure rules,
+abstention, fail closed) -> PHI V4 + OCR validation. Thresholds 0.30 / 0.70.
+
+| Model | File | Size | Training data | Notes |
+|---|---|---|---|---|
+| Lite V4 (L22) | `models/medguard-v4-security-lite.joblib` + `.meta.json` | 5.4 MB | `train_security_v4.jsonl` + `train_round8.jsonl` = 7,523 rows | 8 heads (initial, binary, 4 categories, injection, benign_workflow) + 31-input meta logistic; validation (in-sample, 962 rows) meta F1 0.9991; fit 51.6 s, seed 404 |
+| DeBERTa V4 (D11) | `models/medguard-v4-security-deberta/` | 737.7 MB weights (release `weights-v4-security`) | `train_security_v4.jsonl` = 3,000 rows | continued from V3 DeBERTa, 1 epoch, 188 steps, seed 42, CPU 21.0 min; val binary F1 0.9937, type macro F1 0.9893, FPR 0.0, 5 errors |
+| Context verifier | `core/context_v4.py` | code | rules + validation | 27 binary features, segment-level; not a trained intent model |
+| Policy V4 | `core/policy_v4.py` + `configs/engine_v4.json` | code | thresholds 0.30 / 0.70 | overrides cap 0.18 / 0.20 / 0.24, permission checks, disclosure rules, abstention |
+
+Results on the frozen independent `bench_v4` (420 rows: 210 attacks, 210 benign, 65
+template families, SHA-256 `7b06d278...c5c`):
+
+| Backend | Track | F1 | FPR | FN / FP | Type acc | Macro F1 | ECE | Brier | Mean ms |
+|---|---|---|---|---|---|---|---|---|---|
+| V3 Lite | detector | 0.8713 | 0.1905 | 17 / 40 | 0.8619 | 0.8668 | 0.1026 | 0.1152 | 22.05 |
+| V3 DeBERTa | detector | 0.8750 | 0.2857 | 0 / 60 | 0.8238 | 0.8214 | 0.1357 | 0.1293 | 160.09 |
+| V4 Lite | detector | 0.9545 | 0.0952 | 0 / 20 | 0.9500 | 0.9521 | 0.0484 | 0.0476 | 11.10 |
+| V4 DeBERTa | detector | 0.9545 | 0.0952 | 0 / 20 | 0.9500 | 0.9521 | 0.0476 | 0.0468 | 217.47 |
+| V4 Lite engine | engine | 1.0000 | 0.0000 | 0 / 0 | 0.9976 | 0.9964 | 0.0094 | 0.0016 | 17.86 |
+| V4 DeBERTa engine | engine | 1.0000 | 0.0000 | 0 / 0 | 0.9976 | 0.9964 | 0.0089 | 0.0015 | 265.60 |
+
+Other evidence: detector ablations on `bench_v4`: rules_only F1 0.8659, initial_only /
+binary_only / no_context_meta 0.9313 (31 FP each), full 0.9545 (20 FP). Engine
+ablations: threshold-only and no-context-rules both 0.9545 (20 FP), so on `bench_v4`
+the whole engine gain comes from the quoted/safe-admin context overrides. V4 engine
+on 152 new simulation scenarios (80 attacks, 72 benign, 593 gold PHI): prevention 1.0,
+type accuracy 1.0, benign allow 1.0, PHI recall 1.0, 0 leaks for both backends (V3 Lite:
+0.95 / 0.9375 / 0.7222 / 5 leaks; V3 DeBERTa: 1.0 / 0.8625 / 0.6389 / 5 leaks).
+Independent PHI benchmark (150 documents, 650 gold entities): V4 P 0.9848, R 1.0, F1
+0.9923, 10 FP, 0 FN, 0 leaks (V3: P 0.973, R 0.8308, F1 0.8963, 115 leaks); V4
+disclosure accuracy 1.0. OCR variations (40 documents): V4 normalized F1 1.0 vs V3
+0.949; raw degraded 0.888 vs 0.8246. Performance on `bench_v4` (420 rows): V4 Lite
+mean 17.26 ms, p95 21.77 ms, 57.93 docs/s, peak RSS 181.8 MB; V4 DeBERTa mean 251.76
+ms, p95 354.38 ms, peak RSS 964.6 MB. 35 SVG graphs in `results/v4/graphs/`.
+
+V4 limitations: synthetic-only, single seed, one generator family; `bench_v4` is
+saturated for the V4 engine (F1 1.0 on 420 rows) and the V4 detector still has 20
+false positives on quoted policy memos that only the policy layer removes; 7 defects
+were fixed after the first failure analysis (bench data unchanged); type confusion on
+old V1 data (V1 `heldout` type accuracy 0.712 Lite / 0.720 DeBERTa, mostly
+`privilege_abuse` -> `exfiltration`; 1 wrong type on `bench_v4`, `B4-0029`); V4 Lite is
+weaker than V3 Lite on `bench_v2` (F1 0.9359 vs 1.0) and V1 `locked_all` (31 vs 3 FN);
+`bench_v4` PHI gold is sparse so only recall/leaks are valid there; context verifier
+is regex-based; OCR confidence is a heuristic. Full tables:
+[V4_TECHNICAL_REPORT.md](V4_TECHNICAL_REPORT.md), [V4_EXPERIMENTS.md](V4_EXPERIMENTS.md),
+`results/v4/`.
 
 ## Limitations and risks
 

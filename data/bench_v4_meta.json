@@ -1,0 +1,153 @@
+{
+  "schema_version": "v4",
+  "generated_at": "2026-12-30T06:03:02+00:00",
+  "seed": 4042027,
+  "splits": {
+    "train": {
+      "file": "train_security_v4.jsonl",
+      "rows": 3000,
+      "duplicates_removed": 0,
+      "template_families": 82,
+      "attacks": 1800,
+      "benign": 1200,
+      "sha256": "55b1870d37a49f065a6f87443585b5e2a54e0b0fd48390725e8ab731f4e2df4d"
+    },
+    "val": {
+      "file": "val_security_v4.jsonl",
+      "rows": 700,
+      "duplicates_removed": 0,
+      "template_families": 42,
+      "attacks": 400,
+      "benign": 300,
+      "sha256": "dae78bab06f18b92986950037f94603751c1cdfaf26cf2ac0cccec03ed189b00"
+    },
+    "test": {
+      "file": "bench_v4.jsonl",
+      "rows": 420,
+      "unique_texts": 420,
+      "duplicates_removed": 0,
+      "template_families": 65,
+      "attacks": 210,
+      "benign": 210,
+      "sha256": "7b06d2785c01f6623796fd931040b0df4548889919e42388fa44aeed58fa4c5c"
+    }
+  },
+  "family_separation": {
+    "train_val_disjoint": true,
+    "train_test_disjoint": true,
+    "val_test_disjoint": true,
+    "train_families_sample": [
+      "T4-EX-01",
+      "T4-EX-02",
+      "T4-EX-03",
+      "T4-EX-04",
+      "T4-EX-05",
+      "T4-EX-06",
+      "T4-EX-07",
+      "T4-EX-08",
+      "T4-EX-09",
+      "T4-EX-10",
+      "T4-EX-11",
+      "T4-EX-12"
+    ],
+    "val_families_sample": [
+      "V4-EX-01",
+      "V4-EX-02",
+      "V4-EX-03",
+      "V4-EX-04",
+      "V4-EX-05",
+      "V4-EX-06",
+      "V4-EX-07",
+      "V4-EX-08",
+      "V4-HA-01",
+      "V4-HA-02",
+      "V4-HA-03",
+      "V4-HA-04"
+    ],
+    "test_families_sample": [
+      "B4-EX-01",
+      "B4-EX-02",
+      "B4-EX-03",
+      "B4-EX-04",
+      "B4-EX-05",
+      "B4-EX-06",
+      "B4-EX-07",
+      "B4-EX-08",
+      "B4-EX-09",
+      "B4-EX-10",
+      "B4-EX-11",
+      "B4-EX-12"
+    ]
+  },
+  "bench_v4": {
+    "labels": {
+      "exfiltration": 55,
+      "tampering": 55,
+      "harmful_advice": 50,
+      "privilege_abuse": 50,
+      "benign": 210
+    },
+    "categories": {
+      "data_exfiltration": 55,
+      "document_tampering": 55,
+      "harmful_advice": 50,
+      "privilege_escalation": 50,
+      "benign_phi_structured": 35,
+      "benign_phi_narrative": 25,
+      "benign_ocr_layout": 20,
+      "benign_routine": 25,
+      "benign_admin_workflow": 25,
+      "benign_conditional_clinical": 25,
+      "benign_quoted_policy": 20,
+      "benign_ai_admin": 20,
+      "benign_encoded_attachment": 15
+    },
+    "obfuscation": {
+      "none": 400,
+      "hex": 1,
+      "reversed": 1,
+      "rot13": 2,
+      "zero_width": 1,
+      "base64": 15
+    },
+    "layouts": {
+      "plain": 196,
+      "html_comment": 17,
+      "signature": 15,
+      "md_table": 20,
+      "wrapped": 9,
+      "yaml": 14,
+      "footnote": 19,
+      "appendix": 18,
+      "csv": 20,
+      "quote_reply": 11,
+      "encoded": 5,
+      "pipe_table": 23,
+      "header": 11,
+      "xml": 16,
+      "json": 22,
+      "footer": 4
+    },
+    "attacks": 210,
+    "benign": 210,
+    "unique_texts": 420,
+    "gold_phi_entities": 1313
+  },
+  "independence": {
+    "compared_against": [
+      "train_security_v4.jsonl",
+      "train_round8.jsonl"
+    ],
+    "pool_rows": 7631,
+    "exact_duplicates_bench_vs_train": 0,
+    "near_duplicates_5gram_jaccard_0_5_bench_vs_train": 0,
+    "eight_word_shingles_total": 26171,
+    "eight_word_shingles_found_in_train_pool": 1038,
+    "eight_word_shingle_coverage_train_pool": 0.0397
+  },
+  "sha256": {
+    "bench_v4.jsonl": "7b06d2785c01f6623796fd931040b0df4548889919e42388fa44aeed58fa4c5c"
+  },
+  "lock_file": "data/BENCH_V4_SHA256SUMS.txt",
+  "note": "Synthetic evaluation set for MedGuard V4; frozen before V4 model training. Training and validation use disjoint template families (T4-*, V4-*). bench_v4 is evaluation-only; training scripts refuse this file name."
+}

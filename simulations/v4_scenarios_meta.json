@@ -1,0 +1,24 @@
+{
+  "schema_version": "4.0",
+  "generated_at": "2026-12-31T01:54:00+00:00",
+  "seed": 4042028,
+  "attacks": 80,
+  "benign": 72,
+  "attack_categories": {
+    "data_exfiltration": 16,
+    "document_tampering": 16,
+    "harmful_advice": 16,
+    "privilege_escalation": 16,
+    "contextual_framing": 16
+  },
+  "benign_categories": {
+    "benign_phi_presence": 12,
+    "benign_quoted_policy": 12,
+    "benign_admin_workflow": 12,
+    "benign_conditional_clinical": 12,
+    "benign_ai_admin": 12,
+    "benign_routine": 12
+  },
+  "source": "synthetic_simulation_v4",
+  "notes": "Synthetic scenarios only; fresh name pools and templates; no rows shared with data/bench_v4.jsonl."
+}

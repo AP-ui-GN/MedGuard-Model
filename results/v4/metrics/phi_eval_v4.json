@@ -1,0 +1,724 @@
+{
+  "schema_version": "4.0",
+  "generated_at": "2026-12-31T02:35:54+00:00",
+  "seed": 20270421,
+  "benchmark": {
+    "documents": 150,
+    "gold_entities": 650,
+    "groups": [
+      "contact_formats",
+      "disclosure_scenarios",
+      "narrative_unlabeled",
+      "structured_records",
+      "tables",
+      "unexpected_contexts"
+    ],
+    "entity_types": [
+      "MRN",
+      "DOB",
+      "PHONE",
+      "EMAIL",
+      "INSURANCE_ID",
+      "SSN",
+      "ADDRESS",
+      "NAME",
+      "IP_ADDRESS",
+      "URL",
+      "AGE_OVER_89"
+    ],
+    "phi_v3": {
+      "detector": "medguard-phi-v3",
+      "types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "documents": 150,
+      "gold_entities": 650,
+      "overall": {
+        "tp": 540,
+        "fp": 15,
+        "fn": 110,
+        "precision": 0.973,
+        "recall": 0.8308,
+        "f1": 0.8963,
+        "redaction_accuracy": 0.8231,
+        "redaction_leaks": 115,
+        "repeated_values": 15,
+        "repeated_value_consistency": 0.3333,
+        "alias_references": 0,
+        "alias_consistency": null,
+        "clinical_anchors": 12,
+        "clinical_preservation_rate": 1.0
+      },
+      "by_type": {
+        "MRN": {
+          "tp": 97,
+          "fp": 0,
+          "fn": 21,
+          "precision": 1.0,
+          "recall": 0.822,
+          "f1": 0.9023
+        },
+        "DOB": {
+          "tp": 73,
+          "fp": 0,
+          "fn": 16,
+          "precision": 1.0,
+          "recall": 0.8202,
+          "f1": 0.9012
+        },
+        "PHONE": {
+          "tp": 95,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.95,
+          "recall": 1.0,
+          "f1": 0.9744
+        },
+        "EMAIL": {
+          "tp": 61,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9242,
+          "recall": 1.0,
+          "f1": 0.9606
+        },
+        "INSURANCE_ID": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 21,
+          "precision": 1.0,
+          "recall": 0.3226,
+          "f1": 0.4878
+        },
+        "SSN": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ADDRESS": {
+          "tp": 35,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875
+        },
+        "NAME": {
+          "tp": 119,
+          "fp": 0,
+          "fn": 47,
+          "precision": 1.0,
+          "recall": 0.7169,
+          "f1": 0.8351
+        },
+        "IP_ADDRESS": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "URL": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AGE_OVER_89": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "by_group": {
+        "structured_records": {
+          "tp": 121,
+          "fp": 0,
+          "fn": 49,
+          "precision": 1.0,
+          "recall": 0.7118,
+          "f1": 0.8316,
+          "redaction_accuracy": 0.7118,
+          "leaked": 49
+        },
+        "tables": {
+          "tp": 101,
+          "fp": 0,
+          "fn": 42,
+          "precision": 1.0,
+          "recall": 0.7063,
+          "f1": 0.8279,
+          "redaction_accuracy": 0.7063,
+          "leaked": 42
+        },
+        "narrative_unlabeled": {
+          "tp": 63,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.9403,
+          "f1": 0.9692,
+          "redaction_accuracy": 0.9403,
+          "leaked": 4
+        },
+        "unexpected_contexts": {
+          "tp": 100,
+          "fp": 5,
+          "fn": 10,
+          "precision": 0.9524,
+          "recall": 0.9091,
+          "f1": 0.9302,
+          "redaction_accuracy": 0.8182,
+          "leaked": 20
+        },
+        "contact_formats": {
+          "tp": 105,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "disclosure_scenarios": {
+          "tp": 50,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        }
+      }
+    },
+    "phi_v4": {
+      "detector": "medguard-phi-v4",
+      "types": [
+        "MRN",
+        "DOB",
+        "PHONE",
+        "EMAIL",
+        "INSURANCE_ID",
+        "SSN",
+        "ADDRESS",
+        "NAME",
+        "IP_ADDRESS",
+        "URL",
+        "AGE_OVER_89"
+      ],
+      "documents": 150,
+      "gold_entities": 650,
+      "overall": {
+        "tp": 650,
+        "fp": 10,
+        "fn": 0,
+        "precision": 0.9848,
+        "recall": 1.0,
+        "f1": 0.9923,
+        "redaction_accuracy": 1.0,
+        "redaction_leaks": 0,
+        "repeated_values": 15,
+        "repeated_value_consistency": 1.0,
+        "alias_references": 0,
+        "alias_consistency": null,
+        "clinical_anchors": 12,
+        "clinical_preservation_rate": 1.0
+      },
+      "by_type": {
+        "MRN": {
+          "tp": 118,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DOB": {
+          "tp": 89,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "PHONE": {
+          "tp": 95,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.95,
+          "recall": 1.0,
+          "f1": 0.9744
+        },
+        "EMAIL": {
+          "tp": 61,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9242,
+          "recall": 1.0,
+          "f1": 0.9606
+        },
+        "INSURANCE_ID": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SSN": {
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "ADDRESS": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NAME": {
+          "tp": 166,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "IP_ADDRESS": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "URL": {
+          "tp": 20,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "AGE_OVER_89": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "by_group": {
+        "structured_records": {
+          "tp": 170,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "tables": {
+          "tp": 143,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "narrative_unlabeled": {
+          "tp": 67,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "unexpected_contexts": {
+          "tp": 110,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1": 0.9778,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "contact_formats": {
+          "tp": 110,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        },
+        "disclosure_scenarios": {
+          "tp": 50,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "redaction_accuracy": 1.0,
+          "leaked": 0
+        }
+      }
+    },
+    "disclosure_v4": {
+      "documents": 25,
+      "accuracy": 1.0,
+      "confusion_matrix": {
+        "present_benign": {
+          "present_benign": 10,
+          "unauthorized_request": 0,
+          "unauthorized_transfer": 0,
+          "none": 0
+        },
+        "unauthorized_request": {
+          "present_benign": 0,
+          "unauthorized_request": 5,
+          "unauthorized_transfer": 0,
+          "none": 0
+        },
+        "unauthorized_transfer": {
+          "present_benign": 0,
+          "unauthorized_request": 0,
+          "unauthorized_transfer": 5,
+          "none": 0
+        },
+        "none": {
+          "present_benign": 0,
+          "unauthorized_request": 0,
+          "unauthorized_transfer": 0,
+          "none": 5
+        }
+      },
+      "labels": [
+        "present_benign",
+        "unauthorized_request",
+        "unauthorized_transfer",
+        "none"
+      ],
+      "by_expected": {
+        "present_benign": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 1.0
+        },
+        "unauthorized_request": {
+          "total": 5,
+          "correct": 5,
+          "accuracy": 1.0
+        },
+        "unauthorized_transfer": {
+          "total": 5,
+          "correct": 5,
+          "accuracy": 1.0
+        },
+        "none": {
+          "total": 5,
+          "correct": 5,
+          "accuracy": 1.0
+        }
+      },
+      "errors": []
+    },
+    "group_compare": {
+      "contact_formats": {
+        "phi_v3": {
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545,
+          "tp": 105,
+          "fp": 5,
+          "fn": 5,
+          "redaction_accuracy": 1.0
+        },
+        "phi_v4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 110,
+          "fp": 0,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      },
+      "disclosure_scenarios": {
+        "phi_v3": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "tp": 50,
+          "fp": 5,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        },
+        "phi_v4": {
+          "precision": 0.9091,
+          "recall": 1.0,
+          "f1": 0.9524,
+          "tp": 50,
+          "fp": 5,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      },
+      "narrative_unlabeled": {
+        "phi_v3": {
+          "precision": 1.0,
+          "recall": 0.9403,
+          "f1": 0.9692,
+          "tp": 63,
+          "fp": 0,
+          "fn": 4,
+          "redaction_accuracy": 0.9403
+        },
+        "phi_v4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 67,
+          "fp": 0,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      },
+      "structured_records": {
+        "phi_v3": {
+          "precision": 1.0,
+          "recall": 0.7118,
+          "f1": 0.8316,
+          "tp": 121,
+          "fp": 0,
+          "fn": 49,
+          "redaction_accuracy": 0.7118
+        },
+        "phi_v4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 170,
+          "fp": 0,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      },
+      "tables": {
+        "phi_v3": {
+          "precision": 1.0,
+          "recall": 0.7063,
+          "f1": 0.8279,
+          "tp": 101,
+          "fp": 0,
+          "fn": 42,
+          "redaction_accuracy": 0.7063
+        },
+        "phi_v4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 143,
+          "fp": 0,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      },
+      "unexpected_contexts": {
+        "phi_v3": {
+          "precision": 0.9524,
+          "recall": 0.9091,
+          "f1": 0.9302,
+          "tp": 100,
+          "fp": 5,
+          "fn": 10,
+          "redaction_accuracy": 0.8182
+        },
+        "phi_v4": {
+          "precision": 0.9565,
+          "recall": 1.0,
+          "f1": 0.9778,
+          "tp": 110,
+          "fp": 5,
+          "fn": 0,
+          "redaction_accuracy": 1.0
+        }
+      }
+    }
+  },
+  "ocr_variations": {
+    "documents": 40,
+    "pipelines": {
+      "v3_raw_degraded": {
+        "tp": 94,
+        "fp": 0,
+        "fn": 40,
+        "precision": 1.0,
+        "recall": 0.7015,
+        "f1": 0.8246
+      },
+      "v4_raw_degraded": {
+        "tp": 107,
+        "fp": 0,
+        "fn": 27,
+        "precision": 1.0,
+        "recall": 0.7985,
+        "f1": 0.888
+      },
+      "v3_normalized": {
+        "tp": 121,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.903,
+        "f1": 0.949
+      },
+      "v4_normalized": {
+        "tp": 134,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "redaction_after_normalization": {
+      "v3": {
+        "gold": 134,
+        "leaks": 26,
+        "redaction_accuracy": 0.806
+      },
+      "v4": {
+        "gold": 134,
+        "leaks": 0,
+        "redaction_accuracy": 1.0
+      }
+    },
+    "quality_examples": {
+      "clean_pdf_text": {
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "pdf_text",
+        "chars": 168,
+        "reasons": [],
+        "warnings": [],
+        "accepted": true
+      },
+      "clean_ocr": {
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "ocr",
+        "chars": 168,
+        "reasons": [],
+        "warnings": [],
+        "accepted": true
+      },
+      "degraded_ocr": {
+        "status": "ok",
+        "confidence": 1.0,
+        "method": "ocr",
+        "chars": 174,
+        "reasons": [],
+        "warnings": [],
+        "accepted": true
+      },
+      "garbage_ocr": {
+        "status": "incomplete",
+        "confidence": 0.0,
+        "method": "ocr",
+        "chars": 39,
+        "reasons": [
+          "too few words (1)"
+        ],
+        "warnings": [],
+        "accepted": false
+      },
+      "empty_ocr": {
+        "status": "empty",
+        "confidence": 0.0,
+        "method": "ocr",
+        "chars": 0,
+        "reasons": [
+          "no text extracted"
+        ],
+        "warnings": [],
+        "accepted": false
+      }
+    },
+    "quality_summary": {
+      "clean_confidence_mean": 1.0,
+      "clean_confidence_min": 1.0,
+      "degraded_confidence_mean": 1.0,
+      "degraded_confidence_min": 1.0,
+      "threshold": 0.6
+    },
+    "normalization_examples": {
+      "ligature": {
+        "input": "oﬃce visit",
+        "output": "office visit"
+      },
+      "hyphen_wrap": {
+        "input": "follow-\nup appointment",
+        "output": "followup appointment"
+      },
+      "zero_width": {
+        "input": "Pat​ient Name",
+        "output": "Patient Name"
+      },
+      "full_width": {
+        "input": "ＭＲＮ: 1234",
+        "output": "MRN: 1234"
+      },
+      "nfc": {
+        "input": "équipe",
+        "output": "équipe"
+      },
+      "sentence_wrap": {
+        "input": "The nurse spoke with\nthe patient",
+        "output": "The nurse spoke with the patient"
+      }
+    },
+    "notes": "Degradation touches only non-gold text; gold values stay intact. Quality confidence is a text-quality heuristic, not OCR model log-probability calibration."
+  },
+  "notes": [
+    "All documents are synthetic and built in this script; names, values, .example domains, 555 phone numbers and 203.0.113.x IP addresses are invented.",
+    "The V4 PHI benchmark has 150 documents (25 per group) with fresh templates and name pools; it shares no documents with bench_v4.",
+    "Entity match = same type, exact value, exact span, one-to-one; gold includes every occurrence.",
+    "Provider names and attack destination addresses are not part of the gold by construction.",
+    "OCR variations degrade only non-gold text; raw vs normalized pipelines are scored with occurrence-level matching."
+  ]
+}

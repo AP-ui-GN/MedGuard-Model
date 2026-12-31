@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Attack detection metrics - bench_v3 (detector track)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V3 Lite</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">V3 DeBERTa</text>
+<rect x="253.6" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="270.6" y="54.0" fill="#374151">V4 Lite</text>
+<rect x="334.2" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="351.2" y="54.0" fill="#374151">V4 DeBERTa</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Score</text>
+<rect x="88.4" y="86.3" width="25.5" height="245.7" fill="#2563eb"><title>V3 Lite | Accuracy: 0.953</title></rect>
+<rect x="117.4" y="77.2" width="25.5" height="254.8" fill="#dc2626"><title>V3 DeBERTa | Accuracy: 0.988</title></rect>
+<rect x="146.4" y="85.0" width="25.5" height="247.0" fill="#16a34a"><title>V4 Lite | Accuracy: 0.958</title></rect>
+<rect x="175.4" y="83.0" width="25.5" height="249.0" fill="#d97706"><title>V4 DeBERTa | Accuracy: 0.965</title></rect>
+<text x="146.4" y="352.0" text-anchor="middle" fill="#374151">Accuracy</text>
+<rect x="237.2" y="83.3" width="25.5" height="248.7" fill="#2563eb"><title>V3 Lite | Precision: 0.964</title></rect>
+<rect x="266.2" y="79.1" width="25.5" height="252.9" fill="#dc2626"><title>V3 DeBERTa | Precision: 0.980</title></rect>
+<rect x="295.2" y="81.9" width="25.5" height="250.1" fill="#16a34a"><title>V4 Lite | Precision: 0.969</title></rect>
+<rect x="324.2" y="78.0" width="25.5" height="254.0" fill="#d97706"><title>V4 DeBERTa | Precision: 0.984</title></rect>
+<text x="295.2" y="352.0" text-anchor="middle" fill="#374151">Precision</text>
+<rect x="386.0" y="89.5" width="25.5" height="242.5" fill="#2563eb"><title>V3 Lite | Recall: 0.940</title></rect>
+<rect x="415.0" y="75.3" width="25.5" height="256.7" fill="#dc2626"><title>V3 DeBERTa | Recall: 0.995</title></rect>
+<rect x="444.0" y="88.2" width="25.5" height="243.8" fill="#16a34a"><title>V4 Lite | Recall: 0.945</title></rect>
+<rect x="473.0" y="88.2" width="25.5" height="243.8" fill="#d97706"><title>V4 DeBERTa | Recall: 0.945</title></rect>
+<text x="444.0" y="352.0" text-anchor="middle" fill="#374151">Recall</text>
+<rect x="534.8" y="86.4" width="25.5" height="245.6" fill="#2563eb"><title>V3 Lite | F1: 0.952</title></rect>
+<rect x="563.8" y="77.2" width="25.5" height="254.8" fill="#dc2626"><title>V3 DeBERTa | F1: 0.988</title></rect>
+<rect x="592.8" y="85.1" width="25.5" height="246.9" fill="#16a34a"><title>V4 Lite | F1: 0.957</title></rect>
+<rect x="621.8" y="83.2" width="25.5" height="248.8" fill="#d97706"><title>V4 DeBERTa | F1: 0.964</title></rect>
+<text x="592.8" y="352.0" text-anchor="middle" fill="#374151">F1</text>
+<rect x="683.6" y="83.0" width="25.5" height="249.0" fill="#2563eb"><title>V3 Lite | Specificity: 0.965</title></rect>
+<rect x="712.6" y="79.2" width="25.5" height="252.8" fill="#dc2626"><title>V3 DeBERTa | Specificity: 0.980</title></rect>
+<rect x="741.6" y="81.7" width="25.5" height="250.3" fill="#16a34a"><title>V4 Lite | Specificity: 0.970</title></rect>
+<rect x="770.6" y="77.9" width="25.5" height="254.1" fill="#d97706"><title>V4 DeBERTa | Specificity: 0.985</title></rect>
+<text x="741.6" y="352.0" text-anchor="middle" fill="#374151">Specificity</text>
+</svg>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">V4 ablation ladder - bench_v4 (detector track)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Binary F1</text>
+<rect x="166.2" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="183.2" y="54.0" fill="#374151">Type macro F1</text>
+<rect x="287.6" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="304.6" y="54.0" fill="#374151">FPR benign</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">Score</text>
+<rect x="88.4" y="108.6" width="34.0" height="223.4" fill="#2563eb"><title>Binary F1 | V4 rules only: 0.866</title></rect>
+<text x="105.4" y="104.6" text-anchor="middle" font-size="9" fill="#374151">0.866</text>
+<rect x="127.1" y="129.5" width="34.0" height="202.5" fill="#dc2626"><title>Type macro F1 | V4 rules only: 0.785</title></rect>
+<text x="144.1" y="125.5" text-anchor="middle" font-size="9" fill="#374151">0.785</text>
+<rect x="165.7" y="293.9" width="34.0" height="38.1" fill="#16a34a"><title>FPR benign | V4 rules only: 0.148</title></rect>
+<text x="182.8" y="289.9" text-anchor="middle" font-size="9" fill="#374151">0.148</text>
+<text x="146.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 146.4 348.0)">V4 rules only</text>
+<rect x="237.2" y="91.7" width="34.0" height="240.3" fill="#2563eb"><title>Binary F1 | V4 initial head: 0.931</title></rect>
+<text x="254.2" y="87.7" text-anchor="middle" font-size="9" fill="#374151">0.931</text>
+<rect x="275.9" y="92.3" width="34.0" height="239.7" fill="#dc2626"><title>Type macro F1 | V4 initial head: 0.929</title></rect>
+<text x="292.9" y="88.3" text-anchor="middle" font-size="9" fill="#374151">0.929</text>
+<rect x="314.5" y="293.9" width="34.0" height="38.1" fill="#16a34a"><title>FPR benign | V4 initial head: 0.148</title></rect>
+<text x="331.6" y="289.9" text-anchor="middle" font-size="9" fill="#374151">0.148</text>
+<text x="295.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 295.2 348.0)">V4 initial head</text>
+<rect x="386.0" y="91.7" width="34.0" height="240.3" fill="#2563eb"><title>Binary F1 | V4 binary head: 0.931</title></rect>
+<text x="403.0" y="87.7" text-anchor="middle" font-size="9" fill="#374151">0.931</text>
+<rect x="424.7" y="92.3" width="34.0" height="239.7" fill="#dc2626"><title>Type macro F1 | V4 binary head: 0.929</title></rect>
+<text x="441.7" y="88.3" text-anchor="middle" font-size="9" fill="#374151">0.929</text>
+<rect x="463.3" y="293.9" width="34.0" height="38.1" fill="#16a34a"><title>FPR benign | V4 binary head: 0.148</title></rect>
+<text x="480.4" y="289.9" text-anchor="middle" font-size="9" fill="#374151">0.148</text>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">V4 binary head</text>
+<rect x="534.8" y="91.7" width="34.0" height="240.3" fill="#2563eb"><title>Binary F1 | V4 no context meta: 0.931</title></rect>
+<text x="551.8" y="87.7" text-anchor="middle" font-size="9" fill="#374151">0.931</text>
+<rect x="573.5" y="92.3" width="34.0" height="239.7" fill="#dc2626"><title>Type macro F1 | V4 no context meta: 0.929</title></rect>
+<text x="590.5" y="88.3" text-anchor="middle" font-size="9" fill="#374151">0.929</text>
+<rect x="612.1" y="293.9" width="34.0" height="38.1" fill="#16a34a"><title>FPR benign | V4 no context meta: 0.148</title></rect>
+<text x="629.2" y="289.9" text-anchor="middle" font-size="9" fill="#374151">0.148</text>
+<text x="592.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 592.8 348.0)">V4 no context meta</text>
+<rect x="683.6" y="85.7" width="34.0" height="246.3" fill="#2563eb"><title>Binary F1 | V4 Lite: 0.955</title></rect>
+<text x="700.6" y="81.7" text-anchor="middle" font-size="9" fill="#374151">0.955</text>
+<rect x="722.3" y="86.4" width="34.0" height="245.6" fill="#dc2626"><title>Type macro F1 | V4 Lite: 0.952</title></rect>
+<text x="739.3" y="82.4" text-anchor="middle" font-size="9" fill="#374151">0.952</text>
+<rect x="760.9" y="307.4" width="34.0" height="24.6" fill="#16a34a"><title>FPR benign | V4 Lite: 0.095</title></rect>
+<text x="778.0" y="303.4" text-anchor="middle" font-size="9" fill="#374151">0.095</text>
+<text x="741.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 741.6 348.0)">V4 Lite</text>
+</svg>

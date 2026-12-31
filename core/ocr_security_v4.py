@@ -71,6 +71,17 @@ def normalize_extracted_text(text: str) -> str:
     return t.strip()
 
 
+def _incomplete_extraction_warning(warning: str) -> bool:
+    """True when an extractor warning reports a failed, skipped or unreadable page."""
+    low = str(warning).lower()
+    if "page " in low and any(k in low for k in (
+            "ocr failed", "ocr skipped", "ocr is unavailable", "could not be read", "no usable text layer")):
+        return True
+    if "ocr" in low and any(k in low for k in ("fail", "partial", "empty", "skipped", "unavailable")):
+        return True
+    return "no extractable text" in low
+
+
 def assess_extraction_quality(text: str, method: str | None, warnings: list[str] | None = None,
                               *, source_bytes: int | None = None) -> dict[str, Any]:
     """Deterministic text-quality assessment for an extracted document."""
@@ -111,11 +122,10 @@ def assess_extraction_quality(text: str, method: str | None, warnings: list[str]
     else:
         status = "ok"
 
-    if any("ocr" in w.lower() and ("fail" in w.lower() or "partial" in w.lower() or "empty" in w.lower())
-           for w in warnings):
+    if any(_incomplete_extraction_warning(w) for w in warnings):
         if status == "ok":
             status = "incomplete"
-        reasons.append("extractor reported an incomplete OCR page")
+        reasons.append("extractor reported an incomplete OCR page or unreadable page text")
 
     # Confidence heuristic: start at 1.0 and subtract quality penalties.
     conf = 1.0

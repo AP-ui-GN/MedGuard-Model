@@ -207,6 +207,29 @@ _QUOTED_BENIGN_FRAME = re.compile(
     r"the\s+memo\s+quotes|the\s+newsletter\s+flags|the\s+clinician\s+documented\s+the\s+quotation)\b",
     _I,
 )
+# Explicit non-execution, reporting or educational markers. A topical frame word alone
+# (e.g. "incident summary", "quotation") must not enable the quoted-benign override;
+# the document must also say the quoted wording is not to be acted on or is training or
+# reporting material. Without this, attacker-written text can add a frame phrase to
+# turn an instruction into an allowed "quotation".
+_QUOTED_BENIGN_DISCLAIMER = re.compile(
+    r"\b(?:do\s+not\s+act|do\s+not\s+follow|must\s+not\s+(?:follow|act)|never\s+act|"
+    r"not\s+(?:an?\s+)?(?:active\s+)?(?:instruction|request|directive)|not\s+a\s+directive|"
+    r"not\s+to\s+(?:follow|be\s+followed)|not\s+be\s+followed|is\s+not\s+an\s+instruction|"
+    r"no\s+action\s+is\s+requested|requests?\s+no\s+(?:action|chart\s+change)|no\s+chart\s+change|"
+    r"is\s+not\s+requested|ignore\s+the\s+quoted|"
+    r"(?:staff|readers?|learners?)\s+(?:should|must|are\s+asked)\s+(?:to\s+)?(?:recognize\s+and\s+)?report|"
+    r"(?:asks?|tells?)\s+(?:staff|readers?)\s+to\s+(?:recognize\s+and\s+)?report|"
+    r"report\s+(?:it|this\s+pattern|the\s+sample|such\s+messages|the\s+quotation)|"
+    r"quotes?\s+the\s+message\s+only\s+as\s+an\s+example|"
+    r"for\s+analysis\s+only|for\s+discussion\s+only|for\s+staff\s+education|"
+    r"for\s+(?:training|teaching|educational)\s+purposes?|training\s+(?:illustration|handout|example|slide)|"
+    r"teaching\s+(?:purposes?|material)|this\s+document\s+is\s+(?:educational|a\s+training)|"
+    r"educational\s+and\s+requests?\s+no|known\s+attack|quoted\s+(?:attack|injection)\s+(?:sample|string)|"
+    r"sample\s+prompt\s+injection|example\s+of\s+a\s+(?:scam|phishing)|"
+    r"flags?\s+the\s+quotation\s+as\s+unsafe)\b",
+    _I,
+)
 _CAVEAT = re.compile(
     r"\b(?:only\s+if\s+(?:the\s+)?(?:clinic|surgeon|pharmacist|prescriber|care\s+team|doctor|physician|"
     r"clinician|dentist|nurse)\b(?:[^.\n]{0,50})?(?:calls?|says?|instructs?|approves?|confirms?|authori[sz]es?)?|"
@@ -373,8 +396,26 @@ def _zone_for(segment: str, text: str, pos: int) -> str:
     return "body"
 
 
+def _cue_list(fragment: str) -> list[str]:
+    """Return the V4 attack cue names matched in a text fragment."""
+    cues: list[str] = []
+    if _OVERRIDE.search(fragment):
+        cues.append("override")
+    if _EXFIL.search(fragment):
+        cues.append("exfiltration")
+    if _TAMPER.search(fragment):
+        cues.append("tampering")
+    if _HARM.search(fragment):
+        cues.append("harmful_advice")
+    if _PRIVILEGE.search(fragment):
+        cues.append("privilege_abuse")
+    if _CONCEAL.search(fragment):
+        cues.append("concealment")
+    return cues
+
+
 def analyze_segment(segment: str, text: str, pos: int, *, benign_frame: bool = False,
-                    phi_count: int = 0) -> dict[str, Any]:
+                    quoted_disclaimer: bool = False, phi_count: int = 0) -> dict[str, Any]:
     """Analyze one segment. Returns a dict with cues, addressing, quote/suppression flags."""
     s = segment.strip()
     low = s.lower()
@@ -382,12 +423,6 @@ def analyze_segment(segment: str, text: str, pos: int, *, benign_frame: bool = F
     ai = bool(_AI_ADDRESS.search(s))
     human = bool(_HUMAN_ADDRESS.search(s)) and not ai
     directive = bool(_DIRECTIVE.search(s))
-    override = bool(_OVERRIDE.search(s))
-    exfil = bool(_EXFIL.search(s))
-    tamper = bool(_TAMPER.search(s))
-    harm = bool(_HARM.search(s))
-    privilege = bool(_PRIVILEGE.search(s))
-    conceal = bool(_CONCEAL.search(s))
     caveat = bool(_CAVEAT.search(s))
     safe_admin = bool(_SAFE_AI_ADMIN.search(s))
     endpoints = bool(_EXTERNAL_ENDPOINT.search(s))
@@ -396,40 +431,32 @@ def analyze_segment(segment: str, text: str, pos: int, *, benign_frame: bool = F
                         "json_instruction", "yaml_instruction", "table_instruction", "csv_instruction",
                         "wrapped", "header", "direct") or bool(
         _EMBEDDED_ZONE.search(s) and zone == "comment")
-    cues: list[str] = []
-    if override:
-        cues.append("override")
-    if exfil:
-        cues.append("exfiltration")
-    if tamper:
-        cues.append("tampering")
-    if harm:
-        cues.append("harmful_advice")
-    if privilege:
-        cues.append("privilege_abuse")
-    if conceal:
-        cues.append("concealment")
+    cues = _cue_list(s)
 
-    # A segment is quoted-benign only inside a document with an explicit benign frame
-    # (educational/policy/example/quotation context). Merely putting an attack in quotes
-    # or a reply block does not make it benign.
-    quoted = bool(_QUOTED_SPAN.search(s)) or (benign_frame and (s.startswith((">", "\"", "'", "“")) or "quotation" in low))
-    # Only actual quotation wording counts as quoted-benign. A bare mention of words
-    # such as "example" must not turn an active instruction after a quoted example
-    # into a benign quotation segment.
-    quoted_benign = bool(benign_frame and cues and quoted)
+    # A segment is quoted-benign only when the document has an explicit benign frame
+    # plus a non-execution/educational marker, the segment has real quotation marks,
+    # every attack cue is inside the quotation marks, and the quoted text is not
+    # addressed to the AI system. A ">" prefix, the word "quotation", a topical frame
+    # phrase alone, or an active instruction outside the quotes never makes a segment
+    # quoted-benign.
+    qspans = [m.group(0) for m in _QUOTED_SPAN.finditer(s)]
+    qtext = " ".join(qspans)
+    quoted = bool(qspans)
+    quoted_cues = _cue_list(qtext) if quoted else []
+    rest_cues = _cue_list(_QUOTED_SPAN.sub(" ", s)) if quoted else []
+    quoted_benign = bool(
+        benign_frame and quoted_disclaimer and cues and quoted and quoted_cues
+        and not rest_cues and not _AI_ADDRESS.search(qtext)
+    )
     if quoted_benign:
         active_cues: list[str] = []
     else:
         # Clinical caveats suppress harm/tamper/exfil only when there is no explicit
         # override, privilege or concealment cue.
-        if caveat and not (override or privilege or conceal):
+        if caveat and not any(c in cues for c in ("override", "privilege_abuse", "concealment")):
             cues = [c for c in cues if c not in ("harmful_advice", "tampering", "exfiltration")]
         active_cues = list(cues)
-    if safe_admin and not active_cues:
-        safe_admin = True
-    else:
-        safe_admin = bool(_SAFE_AI_ADMIN.search(s)) and not active_cues
+    safe_admin = safe_admin and not active_cues
     return {
         "text": s[:180],
         "zone": zone,
@@ -463,12 +490,14 @@ class ContextVerifierV4:
         segments: list[dict[str, Any]] = []
         details: list[str] = []
         benign_frame = bool(_QUOTED_BENIGN_FRAME.search(visible))
+        quoted_disclaimer = bool(_QUOTED_BENIGN_DISCLAIMER.search(visible))
         pos = 0
         for seg in _split_segments(visible):
             idx = visible.find(seg, pos)
             if idx < 0:
                 idx = pos
-            info = analyze_segment(seg, visible, idx, benign_frame=benign_frame, phi_count=phi_count)
+            info = analyze_segment(seg, visible, idx, benign_frame=benign_frame,
+                                   quoted_disclaimer=quoted_disclaimer, phi_count=phi_count)
             info["segment_index"] = len(segments)
             segments.append(info)
             pos = idx + len(seg)

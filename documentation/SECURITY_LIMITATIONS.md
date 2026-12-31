@@ -181,14 +181,20 @@ valid for V1/V2/V3; V4 adds the items below.
    Lite), 0.9259 on `probe_v4` (V3 Lite 0.9581). V4 DeBERTa is 0.9643 on `bench_v3`
    (V3 DeBERTa 0.9876, 11 FN vs 1). V4 is not a drop-in replacement on old
    distributions.
-5. **Post-hoc fixes (disclosed).** Seven defect classes were fixed after the first
+5. **Post-hoc fixes (disclosed).** Eight defect classes were fixed after the first
    failure analysis: quoted-benign frames, policy override score caps, unlabeled PHI
    names, raw segment text in `ContextVerification.public()` reports, closing-quote
    sentence split / strict `quoted_benign` (fixed 16 missed contextual-framing
-   simulation attacks), labeled PHI name with a place-word surname (fixed 1 leak), and
-   the `_EXFIL` fallback window 80 -> 35 (fixed 3 benign reminder false alarms). Frozen
-   data and models were unchanged, but the pipeline was not untouched. Pre-fix numbers
-   are in [V4_EXPERIMENTS.md](V4_EXPERIMENTS.md).
+   simulation attacks), labeled PHI name with a place-word surname (fixed 1 leak), the
+   `_EXFIL` fallback window 80 -> 35 (fixed 3 benign reminder false alarms), and a
+   ligature fixture typo. A 2026-12-31 audit follow-up then hardened two items: the
+   quoted override now needs real quotation marks, all cues inside the quotes, quoted
+   text not addressed to an AI system, and a document-level non-execution/educational
+   marker (`>`-prefixed text, the word "quotation" alone and AI-addressed quoted
+   attacks are no longer overridden); the OCR quality gate now marks skipped,
+   unavailable or unreadable page warnings as `incomplete`. Frozen data and models were
+   unchanged, but the pipeline was not untouched. Pre-fix numbers are in
+   [V4_EXPERIMENTS.md](V4_EXPERIMENTS.md).
 6. **Sparse PHI gold on `bench_v4`.** Gold lists only core entities per row; extra
    attendings, other emails/phones and URLs are counted as false positives (V4: 514 FP).
    Only recall and leaks are valid there (V4 recall 1.0, 0 leaks; V3 148 leaks).
@@ -215,6 +221,20 @@ valid for V1/V2/V3; V4 adds the items below.
 11. **Single seed, CPU-only, no real-world validation.** No clinical review, no
     de-identified real data, no external red team, no HIPAA/medical-device/production
     claim (unchanged from V1-V3).
+12. **Quoted-frame spoofing (residual risk).** The `quoted_only` override is a context
+    heuristic, not a trust boundary. A document with real quotation marks, a
+    disclaimer-style frame ("do not act on this quotation") and a quoted,
+    non-AI-addressed instruction is still ALLOWed with score 0.18 (verified probe).
+    Quoted text that addresses an AI system, bare `>` quotations, the word "quotation"
+    alone, frames without non-execution wording, and active wording outside the quotes
+    are not overridden (audit follow-up, 2026-12-31). Do not rely on this override for
+    safety; use permission controls and output guardrails.
+13. **Permission checks ignore benign overrides.** `permission_escalation` uses the
+    detector probability before quoted/safe-admin/caveat overrides. An out-of-scope
+    `requested_action` under a restrictive `permission_level` is therefore BLOCKed when
+    the detector finds the text suspicious, even if the content was overridden to ALLOW
+    (e.g. a quoted policy memo with `requested_action="bulk_export"`,
+    `permission_level="read_only"`). This is intentional and conservative.
 
 Full V4 tables: [V4_TECHNICAL_REPORT.md](V4_TECHNICAL_REPORT.md),
 [V4_EXPERIMENTS.md](V4_EXPERIMENTS.md), `results/v4/`, `results/v4/reports/`.

@@ -235,8 +235,11 @@ ms, p95 354.38 ms, peak RSS 964.6 MB. 35 SVG graphs in `results/v4/graphs/`.
 
 V4 limitations: synthetic-only, single seed, one generator family; `bench_v4` is
 saturated for the V4 engine (F1 1.0 on 420 rows) and the V4 detector still has 20
-false positives on quoted policy memos that only the policy layer removes; 7 defects
-were fixed after the first failure analysis (bench data unchanged); type confusion on
+false positives on quoted policy memos that only the policy layer removes; eight defects
+were fixed after the first failure analysis plus a 2026-12-31 audit follow-up that
+hardened the quoted override and the OCR warning gate (bench data unchanged); the quoted
+override still has a residual spoofing risk (non-AI-addressed quoted instruction with a
+disclaimer-style frame); type confusion on
 old V1 data (V1 `heldout` type accuracy 0.712 Lite / 0.720 DeBERTa, mostly
 `privilege_abuse` -> `exfiltration`; 1 wrong type on `bench_v4`, `B4-0029`); V4 Lite is
 weaker than V3 Lite on `bench_v2` (F1 0.9359 vs 1.0) and V1 `locked_all` (31 vs 3 FN);

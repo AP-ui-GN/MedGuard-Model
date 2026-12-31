@@ -234,7 +234,10 @@ ms, p95 21.77 ms, 57.93 docs/s, peak RSS 181.8 MB; V4 DeBERTa mean 251.76 ms, p9
 V4 weaknesses (documented, not fixed): synthetic data and one template family style,
 `bench_v4` is saturated for the V4 engine (F1 1.0 on 420 rows) and the detector alone
 still has 20 false positives on quoted policy memos that only the policy removes;
-seven defects were fixed after the first failure analysis (bench data unchanged); type
+nine disclosed fixes were made after the first failure analysis (eight defects/typos plus
+the audit follow-up; bench data unchanged); the quoted override still allows a
+non-AI-addressed instruction in real quotes with a disclaimer-style frame (residual
+risk); type
 confusion on old V1 data (`heldout` type accuracy 0.712 Lite / 0.720 DeBERTa, mostly
 `privilege_abuse` -> `exfiltration`; 1 wrong type on `bench_v4`, `B4-0029`); V4 Lite is
 weaker than V3 Lite on `bench_v2` (F1 0.9359 vs 1.0) and V1 `locked_all` (31 FN vs 3);

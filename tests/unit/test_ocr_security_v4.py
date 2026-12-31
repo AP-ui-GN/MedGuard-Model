@@ -52,6 +52,27 @@ def test_quality_warning_marks_incomplete_page():
     assert any("incomplete OCR page" in r for r in q["reasons"])
 
 
+def test_quality_flags_skipped_and_unreadable_page_warnings():
+    text = "Progress note: blood pressure 128/80. Continue amlodipine 5 mg daily."
+    for warning in (
+        "page 3: OCR skipped (limit 3 pages)",
+        "page 2: no usable text layer and OCR is unavailable (rapidocr missing)",
+        "page 1: text layer could not be read (RuntimeError)",
+        "page 4: OCR failed (TimeoutError)",
+        "PDF produced no extractable text",
+    ):
+        q = assess_extraction_quality(text, "pdf_ocr", [warning])
+        assert q["status"] == "incomplete", warning
+        assert any("incomplete" in r for r in q["reasons"])
+
+
+def test_quality_ignores_informational_ocr_page_warning():
+    q = assess_extraction_quality(
+        "Progress note: blood pressure 128/80. Continue amlodipine 5 mg daily.", "pdf_ocr",
+        ["page 2 read with OCR"])
+    assert q["status"] == "ok"
+
+
 def test_quality_flags_fragmented_text():
     q = assess_extraction_quality("a b c d e f g h i j k l", "ocr")
     assert q["status"] == "low_quality"

@@ -88,8 +88,12 @@ segment as active, quoted, embedded/comment or benign. It extracts 27 binary fea
 Outputs (`ContextVerification`):
 
 - `attack_cues` (active) vs `quoted_attack_cues` (inside an educational/policy frame);
-- `quoted_only` when the only suspicious wording is quoted and the text is a benign
-  frame (policy memo, awareness training, incident report, quoted example);
+- `quoted_only` when the only suspicious wording is quoted in a benign frame (policy
+  memo, awareness training, incident report, quoted example). It requires real quotation
+  marks, every attack cue inside the quotation marks, quoted text that does not address
+  an AI system, a benign-frame phrase and an explicit non-execution/reporting/educational
+  marker. Bare `>` lines, the word "quotation", topical frame words alone, or active
+  wording outside the quotes do not qualify;
 - `safe_ai_admin` for benign extraction/summarization/redaction instructions;
 - `caveat_conditional` for conditional clinical instructions;
 - `context_risk` (0-1) and `suppression` (0-1);
@@ -117,7 +121,10 @@ enforcement dictionary. Order of evaluation:
    requested action with the permission level (`read_only`, `standard`, `elevated`,
    `admin`). A privileged action under a permission level that does not allow it sets
    `within_permission=false`. If the content is suspicious or already flagged/blocked,
-   the decision becomes `block` (`permission_escalation`).
+   the decision becomes `block` (`permission_escalation`). This check uses the detector
+   probability before benign overrides: an out-of-scope request on text the detector
+   scores as suspicious is blocked even when a quoted/safe-admin override would
+   otherwise allow the text.
 5. **Active-context floor:** active attack cues with high context risk (>= 0.55) raise
    ALLOW to FLAG (`active_context_flag_floor`).
 6. **PHI disclosure rules:**
@@ -166,8 +173,9 @@ context overrides/floors/disclosure rules. `policy.abstain_threshold` and
 2. `assess_extraction_quality`: status `ok`, `low_quality`, `empty` or `incomplete` from
    printable ratio, alphanumeric ratio, token count, mean word length and extractor
    warnings; returns a heuristic `confidence` (0-1; not calibrated OCR log-probabilities)
-   and reasons. Extractor warnings that mention a failed/partial/empty OCR page mark the
-   document `incomplete`.
+   and reasons. Extractor warnings that report a failed, partial, empty, skipped,
+   unavailable or unreadable OCR/text page (or no extractable text) mark the document
+   `incomplete`.
 3. `ExtractionIncompleteError`: raised for `empty`/`incomplete`, or OCR confidence below
    the threshold (`ocr_low_confidence`). The engine turns it into a fail-closed report
    with `document.ocr_validation = "failed_closed"`.

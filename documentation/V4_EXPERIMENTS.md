@@ -129,8 +129,8 @@ Group F1: contact_formats 1.0, narrative_unlabeled 1.0 (V3 0.9692), structured_r
 1.0 (V3 0.8316), tables 1.0 (V3 0.8279), unexpected_contexts 0.9778 (V3 0.9302),
 disclosure_scenarios 0.9524 (V3 0.9524; both precision 0.9091, recall 1.0). V4
 disclosure accuracy 1.0 on 25 documents (present_benign 10, unauthorized_request 5,
-unauthorized_transfer 5, none 5). V4 FP types: PHONE 1 FP, EMAIL 5 FP, other contact
-values 4 FP.
+unauthorized_transfer 5, none 5). V4 FP types: PHONE 5 FP, EMAIL 5 FP (5 in
+unexpected_contexts, 5 in disclosure_scenarios).
 
 OCR variations (40 documents, 134 gold entities, non-gold text degraded): V3 raw
 F1 0.8246 -> V4 raw 0.8880; V3 normalized 0.9490 -> V4 normalized 1.0; redaction after

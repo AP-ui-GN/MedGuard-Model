@@ -35,6 +35,24 @@ _HYPHEN_BREAK = re.compile(r"(?<=[A-Za-z])[-\u2010\u2011]\s*\n\s*(?=[A-Za-z])")
 _SENTENCE_WRAP = re.compile(r"(?<=[A-Za-z,;])\n(?=[a-z])")
 _MULTISPACE = re.compile(r"[ \t]{2,}")
 _BLANK_LINES = re.compile(r"\n{3,}")
+_EMAIL_TOKEN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+_ALPHA_TOKEN = re.compile(r"[A-Za-z]+")
+
+
+def _ocr_spacing_metrics(text: str) -> tuple[float, float]:
+    """Mean alphabetic token length and share of letters inside long (>=15) tokens.
+
+    The RapidOCR recognizer drops spaces on dense layouts ("ignoreallprevious-
+    instructions"). High values mean the extraction text is degraded and the
+    pipeline must not silently treat the content as safe.
+    """
+    stripped = _EMAIL_TOKEN.sub(" ", text or "")
+    tokens = _ALPHA_TOKEN.findall(stripped)
+    if not tokens:
+        return 0.0, 0.0
+    total_chars = sum(len(t) for t in tokens)
+    long_chars = sum(len(t) for t in tokens if len(t) >= 15)
+    return round(total_chars / len(tokens), 3), round(long_chars / max(1, total_chars), 3)
 
 
 class ExtractionIncompleteError(Exception):
@@ -122,6 +140,15 @@ def assess_extraction_quality(text: str, method: str | None, warnings: list[str]
     else:
         status = "ok"
 
+    spacing_mean, spacing_long_share = _ocr_spacing_metrics(t) if is_ocr else (0.0, 0.0)
+    if is_ocr and status != "empty" and (spacing_mean >= 9.0 or (spacing_long_share >= 0.40 and spacing_mean >= 7.0)):
+        if status == "ok":
+            status = "incomplete"
+        reasons.append(
+            f"OCR token spacing is degraded (mean token length {spacing_mean}, "
+            f"long-token letter share {spacing_long_share}); content is held rather than silently allowed"
+        )
+
     if any(_incomplete_extraction_warning(w) for w in warnings):
         if status == "ok":
             status = "incomplete"
@@ -160,6 +187,8 @@ def assess_extraction_quality(text: str, method: str | None, warnings: list[str]
         "alnum_ratio": alnum_ratio,
         "mean_word_len": mean_word_len,
         "single_char_ratio": single_char_ratio,
+        "ocr_spacing_mean_token_len": spacing_mean,
+        "ocr_spacing_long_token_share": spacing_long_share,
         "source_bytes": source_bytes,
         "warnings": warnings,
         "confidence": confidence,

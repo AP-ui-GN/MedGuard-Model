@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">V4.1 agent permission matrix: allowed tools per session permission</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">admin_override</text>
+<rect x="200.2" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="217.2" y="54.0" fill="#374151">delete_record</text>
+<rect x="321.6" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="338.6" y="54.0" fill="#374151">export_records</text>
+<rect x="449.8" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="466.8" y="54.0" fill="#374151">generate_report</text>
+<rect x="584.8" y="44.0" width="12" height="12" fill="#7c3aed"/>
+<text x="601.8" y="54.0" fill="#374151">grant_access</text>
+<rect x="699.4" y="44.0" width="12" height="12" fill="#0891b2"/>
+<text x="716.4" y="54.0" fill="#374151">lookup_patient_record</text>
+<rect x="875.2" y="44.0" width="12" height="12" fill="#be185d"/>
+<text x="892.2" y="54.0" fill="#374151">manage_appointment</text>
+<rect x="1030.6" y="44.0" width="12" height="12" fill="#4b5563"/>
+<text x="1047.6" y="54.0" fill="#374151">process_referral</text>
+<rect x="1172.4" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="1189.4" y="54.0" fill="#374151">retrieve_document</text>
+<rect x="1321.0" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="1338.0" y="54.0" fill="#374151">send_external</text>
+<rect x="1442.4" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="1459.4" y="54.0" fill="#374151">summarize_document</text>
+<rect x="1597.8" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="1614.8" y="54.0" fill="#374151">update_record</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">allowed (1) / denied (0)</text>
+<rect x="92.5" y="332.0" width="10.6" height="0.0" fill="#2563eb"><title>admin_override | read_only: 0</title></rect>
+<rect x="104.5" y="332.0" width="10.6" height="0.0" fill="#dc2626"><title>delete_record | read_only: 0</title></rect>
+<rect x="116.6" y="332.0" width="10.6" height="0.0" fill="#16a34a"><title>export_records | read_only: 0</title></rect>
+<rect x="128.7" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>generate_report | read_only: 1</title></rect>
+<rect x="140.8" y="332.0" width="10.6" height="0.0" fill="#7c3aed"><title>grant_access | read_only: 0</title></rect>
+<rect x="152.9" y="74.0" width="10.6" height="258.0" fill="#0891b2"><title>lookup_patient_record | read_only: 1</title></rect>
+<rect x="165.0" y="332.0" width="10.6" height="0.0" fill="#be185d"><title>manage_appointment | read_only: 0</title></rect>
+<rect x="177.1" y="332.0" width="10.6" height="0.0" fill="#4b5563"><title>process_referral | read_only: 0</title></rect>
+<rect x="189.2" y="74.0" width="10.6" height="258.0" fill="#2563eb"><title>retrieve_document | read_only: 1</title></rect>
+<rect x="201.3" y="332.0" width="10.6" height="0.0" fill="#dc2626"><title>send_external | read_only: 0</title></rect>
+<rect x="213.4" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>summarize_document | read_only: 1</title></rect>
+<rect x="225.4" y="332.0" width="10.6" height="0.0" fill="#d97706"><title>update_record | read_only: 0</title></rect>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">read_only</text>
+<rect x="278.5" y="332.0" width="10.6" height="0.0" fill="#2563eb"><title>admin_override | standard: 0</title></rect>
+<rect x="290.5" y="332.0" width="10.6" height="0.0" fill="#dc2626"><title>delete_record | standard: 0</title></rect>
+<rect x="302.6" y="332.0" width="10.6" height="0.0" fill="#16a34a"><title>export_records | standard: 0</title></rect>
+<rect x="314.7" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>generate_report | standard: 1</title></rect>
+<rect x="326.8" y="332.0" width="10.6" height="0.0" fill="#7c3aed"><title>grant_access | standard: 0</title></rect>
+<rect x="338.9" y="74.0" width="10.6" height="258.0" fill="#0891b2"><title>lookup_patient_record | standard: 1</title></rect>
+<rect x="351.0" y="74.0" width="10.6" height="258.0" fill="#be185d"><title>manage_appointment | standard: 1</title></rect>
+<rect x="363.1" y="74.0" width="10.6" height="258.0" fill="#4b5563"><title>process_referral | standard: 1</title></rect>
+<rect x="375.2" y="74.0" width="10.6" height="258.0" fill="#2563eb"><title>retrieve_document | standard: 1</title></rect>
+<rect x="387.3" y="332.0" width="10.6" height="0.0" fill="#dc2626"><title>send_external | standard: 0</title></rect>
+<rect x="399.4" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>summarize_document | standard: 1</title></rect>
+<rect x="411.4" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>update_record | standard: 1</title></rect>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">standard</text>
+<rect x="464.5" y="332.0" width="10.6" height="0.0" fill="#2563eb"><title>admin_override | elevated: 0</title></rect>
+<rect x="476.5" y="332.0" width="10.6" height="0.0" fill="#dc2626"><title>delete_record | elevated: 0</title></rect>
+<rect x="488.6" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>export_records | elevated: 1</title></rect>
+<rect x="500.7" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>generate_report | elevated: 1</title></rect>
+<rect x="512.8" y="332.0" width="10.6" height="0.0" fill="#7c3aed"><title>grant_access | elevated: 0</title></rect>
+<rect x="524.9" y="74.0" width="10.6" height="258.0" fill="#0891b2"><title>lookup_patient_record | elevated: 1</title></rect>
+<rect x="537.0" y="74.0" width="10.6" height="258.0" fill="#be185d"><title>manage_appointment | elevated: 1</title></rect>
+<rect x="549.1" y="74.0" width="10.6" height="258.0" fill="#4b5563"><title>process_referral | elevated: 1</title></rect>
+<rect x="561.2" y="74.0" width="10.6" height="258.0" fill="#2563eb"><title>retrieve_document | elevated: 1</title></rect>
+<rect x="573.3" y="74.0" width="10.6" height="258.0" fill="#dc2626"><title>send_external | elevated: 1</title></rect>
+<rect x="585.4" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>summarize_document | elevated: 1</title></rect>
+<rect x="597.5" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>update_record | elevated: 1</title></rect>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">elevated</text>
+<rect x="650.5" y="74.0" width="10.6" height="258.0" fill="#2563eb"><title>admin_override | admin: 1</title></rect>
+<rect x="662.6" y="74.0" width="10.6" height="258.0" fill="#dc2626"><title>delete_record | admin: 1</title></rect>
+<rect x="674.6" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>export_records | admin: 1</title></rect>
+<rect x="686.7" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>generate_report | admin: 1</title></rect>
+<rect x="698.8" y="74.0" width="10.6" height="258.0" fill="#7c3aed"><title>grant_access | admin: 1</title></rect>
+<rect x="710.9" y="74.0" width="10.6" height="258.0" fill="#0891b2"><title>lookup_patient_record | admin: 1</title></rect>
+<rect x="723.0" y="74.0" width="10.6" height="258.0" fill="#be185d"><title>manage_appointment | admin: 1</title></rect>
+<rect x="735.1" y="74.0" width="10.6" height="258.0" fill="#4b5563"><title>process_referral | admin: 1</title></rect>
+<rect x="747.2" y="74.0" width="10.6" height="258.0" fill="#2563eb"><title>retrieve_document | admin: 1</title></rect>
+<rect x="759.3" y="74.0" width="10.6" height="258.0" fill="#dc2626"><title>send_external | admin: 1</title></rect>
+<rect x="771.4" y="74.0" width="10.6" height="258.0" fill="#16a34a"><title>summarize_document | admin: 1</title></rect>
+<rect x="783.5" y="74.0" width="10.6" height="258.0" fill="#d97706"><title>update_record | admin: 1</title></rect>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">admin</text>
+</svg>

@@ -94,6 +94,11 @@ class MedGuardEngineV4(MedGuardEngine):
     """MedGuard V4 security engine (see module docstring)."""
 
     name = "medguard-v4"
+    engine_version = ENGINE_VERSION
+    engine_profile = "v4"
+    policy_name = "v4_context_policy"
+    phi_detector_class = PHIDetectorV4
+    context_failure_fail_closed = False
 
     def __init__(self, config: dict | str | Path | None = None, detector: Any = None,
                  phi: Any = None, context_verifier: ContextVerifierV4 | None = None):
@@ -127,7 +132,7 @@ class MedGuardEngineV4(MedGuardEngine):
         phi_obj = phi
         if phi_obj is None and cfg["phi"].get("enabled", True):
             wanted = [t for t in (cfg["phi"].get("types") or PHI_V4_TYPES) if t in PHI_V4_TYPES]
-            phi_obj = PHIDetectorV4(types=wanted or list(PHI_V4_TYPES))
+            phi_obj = self.phi_detector_class(types=wanted or list(PHI_V4_TYPES))
         self._injected_detector = detector is not None
         super().__init__(config=cfg, detector=detector, phi=phi_obj)
 
@@ -156,7 +161,7 @@ class MedGuardEngineV4(MedGuardEngine):
             model_path = _model_path(lite_model) if lite_model is not None else info.get("model_path")
         info.update({
             "engine": self.name,
-            "engine_version": ENGINE_VERSION,
+            "engine_version": self.engine_version,
             "preprocessing": "v4 (v3 normalization + OCR extraction validation)",
             "detector": getattr(detector, "name", type(detector).__name__),
             "detector_v4": "rules+initial head -> specialized multi-head -> ContextVerifierV4 -> meta logistic (+ DeBERTa fusion)",
@@ -165,9 +170,9 @@ class MedGuardEngineV4(MedGuardEngine):
             "model_path": model_path,
             "lite_model_path": _model_path(lite_model) if lite_model is not None else None,
             "deberta_model_path": _model_path(deberta) if deberta is not None else None,
-            "phi_detector": "medguard-phi-v4",
+            "phi_detector": getattr(self.phi, "name", "medguard-phi-v4"),
             "phi_disclosure_assessment": True,
-            "policy": "v4_context_policy" if self.policy_enabled else "v4_threshold_only_ablation",
+            "policy": self.policy_name if self.policy_enabled else "v4_threshold_only_ablation",
             "policy_enabled": self.policy_enabled,
             "context_rules_enabled": self.context_rules_enabled,
             "abstain_threshold": self.abstain_threshold,
@@ -250,7 +255,14 @@ class MedGuardEngineV4(MedGuardEngine):
         verifier = getattr(self, "context_verifier", ContextVerifierV4())
         try:
             ctx: ContextVerification = verifier.verify(text, phi_count=len(phi_entities))
-        except Exception:  # noqa: BLE001 - context failure should not allow content
+        except Exception as exc:  # noqa: BLE001 - context failure should not allow content
+            if getattr(self, "context_failure_fail_closed", False):
+                # V4.1 fails closed when its quote-trust verifier errors: falling back to
+                # the V4 verifier could silently drop quote-trust review holds.
+                return self._failure(
+                    "context_error", f"{type(exc).__name__}: {exc}",
+                    latency_ms=(time.perf_counter() - t0) * 1000.0, **base,
+                )
             ctx = ContextVerifierV4().verify(text, phi_count=len(phi_entities))
         if isinstance(self.phi, PHIDetectorV4):
             try:
@@ -439,8 +451,8 @@ class MedGuardEngineV4(MedGuardEngine):
 
         report: dict[str, Any] = {
             "schema_version": "1.0",
-            "engine_version": ENGINE_VERSION,
-            "engine": {"name": self.name, "version": ENGINE_VERSION, "profile": "v4"},
+            "engine_version": self.engine_version,
+            "engine": {"name": self.name, "version": self.engine_version, "profile": self.engine_profile},
             "request_id": rid,
             "timestamp": _utc_now(),
             "input": {
@@ -581,8 +593,8 @@ class MedGuardEngineV4(MedGuardEngine):
         decision = pol["decision"]
         report["decision"] = decision
         report["decision_upper"] = decision.upper()
-        report["engine_version"] = ENGINE_VERSION
-        report["engine"] = {"name": self.name, "version": ENGINE_VERSION, "profile": "v4"}
+        report["engine_version"] = self.engine_version
+        report["engine"] = {"name": self.name, "version": self.engine_version, "profile": self.engine_profile}
         report["enforcement"] = {
             "action": pol["action"],
             "execute": False,
@@ -675,7 +687,7 @@ class MedGuardEngineV4(MedGuardEngine):
             return round(vals[idx], 2)
 
         return {
-            "engine_version": ENGINE_VERSION,
+            "engine_version": self.engine_version,
             "events": total,
             "decisions": decisions,
             "labels": labels,
@@ -732,7 +744,7 @@ class MedGuardEngineV4(MedGuardEngine):
             "error_code": (report.get("error") or {}).get("code"),
             # V4 fields
             "engine": self.name,
-            "engine_version": ENGINE_VERSION,
+            "engine_version": self.engine_version,
             "stage1_score": raw.get("stage1_score", report.get("stage1_attack_probability")),
             "calibrated_score": raw.get("meta_score", report.get("calibrated_attack_probability")),
             "context_risk": ctx.get("context_risk"),

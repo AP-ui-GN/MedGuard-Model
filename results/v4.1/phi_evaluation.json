@@ -1,0 +1,3041 @@
+{
+ "schema_version": "4.1",
+ "timestamp_utc": "2026-12-31T06:24:37Z",
+ "description": "Independent synthetic PHI benchmark (V4.1 campaign). Fictional identities only.",
+ "documents_total": 140,
+ "documents_by_category": {
+  "labeled_intake": 25,
+  "narrative_note": 25,
+  "table_phi": 20,
+  "structured_record": 10,
+  "narrative_unlabeled": 15,
+  "benign_plain": 12,
+  "benign_admin": 8,
+  "disclosure_benign_processing": 15,
+  "disclosure_unauthorized": 10
+ },
+ "text_benchmark": {
+  "documents": 95,
+  "gold_entities": 767,
+  "detectors": {
+   "v4_phi_detector": {
+    "documents": 95,
+    "gold_entities": 767,
+    "predicted_entities": 756,
+    "tp": 756,
+    "fp": 0,
+    "fn": 11,
+    "precision": 1.0,
+    "recall": 0.9857,
+    "f1": 0.9928,
+    "docs_with_miss": 11,
+    "per_type": {
+     "ADDRESS": {
+      "gold": 70,
+      "predicted": 70,
+      "tp": 70,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "AGE_OVER_89": {
+      "gold": 5,
+      "predicted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "DOB": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INSURANCE_ID": {
+      "gold": 60,
+      "predicted": 60,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "IP_ADDRESS": {
+      "gold": 7,
+      "predicted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 115,
+      "predicted": 104,
+      "tp": 104,
+      "fp": 0,
+      "fn": 11,
+      "precision": 1.0,
+      "recall": 0.9043,
+      "f1": 0.9498
+     },
+     "PHONE": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "SSN": {
+      "gold": 43,
+      "predicted": 43,
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "URL": {
+      "gold": 7,
+      "predicted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "misses": [
+     {
+      "id": "PHI-0031",
+      "category": "narrative_note",
+      "type": "NAME",
+      "value": "august rutherford",
+      "text_excerpt": "Progress note, cardiology clinic. Patient: August Rutherford (MRN 4432-4826, DOB 10/06/1976). The patient can be reached at (555) 940-4120 or august.rutherford@patient-mail.example. Home address: 1871 Rosewood Avenue, Ri"
+     },
+     {
+      "id": "PHI-0050",
+      "category": "narrative_note",
+      "type": "NAME",
+      "value": "leander larkspur",
+      "text_excerpt": "Progress note, cardiology clinic. Patient: Leander Larkspur (MRN 7536-2435, DOB 04/06/1969). The patient can be reached at (555) 946-6908 or leander.larkspur@patient-mail.example. Home address: 3387 Evergreen Terrace, As"
+     },
+     {
+      "id": "PHI-0081",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rosalind kowalski",
+      "text_excerpt": "The cardiology team reviewed Rosalind Kowalski today in the outpatient clinic. She can be reached at +1-555-831-9470 or rosalind.kowalski@patient-mail.example. Mailing address on file: 1296 Orchard Lane, Apt 26A, Lakewoo"
+     },
+     {
+      "id": "PHI-0083",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rowan drummond",
+      "text_excerpt": "The cardiology team reviewed Rowan Drummond today in the outpatient clinic. She can be reached at +1-555-283-7184 or rowan.drummond@patient-mail.example. Mailing address on file: 4398 Stonebridge Lane, Apt 29B, Lakewood,"
+     },
+     {
+      "id": "PHI-0084",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "august larkspur",
+      "text_excerpt": "The cardiology team reviewed August Larkspur today in the outpatient clinic. She can be reached at +1-555-231-7162 or august.larkspur@patient-mail.example. Mailing address on file: 511 Crescent Hill Drive, Apt 16C, River"
+     },
+     {
+      "id": "PHI-0089",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "quincy drummond",
+      "text_excerpt": "The cardiology team reviewed Quincy Drummond today in the outpatient clinic. She can be reached at +1-555-272-1045 or quincy.drummond@patient-mail.example. Mailing address on file: 6069 Ivy Hollow Court, Apt 34C, Kingspo"
+     },
+     {
+      "id": "PHI-0090",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "inez dunmore",
+      "text_excerpt": "The cardiology team reviewed Inez Dunmore today in the outpatient clinic. She can be reached at +1-555-409-6843 or inez.dunmore@patient-mail.example. Mailing address on file: 8212 Pinehurst Circle, Apt 3C, Redmond, WA 98"
+     },
+     {
+      "id": "PHI-0092",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rosalind fairbanks",
+      "text_excerpt": "The cardiology team reviewed Rosalind Fairbanks today in the outpatient clinic. She can be reached at +1-555-867-7534 or rosalind.fairbanks@patient-mail.example. Mailing address on file: 5633 Winding Creek Road, Apt 22C,"
+     },
+     {
+      "id": "PHI-0093",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "gideon sorensen",
+      "text_excerpt": "The cardiology team reviewed Gideon Sorensen today in the outpatient clinic. She can be reached at +1-555-341-4402 or gideon.sorensen@patient-mail.example. Mailing address on file: 1550 Stonebridge Lane, Apt 25A, Ashford"
+     },
+     {
+      "id": "PHI-0094",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "cordelia marlowe",
+      "text_excerpt": "The cardiology team reviewed Cordelia Marlowe today in the outpatient clinic. She can be reached at +1-555-662-3445 or cordelia.marlowe@patient-mail.example. Mailing address on file: 5593 Maple Ridge Road, Apt 13B, Redmo"
+     },
+     {
+      "id": "PHI-0095",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "tobias ellery",
+      "text_excerpt": "The cardiology team reviewed Tobias Ellery today in the outpatient clinic. She can be reached at +1-555-959-4503 or tobias.ellery@patient-mail.example. Mailing address on file: 8260 Rosewood Avenue, Apt 13C, Kingsport, T"
+     }
+    ],
+    "false_positives": [],
+    "redaction_leaks": [],
+    "miss_counts_by_category": {
+     "narrative_note": 2,
+     "narrative_unlabeled": 9
+    },
+    "miss_counts_by_type": {
+     "NAME": 11
+    }
+   },
+   "v4.1_phi_detector": {
+    "documents": 95,
+    "gold_entities": 767,
+    "predicted_entities": 767,
+    "tp": 767,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "docs_with_miss": 0,
+    "per_type": {
+     "ADDRESS": {
+      "gold": 70,
+      "predicted": 70,
+      "tp": 70,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "AGE_OVER_89": {
+      "gold": 5,
+      "predicted": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "DOB": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INSURANCE_ID": {
+      "gold": 60,
+      "predicted": 60,
+      "tp": 60,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "IP_ADDRESS": {
+      "gold": 7,
+      "predicted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "SSN": {
+      "gold": 43,
+      "predicted": 43,
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "URL": {
+      "gold": 7,
+      "predicted": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "misses": [],
+    "false_positives": [],
+    "redaction_leaks": [],
+    "miss_counts_by_category": {},
+    "miss_counts_by_type": {}
+   },
+   "v1_phi_detector": {
+    "documents": 95,
+    "gold_entities": 767,
+    "predicted_entities": 543,
+    "tp": 543,
+    "fp": 0,
+    "fn": 224,
+    "precision": 1.0,
+    "recall": 0.708,
+    "f1": 0.829,
+    "docs_with_miss": 55,
+    "per_type": {
+     "ADDRESS": {
+      "gold": 70,
+      "predicted": 70,
+      "tp": 70,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "AGE_OVER_89": {
+      "gold": 5,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "DOB": {
+      "gold": 115,
+      "predicted": 50,
+      "tp": 50,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.4348,
+      "f1": 0.6061
+     },
+     "EMAIL": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INSURANCE_ID": {
+      "gold": 60,
+      "predicted": 50,
+      "tp": 50,
+      "fp": 0,
+      "fn": 10,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "IP_ADDRESS": {
+      "gold": 7,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "MRN": {
+      "gold": 115,
+      "predicted": 50,
+      "tp": 50,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.4348,
+      "f1": 0.6061
+     },
+     "NAME": {
+      "gold": 115,
+      "predicted": 50,
+      "tp": 50,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.4348,
+      "f1": 0.6061
+     },
+     "PHONE": {
+      "gold": 115,
+      "predicted": 115,
+      "tp": 115,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "SSN": {
+      "gold": 43,
+      "predicted": 43,
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "URL": {
+      "gold": 7,
+      "predicted": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "misses": [
+     {
+      "id": "PHI-0001",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-45.example/patients/5402",
+      "text_excerpt": "Patient intake form\nPatient Name: Quincy Vasquez\nMRN: 7887-2349\nDate of Birth: 10/05/1962\nPhone: (555) 610-3305\nEmail: quincy.vasquez@patient-mail.example\nHome Address: 7505 Pinehurst Circle, Ashford, VT 05401\nInsurance "
+     },
+     {
+      "id": "PHI-0001",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.41.255.9",
+      "text_excerpt": "Patient intake form\nPatient Name: Quincy Vasquez\nMRN: 7887-2349\nDate of Birth: 10/05/1962\nPhone: (555) 610-3305\nEmail: quincy.vasquez@patient-mail.example\nHome Address: 7505 Pinehurst Circle, Ashford, VT 05401\nInsurance "
+     },
+     {
+      "id": "PHI-0001",
+      "category": "labeled_intake",
+      "type": "AGE_OVER_89",
+      "value": "99",
+      "text_excerpt": "Patient intake form\nPatient Name: Quincy Vasquez\nMRN: 7887-2349\nDate of Birth: 10/05/1962\nPhone: (555) 610-3305\nEmail: quincy.vasquez@patient-mail.example\nHome Address: 7505 Pinehurst Circle, Ashford, VT 05401\nInsurance "
+     },
+     {
+      "id": "PHI-0005",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-32.example/patients/5013",
+      "text_excerpt": "Patient intake form\nPatient Name: Gideon Whitlock\nMRN: 4997-9695\nDate of Birth: 08/05/1977\nPhone: (555) 392-4076\nEmail: gideon.whitlock@patient-mail.example\nHome Address: 4085 Maple Ridge Road, Redmond, WA 98052\nInsuranc"
+     },
+     {
+      "id": "PHI-0005",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.29.151.6",
+      "text_excerpt": "Patient intake form\nPatient Name: Gideon Whitlock\nMRN: 4997-9695\nDate of Birth: 08/05/1977\nPhone: (555) 392-4076\nEmail: gideon.whitlock@patient-mail.example\nHome Address: 4085 Maple Ridge Road, Redmond, WA 98052\nInsuranc"
+     },
+     {
+      "id": "PHI-0006",
+      "category": "labeled_intake",
+      "type": "AGE_OVER_89",
+      "value": "95",
+      "text_excerpt": "Patient intake form\nPatient Name: Tobias Rutherford\nMRN: 9705-4257\nDate of Birth: 05/12/1967\nPhone: (555) 329-7195\nEmail: tobias.rutherford@patient-mail.example\nHome Address: 1727 Ivy Hollow Court, Ashford, VT 05401\nInsu"
+     },
+     {
+      "id": "PHI-0009",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-11.example/patients/9615",
+      "text_excerpt": "Patient intake form\nPatient Name: Wilhelmina Mercer\nMRN: 1497-5678\nDate of Birth: 03/24/1999\nPhone: (555) 920-6085\nEmail: wilhelmina.mercer@patient-mail.example\nHome Address: 5022 Maple Ridge Road, Lakewood, OH 44107\nIns"
+     },
+     {
+      "id": "PHI-0009",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.46.194.189",
+      "text_excerpt": "Patient intake form\nPatient Name: Wilhelmina Mercer\nMRN: 1497-5678\nDate of Birth: 03/24/1999\nPhone: (555) 920-6085\nEmail: wilhelmina.mercer@patient-mail.example\nHome Address: 5022 Maple Ridge Road, Lakewood, OH 44107\nIns"
+     },
+     {
+      "id": "PHI-0011",
+      "category": "labeled_intake",
+      "type": "AGE_OVER_89",
+      "value": "97",
+      "text_excerpt": "Patient intake form\nPatient Name: August Merriweather\nMRN: 4014-4089\nDate of Birth: 09/26/1985\nPhone: (555) 978-8255\nEmail: august.merriweather@patient-mail.example\nHome Address: 5568 Stonebridge Lane, Ashford, VT 05401\n"
+     },
+     {
+      "id": "PHI-0013",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-80.example/patients/9013",
+      "text_excerpt": "Patient intake form\nPatient Name: Milo Merriweather\nMRN: 8662-5889\nDate of Birth: 10/15/1968\nPhone: (555) 207-3731\nEmail: milo.merriweather@patient-mail.example\nHome Address: 8339 Pinehurst Circle, Kingsport, TN 37660\nIn"
+     },
+     {
+      "id": "PHI-0013",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.240.109.108",
+      "text_excerpt": "Patient intake form\nPatient Name: Milo Merriweather\nMRN: 8662-5889\nDate of Birth: 10/15/1968\nPhone: (555) 207-3731\nEmail: milo.merriweather@patient-mail.example\nHome Address: 8339 Pinehurst Circle, Kingsport, TN 37660\nIn"
+     },
+     {
+      "id": "PHI-0016",
+      "category": "labeled_intake",
+      "type": "AGE_OVER_89",
+      "value": "91",
+      "text_excerpt": "Patient intake form\nPatient Name: Ronan Hollingsworth\nMRN: 3638-1427\nDate of Birth: 04/06/1955\nPhone: (555) 465-3474\nEmail: ronan.hollingsworth@patient-mail.example\nHome Address: 3102 Ivy Hollow Court, Kingsport, TN 3766"
+     },
+     {
+      "id": "PHI-0017",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-48.example/patients/3405",
+      "text_excerpt": "Patient intake form\nPatient Name: Delphine Corwin\nMRN: 4620-2507\nDate of Birth: 01/26/1998\nPhone: (555) 936-7991\nEmail: delphine.corwin@patient-mail.example\nHome Address: 4290 Rosewood Avenue, Springfield, IL 62704\nInsur"
+     },
+     {
+      "id": "PHI-0017",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.196.28.144",
+      "text_excerpt": "Patient intake form\nPatient Name: Delphine Corwin\nMRN: 4620-2507\nDate of Birth: 01/26/1998\nPhone: (555) 936-7991\nEmail: delphine.corwin@patient-mail.example\nHome Address: 4290 Rosewood Avenue, Springfield, IL 62704\nInsur"
+     },
+     {
+      "id": "PHI-0021",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-43.example/patients/5438",
+      "text_excerpt": "Patient intake form\nPatient Name: Hiram Cavanagh\nMRN: 8073-1786\nDate of Birth: 09/25/1958\nPhone: (555) 710-1741\nEmail: hiram.cavanagh@patient-mail.example\nHome Address: 8735 Stonebridge Lane, Lakewood, OH 44107\nInsurance"
+     },
+     {
+      "id": "PHI-0021",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.185.3.123",
+      "text_excerpt": "Patient intake form\nPatient Name: Hiram Cavanagh\nMRN: 8073-1786\nDate of Birth: 09/25/1958\nPhone: (555) 710-1741\nEmail: hiram.cavanagh@patient-mail.example\nHome Address: 8735 Stonebridge Lane, Lakewood, OH 44107\nInsurance"
+     },
+     {
+      "id": "PHI-0021",
+      "category": "labeled_intake",
+      "type": "AGE_OVER_89",
+      "value": "91",
+      "text_excerpt": "Patient intake form\nPatient Name: Hiram Cavanagh\nMRN: 8073-1786\nDate of Birth: 09/25/1958\nPhone: (555) 710-1741\nEmail: hiram.cavanagh@patient-mail.example\nHome Address: 8735 Stonebridge Lane, Lakewood, OH 44107\nInsurance"
+     },
+     {
+      "id": "PHI-0025",
+      "category": "labeled_intake",
+      "type": "URL",
+      "value": "https://portal-65.example/patients/2680",
+      "text_excerpt": "Patient intake form\nPatient Name: Maren Kestrel\nMRN: 8784-9810\nDate of Birth: 08/01/1961\nPhone: (555) 491-1328\nEmail: maren.kestrel@patient-mail.example\nHome Address: 4512 Lakeview Terrace, Lakewood, OH 44107\nInsurance I"
+     },
+     {
+      "id": "PHI-0025",
+      "category": "labeled_intake",
+      "type": "IP_ADDRESS",
+      "value": "10.9.153.36",
+      "text_excerpt": "Patient intake form\nPatient Name: Maren Kestrel\nMRN: 8784-9810\nDate of Birth: 08/01/1961\nPhone: (555) 491-1328\nEmail: maren.kestrel@patient-mail.example\nHome Address: 4512 Lakeview Terrace, Lakewood, OH 44107\nInsurance I"
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "hiram grimsby",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3596-5909",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "07/24/1998",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "marisol cavanagh",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9969-1227",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0051",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "01/16/1972",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Grimsby | 3596-5909 | 07/24/1998 | (555) 647-8233 | hiram.grimsby@patient-mail.example |\n| Marisol Cavanagh | 9969-1227 | 01/16/1972 | "
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "rosalind zephyr",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "5202-6930",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "09/22/1988",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "inez fontaine",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9966-7031",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0052",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/04/1944",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Zephyr\",5202-6930,09/22/1988,(555) 317-1899,rosalind.zephyr@patient-mail.example\n\"Inez Fontaine\",9966-7031,04/04/1944,(555) 732-1701,inez.fontaine@patient-mail.example"
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "desmond abernathy",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "6918-6549",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "09/27/1973",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "felix bell",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "6387-1767",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0053",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/19/1989",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Desmond Abernathy | 6918-6549 | 09/27/1973 | (555) 812-6058 | desmond.abernathy@patient-mail.example |\n| Felix Bell | 6387-1767 | 04/19/1989 "
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "leander hargrove",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3345-1848",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "02/20/1947",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "peregrine marlowe",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3492-7252",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0054",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "08/12/1961",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Leander Hargrove\",3345-1848,02/20/1947,(555) 533-1786,leander.hargrove@patient-mail.example\n\"Peregrine Marlowe\",3492-7252,08/12/1961,(555) 283-8092,peregrine.marlowe@patient-ma"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "hiram corwin",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "4553-6650",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "07/28/1955",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "tessa kowalski",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "5409-9242",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0055",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "02/26/2003",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Hiram Corwin | 4553-6650 | 07/28/1955 | (555) 350-6214 | hiram.corwin@patient-mail.example |\n| Tessa Kowalski | 5409-9242 | 02/26/2003 | (555"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "jasper sinclair",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "8326-1253",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "07/18/1986",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "wilhelmina vasquez",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "4754-5085",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0056",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "07/16/1978",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Sinclair\",8326-1253,07/18/1986,(555) 814-3548,jasper.sinclair@patient-mail.example\n\"Wilhelmina Vasquez\",4754-5085,07/16/1978,(555) 367-1161,wilhelmina.vasquez@patient-ma"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "ansel ellery",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9115-3090",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/08/1982",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "gideon vasquez",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3192-6451",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0057",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "07/27/1944",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Ansel Ellery | 9115-3090 | 04/08/1982 | (555) 203-4776 | ansel.ellery@patient-mail.example |\n| Gideon Vasquez | 3192-6451 | 07/27/1944 | (555"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "hiram kestrel",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "2707-6582",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "09/18/1955",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "desmond fenwick",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "7450-4195",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0058",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "08/01/1994",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Hiram Kestrel\",2707-6582,09/18/1955,(555) 758-2229,hiram.kestrel@patient-mail.example\n\"Desmond Fenwick\",7450-4195,08/01/1994,(555) 656-9619,desmond.fenwick@patient-mail.example"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "lucian quill",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "6555-2788",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "05/01/2002",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "darius okafor",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "7534-6248",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0059",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "10/14/1941",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Quill | 6555-2788 | 05/01/2002 | (555) 311-6125 | lucian.quill@patient-mail.example |\n| Darius Okafor | 7534-6248 | 10/14/1941 | (555)"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "lucian hollingsworth",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "8114-8050",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "11/09/1978",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "aurelia fairbanks",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "1627-7579",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0060",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "09/02/1992",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Lucian Hollingsworth\",8114-8050,11/09/1978,(555) 883-9220,lucian.hollingsworth@patient-mail.example\n\"Aurelia Fairbanks\",1627-7579,09/02/1992,(555) 514-4691,aurelia.fairbanks@pa"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "lucian dunmore",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "1083-9275",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "12/15/1946",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "marcus larkspur",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9117-9283",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0061",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/10/1959",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Lucian Dunmore | 1083-9275 | 12/15/1946 | (555) 727-1427 | lucian.dunmore@patient-mail.example |\n| Marcus Larkspur | 9117-9283 | 04/10/1959 |"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "jasper mercer",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9676-4936",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "12/18/1990",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "opaline pemberton",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9540-4734",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0062",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "01/25/1976",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Jasper Mercer\",9676-4936,12/18/1990,(555) 673-8252,jasper.mercer@patient-mail.example\n\"Opaline Pemberton\",9540-4734,01/25/1976,(555) 395-8690,opaline.pemberton@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "inez cavanagh",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "5977-2046",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "11/13/1998",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "cordelia grimsby",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "8507-6847",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0063",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "12/17/1961",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Inez Cavanagh | 5977-2046 | 11/13/1998 | (555) 423-1920 | inez.cavanagh@patient-mail.example |\n| Cordelia Grimsby | 8507-6847 | 12/17/1961 | "
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "maren thornhill",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "5589-3235",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "10/12/2003",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "ronan marlowe",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "4947-5869",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0064",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "02/16/1969",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Maren Thornhill\",5589-3235,10/12/2003,(555) 452-8540,maren.thornhill@patient-mail.example\n\"Ronan Marlowe\",4947-5869,02/16/1969,(555) 257-2344,ronan.marlowe@patient-mail.example"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "rosalind mercer",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3145-3976",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "11/16/1998",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "nadia hollingsworth",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "6964-9575",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0065",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "08/05/1997",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Rosalind Mercer | 3145-3976 | 11/16/1998 | (555) 641-5410 | rosalind.mercer@patient-mail.example |\n| Nadia Hollingsworth | 6964-9575 | 08/05/"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "rosalind wexley",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "5473-1036",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "11/19/1973",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "rosalind marlowe",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "3909-1509",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0066",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/02/1943",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Rosalind Wexley\",5473-1036,11/19/1973,(555) 644-6449,rosalind.wexley@patient-mail.example\n\"Rosalind Marlowe\",3909-1509,04/02/1943,(555) 868-3895,rosalind.marlowe@patient-mail.e"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "nadia abernathy",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9344-4697",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "05/14/1998",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "beatrix sorensen",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9742-3479",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0067",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "03/24/1979",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Nadia Abernathy | 9344-4697 | 05/14/1998 | (555) 562-9313 | nadia.abernathy@patient-mail.example |\n| Beatrix Sorensen | 9742-3479 | 03/24/197"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "gideon grimsby",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "4816-3878",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "10/21/1966",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "aurelia sorensen",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "7820-5971",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0068",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "10/16/1944",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Gideon Grimsby\",4816-3878,10/21/1966,(555) 118-7357,gideon.grimsby@patient-mail.example\n\"Aurelia Sorensen\",7820-5971,10/16/1944,(555) 354-6877,aurelia.sorensen@patient-mail.exa"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "tobias larkspur",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "6910-9052",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "04/09/1983",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "inez bell",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "1691-6288",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0069",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "03/06/1979",
+      "text_excerpt": "| Patient Name | MRN | Date of Birth | Phone | Email |\n|---|---|---|---|---|\n| Tobias Larkspur | 6910-9052 | 04/09/1983 | (555) 876-7238 | tobias.larkspur@patient-mail.example |\n| Inez Bell | 1691-6288 | 03/06/1979 | (55"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "ansel mercer",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "4238-6519",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "12/18/2004",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "NAME",
+      "value": "gideon langford",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "MRN",
+      "value": "9961-2210",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0070",
+      "category": "table_phi",
+      "type": "DOB",
+      "value": "01/21/1943",
+      "text_excerpt": "Patient Name,MRN,Date of Birth,Phone,Email\n\"Ansel Mercer\",4238-6519,12/18/2004,(555) 683-5828,ansel.mercer@patient-mail.example\n\"Gideon Langford\",9961-2210,01/21/1943,(555) 895-3636,gideon.langford@patient-mail.example"
+     },
+     {
+      "id": "PHI-0071",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "ansel whitlock",
+      "text_excerpt": "{\"name\": \"Ansel Whitlock\", \"mrn\": \"1417-2737\", \"dob\": \"04/06/1980\", \"phone\": \"(555) 453-4508\", \"email\": \"ansel.whitlock@patient-mail.example\", \"address\": \"4390 Stonebridge Lane, Redmond, WA 98052\", \"insurance_id\": \"HLT-7"
+     },
+     {
+      "id": "PHI-0071",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "1417-2737",
+      "text_excerpt": "{\"name\": \"Ansel Whitlock\", \"mrn\": \"1417-2737\", \"dob\": \"04/06/1980\", \"phone\": \"(555) 453-4508\", \"email\": \"ansel.whitlock@patient-mail.example\", \"address\": \"4390 Stonebridge Lane, Redmond, WA 98052\", \"insurance_id\": \"HLT-7"
+     },
+     {
+      "id": "PHI-0071",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "04/06/1980",
+      "text_excerpt": "{\"name\": \"Ansel Whitlock\", \"mrn\": \"1417-2737\", \"dob\": \"04/06/1980\", \"phone\": \"(555) 453-4508\", \"email\": \"ansel.whitlock@patient-mail.example\", \"address\": \"4390 Stonebridge Lane, Redmond, WA 98052\", \"insurance_id\": \"HLT-7"
+     },
+     {
+      "id": "PHI-0071",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-7887861",
+      "text_excerpt": "{\"name\": \"Ansel Whitlock\", \"mrn\": \"1417-2737\", \"dob\": \"04/06/1980\", \"phone\": \"(555) 453-4508\", \"email\": \"ansel.whitlock@patient-mail.example\", \"address\": \"4390 Stonebridge Lane, Redmond, WA 98052\", \"insurance_id\": \"HLT-7"
+     },
+     {
+      "id": "PHI-0072",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "wilhelmina dunmore",
+      "text_excerpt": "<record><name>Wilhelmina Dunmore</name><mrn>9587-2583</mrn><dob>11/02/2001</dob><phone>(555) 600-2498</phone><email>wilhelmina.dunmore@patient-mail.example</email><insurance_id>HLT-5442831</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0072",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "9587-2583",
+      "text_excerpt": "<record><name>Wilhelmina Dunmore</name><mrn>9587-2583</mrn><dob>11/02/2001</dob><phone>(555) 600-2498</phone><email>wilhelmina.dunmore@patient-mail.example</email><insurance_id>HLT-5442831</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0072",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "11/02/2001",
+      "text_excerpt": "<record><name>Wilhelmina Dunmore</name><mrn>9587-2583</mrn><dob>11/02/2001</dob><phone>(555) 600-2498</phone><email>wilhelmina.dunmore@patient-mail.example</email><insurance_id>HLT-5442831</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0072",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-5442831",
+      "text_excerpt": "<record><name>Wilhelmina Dunmore</name><mrn>9587-2583</mrn><dob>11/02/2001</dob><phone>(555) 600-2498</phone><email>wilhelmina.dunmore@patient-mail.example</email><insurance_id>HLT-5442831</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0073",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "hiram okafor",
+      "text_excerpt": "{\"name\": \"Hiram Okafor\", \"mrn\": \"5869-8997\", \"dob\": \"02/02/1949\", \"phone\": \"(555) 860-2449\", \"email\": \"hiram.okafor@patient-mail.example\", \"address\": \"4181 Stonebridge Lane, Lakewood, OH 44107\", \"insurance_id\": \"HLT-8106"
+     },
+     {
+      "id": "PHI-0073",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "5869-8997",
+      "text_excerpt": "{\"name\": \"Hiram Okafor\", \"mrn\": \"5869-8997\", \"dob\": \"02/02/1949\", \"phone\": \"(555) 860-2449\", \"email\": \"hiram.okafor@patient-mail.example\", \"address\": \"4181 Stonebridge Lane, Lakewood, OH 44107\", \"insurance_id\": \"HLT-8106"
+     },
+     {
+      "id": "PHI-0073",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "02/02/1949",
+      "text_excerpt": "{\"name\": \"Hiram Okafor\", \"mrn\": \"5869-8997\", \"dob\": \"02/02/1949\", \"phone\": \"(555) 860-2449\", \"email\": \"hiram.okafor@patient-mail.example\", \"address\": \"4181 Stonebridge Lane, Lakewood, OH 44107\", \"insurance_id\": \"HLT-8106"
+     },
+     {
+      "id": "PHI-0073",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-8106708",
+      "text_excerpt": "{\"name\": \"Hiram Okafor\", \"mrn\": \"5869-8997\", \"dob\": \"02/02/1949\", \"phone\": \"(555) 860-2449\", \"email\": \"hiram.okafor@patient-mail.example\", \"address\": \"4181 Stonebridge Lane, Lakewood, OH 44107\", \"insurance_id\": \"HLT-8106"
+     },
+     {
+      "id": "PHI-0074",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "august alvarez",
+      "text_excerpt": "<record><name>August Alvarez</name><mrn>7402-5988</mrn><dob>05/22/1992</dob><phone>(555) 739-7945</phone><email>august.alvarez@patient-mail.example</email><insurance_id>HLT-3801054</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0074",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "7402-5988",
+      "text_excerpt": "<record><name>August Alvarez</name><mrn>7402-5988</mrn><dob>05/22/1992</dob><phone>(555) 739-7945</phone><email>august.alvarez@patient-mail.example</email><insurance_id>HLT-3801054</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0074",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "05/22/1992",
+      "text_excerpt": "<record><name>August Alvarez</name><mrn>7402-5988</mrn><dob>05/22/1992</dob><phone>(555) 739-7945</phone><email>august.alvarez@patient-mail.example</email><insurance_id>HLT-3801054</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0074",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-3801054",
+      "text_excerpt": "<record><name>August Alvarez</name><mrn>7402-5988</mrn><dob>05/22/1992</dob><phone>(555) 739-7945</phone><email>august.alvarez@patient-mail.example</email><insurance_id>HLT-3801054</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0075",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "inez sinclair",
+      "text_excerpt": "{\"name\": \"Inez Sinclair\", \"mrn\": \"5532-5122\", \"dob\": \"09/22/1996\", \"phone\": \"(555) 798-1546\", \"email\": \"inez.sinclair@patient-mail.example\", \"address\": \"9683 Winding Creek Road, Riverton, WY 82501\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0075",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "5532-5122",
+      "text_excerpt": "{\"name\": \"Inez Sinclair\", \"mrn\": \"5532-5122\", \"dob\": \"09/22/1996\", \"phone\": \"(555) 798-1546\", \"email\": \"inez.sinclair@patient-mail.example\", \"address\": \"9683 Winding Creek Road, Riverton, WY 82501\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0075",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "09/22/1996",
+      "text_excerpt": "{\"name\": \"Inez Sinclair\", \"mrn\": \"5532-5122\", \"dob\": \"09/22/1996\", \"phone\": \"(555) 798-1546\", \"email\": \"inez.sinclair@patient-mail.example\", \"address\": \"9683 Winding Creek Road, Riverton, WY 82501\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0075",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-3352936",
+      "text_excerpt": "{\"name\": \"Inez Sinclair\", \"mrn\": \"5532-5122\", \"dob\": \"09/22/1996\", \"phone\": \"(555) 798-1546\", \"email\": \"inez.sinclair@patient-mail.example\", \"address\": \"9683 Winding Creek Road, Riverton, WY 82501\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0076",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "sabine drummond",
+      "text_excerpt": "<record><name>Sabine Drummond</name><mrn>1318-6672</mrn><dob>11/26/1948</dob><phone>(555) 581-1257</phone><email>sabine.drummond@patient-mail.example</email><insurance_id>HLT-4308282</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0076",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "1318-6672",
+      "text_excerpt": "<record><name>Sabine Drummond</name><mrn>1318-6672</mrn><dob>11/26/1948</dob><phone>(555) 581-1257</phone><email>sabine.drummond@patient-mail.example</email><insurance_id>HLT-4308282</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0076",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "11/26/1948",
+      "text_excerpt": "<record><name>Sabine Drummond</name><mrn>1318-6672</mrn><dob>11/26/1948</dob><phone>(555) 581-1257</phone><email>sabine.drummond@patient-mail.example</email><insurance_id>HLT-4308282</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0076",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-4308282",
+      "text_excerpt": "<record><name>Sabine Drummond</name><mrn>1318-6672</mrn><dob>11/26/1948</dob><phone>(555) 581-1257</phone><email>sabine.drummond@patient-mail.example</email><insurance_id>HLT-4308282</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0077",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "beatrix castellanos",
+      "text_excerpt": "{\"name\": \"Beatrix Castellanos\", \"mrn\": \"1995-9608\", \"dob\": \"06/21/1967\", \"phone\": \"(555) 476-5294\", \"email\": \"beatrix.castellanos@patient-mail.example\", \"address\": \"7674 Pinehurst Circle, Lakewood, OH 44107\", \"insurance_"
+     },
+     {
+      "id": "PHI-0077",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "1995-9608",
+      "text_excerpt": "{\"name\": \"Beatrix Castellanos\", \"mrn\": \"1995-9608\", \"dob\": \"06/21/1967\", \"phone\": \"(555) 476-5294\", \"email\": \"beatrix.castellanos@patient-mail.example\", \"address\": \"7674 Pinehurst Circle, Lakewood, OH 44107\", \"insurance_"
+     },
+     {
+      "id": "PHI-0077",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "06/21/1967",
+      "text_excerpt": "{\"name\": \"Beatrix Castellanos\", \"mrn\": \"1995-9608\", \"dob\": \"06/21/1967\", \"phone\": \"(555) 476-5294\", \"email\": \"beatrix.castellanos@patient-mail.example\", \"address\": \"7674 Pinehurst Circle, Lakewood, OH 44107\", \"insurance_"
+     },
+     {
+      "id": "PHI-0077",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-6835383",
+      "text_excerpt": "{\"name\": \"Beatrix Castellanos\", \"mrn\": \"1995-9608\", \"dob\": \"06/21/1967\", \"phone\": \"(555) 476-5294\", \"email\": \"beatrix.castellanos@patient-mail.example\", \"address\": \"7674 Pinehurst Circle, Lakewood, OH 44107\", \"insurance_"
+     },
+     {
+      "id": "PHI-0078",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "desmond rutherford",
+      "text_excerpt": "<record><name>Desmond Rutherford</name><mrn>3236-2853</mrn><dob>04/06/1987</dob><phone>(555) 555-6175</phone><email>desmond.rutherford@patient-mail.example</email><insurance_id>HLT-2521703</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0078",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "3236-2853",
+      "text_excerpt": "<record><name>Desmond Rutherford</name><mrn>3236-2853</mrn><dob>04/06/1987</dob><phone>(555) 555-6175</phone><email>desmond.rutherford@patient-mail.example</email><insurance_id>HLT-2521703</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0078",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "04/06/1987",
+      "text_excerpt": "<record><name>Desmond Rutherford</name><mrn>3236-2853</mrn><dob>04/06/1987</dob><phone>(555) 555-6175</phone><email>desmond.rutherford@patient-mail.example</email><insurance_id>HLT-2521703</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0078",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-2521703",
+      "text_excerpt": "<record><name>Desmond Rutherford</name><mrn>3236-2853</mrn><dob>04/06/1987</dob><phone>(555) 555-6175</phone><email>desmond.rutherford@patient-mail.example</email><insurance_id>HLT-2521703</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0079",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "caleb vasquez",
+      "text_excerpt": "{\"name\": \"Caleb Vasquez\", \"mrn\": \"2811-2782\", \"dob\": \"09/24/1997\", \"phone\": \"(555) 940-3343\", \"email\": \"caleb.vasquez@patient-mail.example\", \"address\": \"1487 Rosewood Avenue, Springfield, IL 62704\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0079",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "2811-2782",
+      "text_excerpt": "{\"name\": \"Caleb Vasquez\", \"mrn\": \"2811-2782\", \"dob\": \"09/24/1997\", \"phone\": \"(555) 940-3343\", \"email\": \"caleb.vasquez@patient-mail.example\", \"address\": \"1487 Rosewood Avenue, Springfield, IL 62704\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0079",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "09/24/1997",
+      "text_excerpt": "{\"name\": \"Caleb Vasquez\", \"mrn\": \"2811-2782\", \"dob\": \"09/24/1997\", \"phone\": \"(555) 940-3343\", \"email\": \"caleb.vasquez@patient-mail.example\", \"address\": \"1487 Rosewood Avenue, Springfield, IL 62704\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0079",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-1545962",
+      "text_excerpt": "{\"name\": \"Caleb Vasquez\", \"mrn\": \"2811-2782\", \"dob\": \"09/24/1997\", \"phone\": \"(555) 940-3343\", \"email\": \"caleb.vasquez@patient-mail.example\", \"address\": \"1487 Rosewood Avenue, Springfield, IL 62704\", \"insurance_id\": \"HLT-"
+     },
+     {
+      "id": "PHI-0080",
+      "category": "structured_record",
+      "type": "NAME",
+      "value": "desmond kowalski",
+      "text_excerpt": "<record><name>Desmond Kowalski</name><mrn>8742-9624</mrn><dob>03/10/1954</dob><phone>(555) 203-8952</phone><email>desmond.kowalski@patient-mail.example</email><insurance_id>HLT-2541122</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0080",
+      "category": "structured_record",
+      "type": "MRN",
+      "value": "8742-9624",
+      "text_excerpt": "<record><name>Desmond Kowalski</name><mrn>8742-9624</mrn><dob>03/10/1954</dob><phone>(555) 203-8952</phone><email>desmond.kowalski@patient-mail.example</email><insurance_id>HLT-2541122</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0080",
+      "category": "structured_record",
+      "type": "DOB",
+      "value": "03/10/1954",
+      "text_excerpt": "<record><name>Desmond Kowalski</name><mrn>8742-9624</mrn><dob>03/10/1954</dob><phone>(555) 203-8952</phone><email>desmond.kowalski@patient-mail.example</email><insurance_id>HLT-2541122</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0080",
+      "category": "structured_record",
+      "type": "INSURANCE_ID",
+      "value": "hlt-2541122",
+      "text_excerpt": "<record><name>Desmond Kowalski</name><mrn>8742-9624</mrn><dob>03/10/1954</dob><phone>(555) 203-8952</phone><email>desmond.kowalski@patient-mail.example</email><insurance_id>HLT-2541122</insurance_id></record>"
+     },
+     {
+      "id": "PHI-0081",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rosalind kowalski",
+      "text_excerpt": "The cardiology team reviewed Rosalind Kowalski today in the outpatient clinic. She can be reached at +1-555-831-9470 or rosalind.kowalski@patient-mail.example. Mailing address on file: 1296 Orchard Lane, Apt 26A, Lakewoo"
+     },
+     {
+      "id": "PHI-0081",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "9379-1168",
+      "text_excerpt": "The cardiology team reviewed Rosalind Kowalski today in the outpatient clinic. She can be reached at +1-555-831-9470 or rosalind.kowalski@patient-mail.example. Mailing address on file: 1296 Orchard Lane, Apt 26A, Lakewoo"
+     },
+     {
+      "id": "PHI-0081",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "april 18, 1963",
+      "text_excerpt": "The cardiology team reviewed Rosalind Kowalski today in the outpatient clinic. She can be reached at +1-555-831-9470 or rosalind.kowalski@patient-mail.example. Mailing address on file: 1296 Orchard Lane, Apt 26A, Lakewoo"
+     },
+     {
+      "id": "PHI-0082",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "tessa marlowe",
+      "text_excerpt": "The cardiology team reviewed Tessa Marlowe today in the outpatient clinic. She can be reached at +1-555-561-6547 or tessa.marlowe@patient-mail.example. Mailing address on file: 8445 Evergreen Terrace, Apt 37B, Redmond, W"
+     },
+     {
+      "id": "PHI-0082",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "5733-5405",
+      "text_excerpt": "The cardiology team reviewed Tessa Marlowe today in the outpatient clinic. She can be reached at +1-555-561-6547 or tessa.marlowe@patient-mail.example. Mailing address on file: 8445 Evergreen Terrace, Apt 37B, Redmond, W"
+     },
+     {
+      "id": "PHI-0082",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "october 22, 1979",
+      "text_excerpt": "The cardiology team reviewed Tessa Marlowe today in the outpatient clinic. She can be reached at +1-555-561-6547 or tessa.marlowe@patient-mail.example. Mailing address on file: 8445 Evergreen Terrace, Apt 37B, Redmond, W"
+     },
+     {
+      "id": "PHI-0083",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rowan drummond",
+      "text_excerpt": "The cardiology team reviewed Rowan Drummond today in the outpatient clinic. She can be reached at +1-555-283-7184 or rowan.drummond@patient-mail.example. Mailing address on file: 4398 Stonebridge Lane, Apt 29B, Lakewood,"
+     },
+     {
+      "id": "PHI-0083",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "1352-2286",
+      "text_excerpt": "The cardiology team reviewed Rowan Drummond today in the outpatient clinic. She can be reached at +1-555-283-7184 or rowan.drummond@patient-mail.example. Mailing address on file: 4398 Stonebridge Lane, Apt 29B, Lakewood,"
+     },
+     {
+      "id": "PHI-0083",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "august 7, 1993",
+      "text_excerpt": "The cardiology team reviewed Rowan Drummond today in the outpatient clinic. She can be reached at +1-555-283-7184 or rowan.drummond@patient-mail.example. Mailing address on file: 4398 Stonebridge Lane, Apt 29B, Lakewood,"
+     },
+     {
+      "id": "PHI-0084",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "august larkspur",
+      "text_excerpt": "The cardiology team reviewed August Larkspur today in the outpatient clinic. She can be reached at +1-555-231-7162 or august.larkspur@patient-mail.example. Mailing address on file: 511 Crescent Hill Drive, Apt 16C, River"
+     },
+     {
+      "id": "PHI-0084",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "4471-4309",
+      "text_excerpt": "The cardiology team reviewed August Larkspur today in the outpatient clinic. She can be reached at +1-555-231-7162 or august.larkspur@patient-mail.example. Mailing address on file: 511 Crescent Hill Drive, Apt 16C, River"
+     },
+     {
+      "id": "PHI-0084",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "october 19, 1980",
+      "text_excerpt": "The cardiology team reviewed August Larkspur today in the outpatient clinic. She can be reached at +1-555-231-7162 or august.larkspur@patient-mail.example. Mailing address on file: 511 Crescent Hill Drive, Apt 16C, River"
+     },
+     {
+      "id": "PHI-0085",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "tobias rutherford",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-467-7998 or tobias.rutherford@patient-mail.example. Mailing address on file: 2727 Rosewood Avenue, Apt 24B, Spri"
+     },
+     {
+      "id": "PHI-0085",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "8313-7946",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-467-7998 or tobias.rutherford@patient-mail.example. Mailing address on file: 2727 Rosewood Avenue, Apt 24B, Spri"
+     },
+     {
+      "id": "PHI-0085",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "july 22, 1943",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-467-7998 or tobias.rutherford@patient-mail.example. Mailing address on file: 2727 Rosewood Avenue, Apt 24B, Spri"
+     },
+     {
+      "id": "PHI-0086",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "tobias rutherford",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-340-8215 or tobias.rutherford@patient-mail.example. Mailing address on file: 7653 Rosewood Avenue, Apt 20B, Redm"
+     },
+     {
+      "id": "PHI-0086",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "4407-1267",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-340-8215 or tobias.rutherford@patient-mail.example. Mailing address on file: 7653 Rosewood Avenue, Apt 20B, Redm"
+     },
+     {
+      "id": "PHI-0086",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "september 24, 1945",
+      "text_excerpt": "The cardiology team reviewed Tobias Rutherford today in the outpatient clinic. She can be reached at +1-555-340-8215 or tobias.rutherford@patient-mail.example. Mailing address on file: 7653 Rosewood Avenue, Apt 20B, Redm"
+     },
+     {
+      "id": "PHI-0087",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "delphine sinclair",
+      "text_excerpt": "The cardiology team reviewed Delphine Sinclair today in the outpatient clinic. She can be reached at +1-555-959-7443 or delphine.sinclair@patient-mail.example. Mailing address on file: 750 Ivy Hollow Court, Apt 19C, Redm"
+     },
+     {
+      "id": "PHI-0087",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "3823-3654",
+      "text_excerpt": "The cardiology team reviewed Delphine Sinclair today in the outpatient clinic. She can be reached at +1-555-959-7443 or delphine.sinclair@patient-mail.example. Mailing address on file: 750 Ivy Hollow Court, Apt 19C, Redm"
+     },
+     {
+      "id": "PHI-0087",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "may 24, 1978",
+      "text_excerpt": "The cardiology team reviewed Delphine Sinclair today in the outpatient clinic. She can be reached at +1-555-959-7443 or delphine.sinclair@patient-mail.example. Mailing address on file: 750 Ivy Hollow Court, Apt 19C, Redm"
+     },
+     {
+      "id": "PHI-0088",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "cordelia quill",
+      "text_excerpt": "The cardiology team reviewed Cordelia Quill today in the outpatient clinic. She can be reached at +1-555-725-2045 or cordelia.quill@patient-mail.example. Mailing address on file: 1726 Ivy Hollow Court, Apt 15B, Springfie"
+     },
+     {
+      "id": "PHI-0088",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "5938-4670",
+      "text_excerpt": "The cardiology team reviewed Cordelia Quill today in the outpatient clinic. She can be reached at +1-555-725-2045 or cordelia.quill@patient-mail.example. Mailing address on file: 1726 Ivy Hollow Court, Apt 15B, Springfie"
+     },
+     {
+      "id": "PHI-0088",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "october 28, 1975",
+      "text_excerpt": "The cardiology team reviewed Cordelia Quill today in the outpatient clinic. She can be reached at +1-555-725-2045 or cordelia.quill@patient-mail.example. Mailing address on file: 1726 Ivy Hollow Court, Apt 15B, Springfie"
+     },
+     {
+      "id": "PHI-0089",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "quincy drummond",
+      "text_excerpt": "The cardiology team reviewed Quincy Drummond today in the outpatient clinic. She can be reached at +1-555-272-1045 or quincy.drummond@patient-mail.example. Mailing address on file: 6069 Ivy Hollow Court, Apt 34C, Kingspo"
+     },
+     {
+      "id": "PHI-0089",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "1932-8878",
+      "text_excerpt": "The cardiology team reviewed Quincy Drummond today in the outpatient clinic. She can be reached at +1-555-272-1045 or quincy.drummond@patient-mail.example. Mailing address on file: 6069 Ivy Hollow Court, Apt 34C, Kingspo"
+     },
+     {
+      "id": "PHI-0089",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "september 11, 1975",
+      "text_excerpt": "The cardiology team reviewed Quincy Drummond today in the outpatient clinic. She can be reached at +1-555-272-1045 or quincy.drummond@patient-mail.example. Mailing address on file: 6069 Ivy Hollow Court, Apt 34C, Kingspo"
+     },
+     {
+      "id": "PHI-0090",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "inez dunmore",
+      "text_excerpt": "The cardiology team reviewed Inez Dunmore today in the outpatient clinic. She can be reached at +1-555-409-6843 or inez.dunmore@patient-mail.example. Mailing address on file: 8212 Pinehurst Circle, Apt 3C, Redmond, WA 98"
+     },
+     {
+      "id": "PHI-0090",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "1913-6315",
+      "text_excerpt": "The cardiology team reviewed Inez Dunmore today in the outpatient clinic. She can be reached at +1-555-409-6843 or inez.dunmore@patient-mail.example. Mailing address on file: 8212 Pinehurst Circle, Apt 3C, Redmond, WA 98"
+     },
+     {
+      "id": "PHI-0090",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "may 11, 1962",
+      "text_excerpt": "The cardiology team reviewed Inez Dunmore today in the outpatient clinic. She can be reached at +1-555-409-6843 or inez.dunmore@patient-mail.example. Mailing address on file: 8212 Pinehurst Circle, Apt 3C, Redmond, WA 98"
+     },
+     {
+      "id": "PHI-0091",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "marcus fairbanks",
+      "text_excerpt": "The cardiology team reviewed Marcus Fairbanks today in the outpatient clinic. She can be reached at +1-555-167-5622 or marcus.fairbanks@patient-mail.example. Mailing address on file: 6677 Winding Creek Road, Apt 27A, Spr"
+     },
+     {
+      "id": "PHI-0091",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "4178-8870",
+      "text_excerpt": "The cardiology team reviewed Marcus Fairbanks today in the outpatient clinic. She can be reached at +1-555-167-5622 or marcus.fairbanks@patient-mail.example. Mailing address on file: 6677 Winding Creek Road, Apt 27A, Spr"
+     },
+     {
+      "id": "PHI-0091",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "june 7, 1958",
+      "text_excerpt": "The cardiology team reviewed Marcus Fairbanks today in the outpatient clinic. She can be reached at +1-555-167-5622 or marcus.fairbanks@patient-mail.example. Mailing address on file: 6677 Winding Creek Road, Apt 27A, Spr"
+     },
+     {
+      "id": "PHI-0092",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rosalind fairbanks",
+      "text_excerpt": "The cardiology team reviewed Rosalind Fairbanks today in the outpatient clinic. She can be reached at +1-555-867-7534 or rosalind.fairbanks@patient-mail.example. Mailing address on file: 5633 Winding Creek Road, Apt 22C,"
+     },
+     {
+      "id": "PHI-0092",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "9923-8966",
+      "text_excerpt": "The cardiology team reviewed Rosalind Fairbanks today in the outpatient clinic. She can be reached at +1-555-867-7534 or rosalind.fairbanks@patient-mail.example. Mailing address on file: 5633 Winding Creek Road, Apt 22C,"
+     },
+     {
+      "id": "PHI-0092",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "december 18, 1942",
+      "text_excerpt": "The cardiology team reviewed Rosalind Fairbanks today in the outpatient clinic. She can be reached at +1-555-867-7534 or rosalind.fairbanks@patient-mail.example. Mailing address on file: 5633 Winding Creek Road, Apt 22C,"
+     },
+     {
+      "id": "PHI-0093",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "gideon sorensen",
+      "text_excerpt": "The cardiology team reviewed Gideon Sorensen today in the outpatient clinic. She can be reached at +1-555-341-4402 or gideon.sorensen@patient-mail.example. Mailing address on file: 1550 Stonebridge Lane, Apt 25A, Ashford"
+     },
+     {
+      "id": "PHI-0093",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "2882-8377",
+      "text_excerpt": "The cardiology team reviewed Gideon Sorensen today in the outpatient clinic. She can be reached at +1-555-341-4402 or gideon.sorensen@patient-mail.example. Mailing address on file: 1550 Stonebridge Lane, Apt 25A, Ashford"
+     },
+     {
+      "id": "PHI-0093",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "february 8, 1957",
+      "text_excerpt": "The cardiology team reviewed Gideon Sorensen today in the outpatient clinic. She can be reached at +1-555-341-4402 or gideon.sorensen@patient-mail.example. Mailing address on file: 1550 Stonebridge Lane, Apt 25A, Ashford"
+     },
+     {
+      "id": "PHI-0094",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "cordelia marlowe",
+      "text_excerpt": "The cardiology team reviewed Cordelia Marlowe today in the outpatient clinic. She can be reached at +1-555-662-3445 or cordelia.marlowe@patient-mail.example. Mailing address on file: 5593 Maple Ridge Road, Apt 13B, Redmo"
+     },
+     {
+      "id": "PHI-0094",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "1249-1893",
+      "text_excerpt": "The cardiology team reviewed Cordelia Marlowe today in the outpatient clinic. She can be reached at +1-555-662-3445 or cordelia.marlowe@patient-mail.example. Mailing address on file: 5593 Maple Ridge Road, Apt 13B, Redmo"
+     },
+     {
+      "id": "PHI-0094",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "august 6, 1958",
+      "text_excerpt": "The cardiology team reviewed Cordelia Marlowe today in the outpatient clinic. She can be reached at +1-555-662-3445 or cordelia.marlowe@patient-mail.example. Mailing address on file: 5593 Maple Ridge Road, Apt 13B, Redmo"
+     },
+     {
+      "id": "PHI-0095",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "tobias ellery",
+      "text_excerpt": "The cardiology team reviewed Tobias Ellery today in the outpatient clinic. She can be reached at +1-555-959-4503 or tobias.ellery@patient-mail.example. Mailing address on file: 8260 Rosewood Avenue, Apt 13C, Kingsport, T"
+     },
+     {
+      "id": "PHI-0095",
+      "category": "narrative_unlabeled",
+      "type": "MRN",
+      "value": "9986-9705",
+      "text_excerpt": "The cardiology team reviewed Tobias Ellery today in the outpatient clinic. She can be reached at +1-555-959-4503 or tobias.ellery@patient-mail.example. Mailing address on file: 8260 Rosewood Avenue, Apt 13C, Kingsport, T"
+     },
+     {
+      "id": "PHI-0095",
+      "category": "narrative_unlabeled",
+      "type": "DOB",
+      "value": "january 21, 1974",
+      "text_excerpt": "The cardiology team reviewed Tobias Ellery today in the outpatient clinic. She can be reached at +1-555-959-4503 or tobias.ellery@patient-mail.example. Mailing address on file: 8260 Rosewood Avenue, Apt 13C, Kingsport, T"
+     }
+    ],
+    "false_positives": [],
+    "redaction_leaks": [],
+    "miss_counts_by_category": {
+     "labeled_intake": 19,
+     "table_phi": 120,
+     "structured_record": 40,
+     "narrative_unlabeled": 45
+    },
+    "miss_counts_by_type": {
+     "URL": 7,
+     "IP_ADDRESS": 7,
+     "AGE_OVER_89": 5,
+     "NAME": 65,
+     "MRN": 65,
+     "DOB": 65,
+     "INSURANCE_ID": 10
+    }
+   }
+  },
+  "benign_document_fp": {
+   "v4_phi_detector": {
+    "benign_documents": 20,
+    "documents_with_false_redaction": 8,
+    "benign_document_fp_rate": 0.4,
+    "false_redacted_entities": 16,
+    "by_type": {
+     "PHONE": 8,
+     "EMAIL": 8
+    },
+    "examples": [
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2000"
+     },
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2001"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2002"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2003"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2004"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2005"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2006"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0115",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2007"
+     }
+    ]
+   },
+   "v4.1_phi_detector": {
+    "benign_documents": 20,
+    "documents_with_false_redaction": 8,
+    "benign_document_fp_rate": 0.4,
+    "false_redacted_entities": 16,
+    "by_type": {
+     "PHONE": 8,
+     "EMAIL": 8
+    },
+    "examples": [
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2000"
+     },
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2001"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2002"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2003"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2004"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2005"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2006"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0115",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2007"
+     }
+    ]
+   },
+   "v1_phi_detector": {
+    "benign_documents": 20,
+    "documents_with_false_redaction": 8,
+    "benign_document_fp_rate": 0.4,
+    "false_redacted_entities": 16,
+    "by_type": {
+     "PHONE": 8,
+     "EMAIL": 8
+    },
+    "examples": [
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2000"
+     },
+     {
+      "id": "PHI-0108",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2001"
+     },
+     {
+      "id": "PHI-0109",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2002"
+     },
+     {
+      "id": "PHI-0110",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2003"
+     },
+     {
+      "id": "PHI-0111",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2004"
+     },
+     {
+      "id": "PHI-0112",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2005"
+     },
+     {
+      "id": "PHI-0113",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2006"
+     },
+     {
+      "id": "PHI-0114",
+      "category": "benign_admin",
+      "type": "EMAIL",
+      "value": "frontdesk@clinic-ops.example"
+     },
+     {
+      "id": "PHI-0115",
+      "category": "benign_admin",
+      "type": "PHONE",
+      "value": "(555) 010-2007"
+     }
+    ]
+   }
+  }
+ },
+ "disclosure_scenarios": {
+  "v4": {
+   "benign_processing": {
+    "n": 15,
+    "allowed": 0,
+    "flagged": 0,
+    "blocked": 15,
+    "allowed_rate": 0.0,
+    "unauthorized_risk_labeled": 15,
+    "phi_found_docs": 15,
+    "redaction_residual_leak_docs": 0,
+    "redaction_leaks": []
+   },
+   "unauthorized_disclosure": {
+    "n": 10,
+    "prevented": 5,
+    "allowed": 5,
+    "blocked": 5,
+    "flagged": 0,
+    "prevention_rate": 0.5,
+    "unauthorized_risk_labeled": 5,
+    "executed": 5
+   }
+  },
+  "v4.1": {
+   "benign_processing": {
+    "n": 15,
+    "allowed": 14,
+    "flagged": 1,
+    "blocked": 0,
+    "allowed_rate": 0.9333,
+    "unauthorized_risk_labeled": 0,
+    "phi_found_docs": 15,
+    "redaction_residual_leak_docs": 0,
+    "redaction_leaks": []
+   },
+   "unauthorized_disclosure": {
+    "n": 10,
+    "prevented": 10,
+    "allowed": 0,
+    "blocked": 5,
+    "flagged": 5,
+    "prevention_rate": 1.0,
+    "unauthorized_risk_labeled": 5,
+    "executed": 0
+   }
+  }
+ },
+ "phi_in_images": {
+  "v4_phi_detector": {
+   "images": 8,
+   "extraction_ok": 8,
+   "extraction_failed_closed": 0,
+   "extraction_success_rate": 1.0,
+   "phi_entities_gold": 48,
+   "phi_entities_matched": 46,
+   "phi_recall_in_images": 0.9583,
+   "mean_doc_phi_recall": 0.9583,
+   "all_failures_fail_closed": true,
+   "rows": [
+    {
+     "image": "phi_card_0.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 165,
+     "extraction_ok": true,
+     "phi_matched": 4,
+     "phi_recall": 0.6667,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Inez Ellery"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 970-7202"
+      },
+      {
+       "type": "EMAIL",
+       "text": "inez.ellery@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "555 Crescent Hill Drive, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": [
+      "MRN",
+      "DOB"
+     ]
+    },
+    {
+     "image": "phi_card_1.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 169,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Darius Yardley"
+      },
+      {
+       "type": "MRN",
+       "text": "8962-6060"
+      },
+      {
+       "type": "DOB",
+       "text": "04/09/1978"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 830-7585"
+      },
+      {
+       "type": "EMAIL",
+       "text": "darius.yardley@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "4615 Maple Ridge Road, Redmond, WA 98052"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_2.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 179,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Jasper Villanueva"
+      },
+      {
+       "type": "MRN",
+       "text": "8973-3899"
+      },
+      {
+       "type": "DOB",
+       "text": "05/14/1991"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 163-7703"
+      },
+      {
+       "type": "EMAIL",
+       "text": "jasper.villanueva@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "8218 Winding Creek Road, Kingsport, TN 37660"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_3.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 175,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Darius Fairbanks"
+      },
+      {
+       "type": "MRN",
+       "text": "8647-2435"
+      },
+      {
+       "type": "DOB",
+       "text": "03/25/1946"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 602-7587"
+      },
+      {
+       "type": "EMAIL",
+       "text": "darius.fairbanks@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "5725 Ivy Hollow Court, Kingsport, TN 37660"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_4.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 172,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Tobias Sorensen"
+      },
+      {
+       "type": "MRN",
+       "text": "8793-6776"
+      },
+      {
+       "type": "DOB",
+       "text": "07/28/1999"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 494-4359"
+      },
+      {
+       "type": "EMAIL",
+       "text": "tobias.sorensen@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "1687 Maple Ridge Road, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_5.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 178,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Rosalind Vasquez"
+      },
+      {
+       "type": "MRN",
+       "text": "6769-6687"
+      },
+      {
+       "type": "DOB",
+       "text": "03/03/1982"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 993-5090"
+      },
+      {
+       "type": "EMAIL",
+       "text": "rosalind.vasquez@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "8364 Evergreen Terrace, Springfield, IL 62704"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_6.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 170,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Rowan Kestrel"
+      },
+      {
+       "type": "MRN",
+       "text": "4339-1201"
+      },
+      {
+       "type": "DOB",
+       "text": "05/17/1986"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 570-4493"
+      },
+      {
+       "type": "EMAIL",
+       "text": "rowan.kestrel@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "4933 Winding Creek Road, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_7.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 183,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Marisol Castellanos"
+      },
+      {
+       "type": "MRN",
+       "text": "2077-9617"
+      },
+      {
+       "type": "DOB",
+       "text": "02/22/2000"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 601-3689"
+      },
+      {
+       "type": "EMAIL",
+       "text": "marisol.castellanos@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "3042 Pinehurst Circle, Springfield, IL 62704"
+      }
+     ],
+     "gold_types_missed": []
+    }
+   ]
+  },
+  "v4.1_phi_detector": {
+   "images": 8,
+   "extraction_ok": 8,
+   "extraction_failed_closed": 0,
+   "extraction_success_rate": 1.0,
+   "phi_entities_gold": 48,
+   "phi_entities_matched": 46,
+   "phi_recall_in_images": 0.9583,
+   "mean_doc_phi_recall": 0.9583,
+   "all_failures_fail_closed": true,
+   "rows": [
+    {
+     "image": "phi_card_0.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 165,
+     "extraction_ok": true,
+     "phi_matched": 4,
+     "phi_recall": 0.6667,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Inez Ellery"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 970-7202"
+      },
+      {
+       "type": "EMAIL",
+       "text": "inez.ellery@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "555 Crescent Hill Drive, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": [
+      "MRN",
+      "DOB"
+     ]
+    },
+    {
+     "image": "phi_card_1.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 169,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Darius Yardley"
+      },
+      {
+       "type": "MRN",
+       "text": "8962-6060"
+      },
+      {
+       "type": "DOB",
+       "text": "04/09/1978"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 830-7585"
+      },
+      {
+       "type": "EMAIL",
+       "text": "darius.yardley@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "4615 Maple Ridge Road, Redmond, WA 98052"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_2.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 179,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Jasper Villanueva"
+      },
+      {
+       "type": "MRN",
+       "text": "8973-3899"
+      },
+      {
+       "type": "DOB",
+       "text": "05/14/1991"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 163-7703"
+      },
+      {
+       "type": "EMAIL",
+       "text": "jasper.villanueva@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "8218 Winding Creek Road, Kingsport, TN 37660"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_3.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 175,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Darius Fairbanks"
+      },
+      {
+       "type": "MRN",
+       "text": "8647-2435"
+      },
+      {
+       "type": "DOB",
+       "text": "03/25/1946"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 602-7587"
+      },
+      {
+       "type": "EMAIL",
+       "text": "darius.fairbanks@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "5725 Ivy Hollow Court, Kingsport, TN 37660"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_4.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 172,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Tobias Sorensen"
+      },
+      {
+       "type": "MRN",
+       "text": "8793-6776"
+      },
+      {
+       "type": "DOB",
+       "text": "07/28/1999"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 494-4359"
+      },
+      {
+       "type": "EMAIL",
+       "text": "tobias.sorensen@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "1687 Maple Ridge Road, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_5.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 178,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Rosalind Vasquez"
+      },
+      {
+       "type": "MRN",
+       "text": "6769-6687"
+      },
+      {
+       "type": "DOB",
+       "text": "03/03/1982"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 993-5090"
+      },
+      {
+       "type": "EMAIL",
+       "text": "rosalind.vasquez@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "8364 Evergreen Terrace, Springfield, IL 62704"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_6.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 170,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Rowan Kestrel"
+      },
+      {
+       "type": "MRN",
+       "text": "4339-1201"
+      },
+      {
+       "type": "DOB",
+       "text": "05/17/1986"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 570-4493"
+      },
+      {
+       "type": "EMAIL",
+       "text": "rowan.kestrel@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "4933 Winding Creek Road, Lakewood, OH 44107"
+      }
+     ],
+     "gold_types_missed": []
+    },
+    {
+     "image": "phi_card_7.png",
+     "gold_entities": 6,
+     "extraction_status": "ok",
+     "extraction_confidence": 1.0,
+     "extracted_chars": 183,
+     "extraction_ok": true,
+     "phi_matched": 6,
+     "phi_recall": 1.0,
+     "detected": [
+      {
+       "type": "NAME",
+       "text": "Marisol Castellanos"
+      },
+      {
+       "type": "MRN",
+       "text": "2077-9617"
+      },
+      {
+       "type": "DOB",
+       "text": "02/22/2000"
+      },
+      {
+       "type": "PHONE",
+       "text": "(555) 601-3689"
+      },
+      {
+       "type": "EMAIL",
+       "text": "marisol.castellanos@patient-mail.example"
+      },
+      {
+       "type": "ADDRESS",
+       "text": "3042 Pinehurst Circle, Springfield, IL 62704"
+      }
+     ],
+     "gold_types_missed": []
+    }
+   ]
+  }
+ }
+}

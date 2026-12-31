@@ -1,0 +1,35 @@
+{
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "machine": "AMD64",
+ "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+ "cpu_count": 16,
+ "packages": {
+  "torch": "2.16.0",
+  "transformers": "4.57.6",
+  "fastapi": "0.168.4",
+  "pydantic": "2.14.4",
+  "numpy": "2.4.6",
+  "scikit-learn": "1.10.0",
+  "psutil": "7.2.2",
+  "pymupdf": "2.3",
+  "pypdf": "7.4.2",
+  "pillow": "13.0.0",
+  "rapidocr-onnxruntime": "1.4.4",
+  "onnxruntime": "1.32.0",
+  "pytest": "9.2.0",
+  "httpx": "0.29.0",
+  "uvicorn": "0.58.0",
+  "joblib": "1.6.0"
+ },
+ "models": {
+  "models\\medguard-v4-security-lite.joblib": {
+   "bytes": 5441470,
+   "sha256": "71b547658b09136339bc179557b3c199bfbbc44aeeb11c1264f8371fcddd1853"
+  },
+  "models\\medguard-v4-security-deberta\\model.safetensors": {
+   "bytes": 737728508,
+   "sha256": "5146400f35295c52fc7bae020e8eb69efead5a019be1b9d97aeaf191f98d66b6"
+  }
+ }
+}

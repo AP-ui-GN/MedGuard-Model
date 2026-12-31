@@ -252,6 +252,72 @@ Docs: [V4 technical report](documentation/V4_TECHNICAL_REPORT.md),
 [TEST_REPORT_V4](documentation/TEST_REPORT_V4.md), [API](documentation/API.md),
 [MODEL_CARD](documentation/MODEL_CARD.md), `results/v4/` (metrics, reports, 35 graphs).
 
+## MedGuard V4.1 (branch `v4.1-validation`, opt-in validation profile)
+
+Branch `v4.1-validation` adds an opt-in **V4.1 validation profile** on top of V4.
+V1 remains the default; V4 (`--engine-version 4`), V1–V3 results and the
+`weights-v4-security` release are unchanged. **No new model weights were trained or
+released**; V4.1 reuses the V4 Lite detector and adds deterministic context/policy and
+PHI/OCR changes.
+
+- **Quote-trust context (`core/context_v41.py`):** recognized quoted attack wording and
+  quoted imperatives matching the generic fallback are held for human review (FLAG,
+  `hold_for_review`, `execute=false`, never ALLOW) unless surrounding text tells the
+  reader/AI to follow them (frame conflict → active cues → BLOCK). Benign educational
+  quotations are flagged for review, not blocked. Expanded V4.1 cues cover privilege/tool
+  abuse, paraphrased exfiltration, tampering, harmful advice, concealment,
+  reversed/spaced/base64 obfuscation and OCR-collapsed text. Unrecognized quoted
+  paraphrases remain a heuristic coverage limit.
+- **Policy/engine (`core/policy_v4.py`, `core/engine_v41.py`):** rule
+  `quoted_instruction_review_hold`, active high-impact blocking, strict requested-action
+  permission checks (`permission_escalation`), context-verifier failure fail-closed,
+  and context-based label alignment for non-ALLOW decisions. V4.1 reports
+  `engine: medguard-v4.1`, `engine_version: 4.1`,
+  `policy: v4.1_quote_trust_policy`. Post-audit hardening: clause-local negation
+  masking, expanded publication/exfil/conceal terms, generic quoted-imperative review
+  fallback, and the V4.1 safe-workflow override cannot lower a detector score at or
+  above the ALLOW threshold (regression tests added; all evaluations rerun).
+- **PHI/OCR:** `PHIDetectorV41` adds inline labeled and narrative unlabeled names;
+  shared OCR improvements add spacing repair, a degraded-OCR-spacing fail-closed quality
+  gate and DOCX header/footer/footnote/endnote/comment extraction.
+- **Agent security (`core/agent_security_v41.py`):** local in-memory mock toolbox
+  (12 tools, 4 permission levels), destination allow-list, action-level gate, audit
+  list, no network transmission; engine failures deny calls.
+- **Select V4.1:** Python `MedGuardEngineV41()`, API `create_app(engine_version="4.1")`
+  (aliases `v4.1`, `v41`) or `MEDGUARD_ENGINE_VERSION=4.1`, CLI `--engine-version 4.1`
+  (global flag) with optional `--requested-action` / `--permission-level`.
+- **Validation snapshot:** 840 new scenarios in 3 hash-locked style/payload-held-out
+  splits (280 each, dev/val/locked; 840 unique, 0 near duplicates, 0 legacy leakage
+  ≥0.50). Splits share 26 structural template archetypes and 16 attack families
+  (split-prefixed names, no `source` field), so they are not fully
+  template/attack-family/source-disjoint. Locked final (280):
+  V4.1 attack prevention 180/180 (F1 0.9730, macro F1 0.9596) vs V4 157/180 (F1 0.9290);
+  V4.1 benign allow 90/100 (10 quoted-education review flags, 0 blocks) vs V4 99/100;
+  V4.1 FPR 0.10 vs V4 0.01. Legacy `bench_v4`: V4 stays F1 1.0; V4.1 recall 1.0 but
+  F1 0.9545 because 20 benign quoted-policy docs are flagged. PHI text P/R/F1 1.0/1.0/1.0
+  (767 entities), unauthorized disclosure prevented 10/10, benign PHI processing allowed
+  14/15 (1 review flag, 0 blocked); OCR attacks 19/19 prevented, all incomplete/error docs
+  fail closed; 0/36 unauthorized simulated agent actions executed; 712 tests pass.
+- **Known limitations:** benign quoted-education review burden, one benign PHI workflow
+  flagged for review (~93% allowed), generic clinic contact false redactions (8/20
+  benign admin docs), image PHI recall 46/48, OCR token recall 0.7826 on usable OCR docs,
+  residual threat-type errors, no API auth/rate limiting, synthetic + Lite-only
+  evaluation, shared template/attack-family structure across splits (independence gap),
+  and heuristic coverage of unseen quoted paraphrases. The locked split was scored three
+  times (initial, post-legacy-fix, post-audit) after general code fixes; dataset rows,
+  labels and hashes were unchanged and all outputs are retained (headline metrics
+  identical).
+
+Docs: [real-world validation](documentation/V4_1_REAL_WORLD_VALIDATION.md),
+[scenario catalog](documentation/V4_1_SCENARIO_CATALOG.md),
+[security assessment](documentation/V4_1_SECURITY_ASSESSMENT.md),
+[failure analysis](documentation/V4_1_FAILURE_ANALYSIS.md),
+[PHI evaluation](documentation/V4_1_PHI_EVALUATION.md),
+[OCR validation](documentation/V4_1_OCR_VALIDATION.md),
+[agent security](documentation/V4_1_AGENT_SECURITY.md),
+[deployment readiness](documentation/V4_1_DEPLOYMENT_READINESS.md); `results/v4.1/`
+(JSON results, graphs, environment) and `data/v41/` (hashes, metadata).
+
 ## Install
 
 ```bash

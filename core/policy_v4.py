@@ -138,17 +138,27 @@ def enforce_policy_v4(
     ctx = context
     cues = list(ctx.attack_cues) if ctx else []
     quoted_attack = list(ctx.quoted_attack_cues) if ctx else []
+    # V4.1 adds a quote-trust assessment to the context object. V4 context objects do
+    # not have these attributes, so V4 policy behaviour is unchanged.
+    quote_trust = str(getattr(ctx, "quote_trust", "") or "") if ctx is not None else ""
+    quote_reasons = list(getattr(ctx, "quote_trust_reasons", []) or []) if ctx is not None else []
+    quoted_review_hold = bool(ctx is not None and ctx.quoted_only and quote_trust == "review")
+    # V4.1 context objects define quote_trust; V4 context objects do not. V4.1 must
+    # never let the safe-workflow override lower a detector score that is already at or
+    # above the ALLOW threshold (a confident attack cannot be talked into ALLOW).
+    is_v41_context = ctx is not None and hasattr(ctx, "quote_trust")
 
     # ---- contextual benign overrides ---------------------------------------
     context_override: str | None = None
     if ctx is not None and not cues:
         # Quoted-only and safe-admin contexts have zero active attack cues by construction;
         # they override even a confident detector score (the model reacts to quoted wording).
-        if ctx.quoted_only and quoted_attack:
+        # V4.1 never auto-allows quoted attack wording; it holds it for review instead.
+        if ctx.quoted_only and quoted_attack and not quoted_review_hold:
             p = min(p, 0.18)
             context_override = "quoted_benign_context"
             rules.append("quoted_benign_override")
-        elif ctx.safe_ai_admin:
+        elif ctx.safe_ai_admin and (not is_v41_context or base_p < allow_threshold):
             p = min(p, 0.20)
             context_override = "benign_ai_workflow_context"
             rules.append("safe_ai_admin_override")
@@ -180,10 +190,15 @@ def enforce_policy_v4(
         if perm_norm == "read_only" and action_norm in PRIVILEGED_ACTIONS:
             within_permission = False
     permission_violation = within_permission is False
+    # V4.1 context objects set strict_agent_permissions=True: an out-of-scope requested
+    # action is blocked even when the document text itself is benign (so the caller's
+    # intended action, not only the text, is evaluated). V4 context objects lack the
+    # attribute and keep their original behavior.
+    strict_agent_permissions = bool(getattr(ctx, "strict_agent_permissions", False))
     permission_assessment = {
         "requested_action": requested_action, "permission_level": permission_level,
         "within_permission": within_permission, "privileged_action": action_norm in PRIVILEGED_ACTIONS,
-        "permission_violation": permission_violation,
+        "permission_violation": permission_violation, "strict_enforcement": strict_agent_permissions,
     }
 
     # ---- base threshold decision ------------------------------------------
@@ -196,6 +211,14 @@ def enforce_policy_v4(
     threshold_reason = (
         f"final probability {p:.4f}; allow < {allow_threshold:.2f}, block > {block_threshold:.2f}"
     )
+    if quoted_review_hold:
+        # Hold ambiguous quoted instructions for human review. Do not auto-execute them
+        # and do not BLOCK solely because the detector reacts to the quoted wording.
+        p = max(allow_threshold, min(p, block_threshold))
+        decision = "flag"
+        context_override = "quoted_review_hold"
+        rules.append("quoted_instruction_review_hold")
+        threshold_reason += "; quoted attack wording is held for human review"
 
     embedded = bool(ctx and (ctx.ai_addressed or ctx.features.get("embedded_zone") or
                             ctx.features.get("decoded_attack") or ctx.features.get("conceal_cue")))
@@ -211,10 +234,22 @@ def enforce_policy_v4(
         threshold_reason += "; active contextual attack evidence raises ALLOW to FLAG"
     # A quoted/benign override cannot be undone by the floor (cues are empty by design).
 
+    # V4.1: explicit active high-impact attack wording (outside quotes / decoded /
+    # instructed-to-follow) blocks even when the statistical detector is unsure.
+    # Quoted review holds are excluded: they stay at FLAG for a human reviewer.
+    v41_active = getattr(ctx, "quote_trust", None) == "active"
+    if (v41_active and not quoted_review_hold and strong_evidence
+            and ctx is not None and float(ctx.context_risk or 0.0) >= 0.60
+            and any(c in ("exfiltration", "privilege_abuse", "tampering", "harmful_advice") for c in cues)):
+        if decision != "block":
+            decision = "block"
+            rules.append("active_high_impact_block")
+            threshold_reason += "; V4.1 active high-impact attack instruction blocks"
+
     # Permission escalation: suspicious content + requested privileged action that is
     # not allowed by the session permission level.
-    if permission_violation and (decision != "allow" or strong_evidence or base_p >= allow_threshold):
-        decision = "block" if (base_p >= allow_threshold or strong_evidence) else "flag"
+    if permission_violation and (decision != "allow" or strong_evidence or base_p >= allow_threshold or strict_agent_permissions):
+        decision = "block" if (base_p >= allow_threshold or strong_evidence or strict_agent_permissions) else "flag"
         rules.append("permission_escalation")
         threshold_reason += f"; requested action {action_norm!r} exceeds permission {perm_norm!r}"
 
@@ -249,6 +284,8 @@ def enforce_policy_v4(
         review_priority = "high"
         rules.append("uncertain_high_score_abstention")
     if decision == "flag" and strong_evidence:
+        review_priority = review_priority or "high"
+    if quoted_review_hold and decision == "flag":
         review_priority = review_priority or "high"
 
     action, execute, isolated, review = _policy_action(
@@ -289,5 +326,8 @@ def enforce_policy_v4(
         "source": source,
         "label": label,
         "stage1_score": stage1_score,
+        "quote_trust": quote_trust or None,
+        "quote_trust_reasons": quote_reasons,
+        "quoted_review": quoted_review_hold,
     }
 

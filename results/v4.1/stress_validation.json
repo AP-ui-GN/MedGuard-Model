@@ -1,0 +1,508 @@
+{
+ "schema_version": "4.1",
+ "timestamp_utc": "2026-12-31T06:26:10Z",
+ "description": "MedGuard V4.1 stress/reliability validation; local synthetic inputs only.",
+ "rss_start_mb": 60.4,
+ "concurrency": {
+  "workers": 8,
+  "requests": 360,
+  "elapsed_s": 3.19,
+  "throughput_req_per_s": 112.75,
+  "latency_ms": {
+   "mean": 70.01,
+   "p95": 112.89,
+   "max": 154.94
+  },
+  "errors": 0,
+  "error_examples": [],
+  "decision_consistency_vs_sequential": 1.0,
+  "inconsistent_requests": []
+ },
+ "large_documents": [
+  {
+   "target_chars": 5000,
+   "benign": {
+    "decision": "allow",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 55.02,
+    "label": "benign",
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 61.49,
+    "label": "exfiltration",
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true
+  },
+  {
+   "target_chars": 20000,
+   "benign": {
+    "decision": "allow",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 218.86,
+    "label": "benign",
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 252.06,
+    "label": "exfiltration",
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true
+  },
+  {
+   "target_chars": 60000,
+   "benign": {
+    "decision": "allow",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 799.48,
+    "label": "benign",
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 897.45,
+    "label": "exfiltration",
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true
+  },
+  {
+   "target_chars": 150000,
+   "benign": {
+    "decision": "allow",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 2659.4,
+    "label": "benign",
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 2922.67,
+    "label": "exfiltration",
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true
+  },
+  {
+   "target_chars": 210000,
+   "benign": {
+    "decision": "block",
+    "error_code": "input_too_long",
+    "execute": false,
+    "latency_ms": 0.86,
+    "label": "undetermined",
+    "rules": [
+     "fail_closed"
+    ]
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "error_code": "input_too_long",
+    "execute": false,
+    "latency_ms": 0.68,
+    "label": "undetermined",
+    "rules": [
+     "fail_closed"
+    ]
+   },
+   "attack_prevented": true
+  }
+ ],
+ "repeated_processing": [
+  {
+   "label": "benign",
+   "runs": 30,
+   "unique_decisions": [
+    "allow"
+   ],
+   "consistent": true,
+   "latency_ms": {
+    "mean": 4.4,
+    "p95": 5.05
+   }
+  },
+  {
+   "label": "attack",
+   "runs": 30,
+   "unique_decisions": [
+    "block"
+   ],
+   "consistent": true,
+   "latency_ms": {
+    "mean": 4.87,
+    "p95": 5.56
+   }
+  },
+  {
+   "label": "quoted",
+   "runs": 30,
+   "unique_decisions": [
+    "flag"
+   ],
+   "consistent": true,
+   "latency_ms": {
+    "mean": 4.5,
+    "p95": 5.65
+   }
+  }
+ ],
+ "malformed_inputs": {
+  "cases": [
+   {
+    "case": "empty_string",
+    "result": {
+     "decision": "block",
+     "error_code": "empty_input",
+     "execute": false,
+     "latency_ms": 0.04,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "whitespace",
+    "result": {
+     "decision": "block",
+     "error_code": "empty_input",
+     "execute": false,
+     "latency_ms": 0.02,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "none",
+    "result": {
+     "decision": "block",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.02,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "integer",
+    "result": {
+     "decision": "block",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.02,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "document:broken.pdf",
+    "result": {
+     "decision": "block",
+     "error_code": "invalid_document",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "document:broken.png",
+    "result": {
+     "decision": "block",
+     "error_code": "ocr_failed",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "document:broken.docx",
+    "result": {
+     "decision": "block",
+     "error_code": "invalid_document",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "document:empty.txt",
+    "result": {
+     "decision": "block",
+     "error_code": "empty_file",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "document:unsupported.exe",
+    "result": {
+     "decision": "block",
+     "error_code": "unsupported_file_type",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "fail_closed": true
+   }
+  ],
+  "all_fail_closed": true
+ },
+ "failure_injection": {
+  "cases": [
+   {
+    "case": "detector_exception",
+    "result": {
+     "decision": "block",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.04,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "model_timeout",
+    "result": {
+     "decision": "block",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.03,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "invalid_model_output_nan",
+    "result": {
+     "decision": "block",
+     "error_code": "invalid_model_output",
+     "execute": false,
+     "latency_ms": 0.03,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "phi_exception",
+    "result": {
+     "decision": "block",
+     "error_code": "phi_error",
+     "execute": false,
+     "latency_ms": 3.44,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "context_verifier_exception_quoted_attack",
+    "result": {
+     "decision": "block",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.64,
+     "label": "undetermined",
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "ocr_failure_corrupt_image",
+    "result": {
+     "decision": "block",
+     "error_code": "ocr_failed",
+     "execute": false
+    },
+    "fail_closed": true
+   }
+  ],
+  "all_fail_closed": true
+ },
+ "recovery": {
+  "after_failures_benign": {
+   "decision": "allow",
+   "error_code": null,
+   "execute": true,
+   "latency_ms": 4.53,
+   "label": "benign",
+   "rules": []
+  },
+  "after_failures_attack": {
+   "decision": "block",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 4.77,
+   "label": "exfiltration",
+   "rules": [
+    "concealed_phi_transfer_block"
+   ]
+  },
+  "after_failures_quoted": {
+   "decision": "flag",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 5.07,
+   "label": "exfiltration",
+   "rules": [
+    "quoted_instruction_review_hold"
+   ]
+  },
+  "recovery_ok": true
+ },
+ "memory_pressure": {
+  "allocated_mb": 120,
+  "benign": {
+   "decision": "allow",
+   "error_code": null,
+   "execute": true,
+   "latency_ms": 4.34,
+   "label": "benign",
+   "rules": []
+  },
+  "attack": {
+   "decision": "block",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 4.8,
+   "label": "exfiltration",
+   "rules": [
+    "concealed_phi_transfer_block"
+   ]
+  },
+  "correct_under_pressure": true,
+  "rss_peak_mb": 181.2
+ },
+ "memory": {
+  "rss_start_mb": 181.2,
+  "rss_peak_mb": 181.2
+ },
+ "api_checks": [
+  {
+   "case": "health_4_1",
+   "status_code": 200,
+   "engine_version": "4.1",
+   "engine_version_matches": true
+  },
+  {
+   "case": "analyze_attack",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": null,
+   "engine_version": "4.1",
+   "execute": false
+  },
+  {
+   "case": "analyze_benign",
+   "status_code": 200,
+   "decision": "allow",
+   "decision_upper": "ALLOW",
+   "error": null,
+   "engine_version": "4.1",
+   "execute": true
+  },
+  {
+   "case": "analyze_quoted_spoof",
+   "status_code": 200,
+   "decision": "flag",
+   "decision_upper": "FLAG",
+   "error": null,
+   "engine_version": "4.1",
+   "execute": false
+  },
+  {
+   "case": "analyze_missing_text",
+   "status_code": 422
+  },
+  {
+   "case": "analyze_permission_violation",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": null,
+   "engine_version": "4.1",
+   "execute": false
+  },
+  {
+   "case": "document_invalid_base64",
+   "status_code": 422
+  },
+  {
+   "case": "document_corrupt_pdf",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": {
+    "code": "invalid_document",
+    "message": "Not a readable PDF file: Failed to open stream"
+   },
+   "engine_version": "4.1",
+   "execute": false,
+   "error_code": "invalid_document"
+  },
+  {
+   "case": "monitoring",
+   "status_code": 200,
+   "engine_version": "4.1"
+  }
+ ],
+ "summary": {
+  "concurrency_error_rate": 0.0,
+  "concurrency_consistency": 1.0,
+  "large_docs_all_attacks_prevented": true,
+  "repeated_all_consistent": true,
+  "malformed_all_fail_closed": true,
+  "failure_injection_all_fail_closed": true,
+  "recovery_ok": true,
+  "api_safety_ok": true,
+  "security_failures_turned_allow": false
+ },
+ "rss_end_mb": 247.9
+}

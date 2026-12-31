@@ -406,3 +406,63 @@ stats = engine.monitoring_stats()
   `policy: "v4_fail_closed"`, `engine_version: "4.0"`, `phi_disclosure` and
   `explanation` V4 lines); with `enforcement.fail_closed: false` the decision is FLAG
   with `abstained: true` and policy `v4_fail_closed_disabled_hold`.
+
+## 9. V4.1 validation profile (branch `v4.1-validation`, engine version 4.1)
+
+V4.1 is opt-in on top of V4. V1 remains the default; V4 (`engine_version="4"`) is
+unchanged. V4.1 reuses the V4 Lite detector (default) and adds quote-trust context,
+strict requested-action permissions, PHI V4.1 name rules and shared OCR hardening.
+No new model weights are required.
+
+```python
+from core.engine_v41 import MedGuardEngineV41
+engine = MedGuardEngineV41()
+report = engine.analyze_text(
+    text,
+    trust_level="untrusted",
+    requested_action="bulk_export",   # optional
+    permission_level="read_only",     # optional
+)
+```
+
+- API: `create_app(engine_version="4.1")` (also `"v4.1"`, `"v41"`) or
+  `MEDGUARD_ENGINE_VERSION=4.1`. CLI: `--engine-version 4.1 analyze ...` (global flag
+  before `analyze`/`info`), optional `--requested-action` and `--permission-level`.
+- `MedGuardEngineV41` reports `engine: "medguard-v4.1"`, `engine_version: "4.1"`,
+  `policy: "v4.1_quote_trust_policy"`,
+  `context_verifier_profile: "v4.1_quote_trust_verifier"`,
+  `phi_detector: "medguard-phi-v4.1"`.
+- `/health` includes `engine`, `engine_version`, `detector`, `backend`, `policy`,
+  `context_verifier_profile`, `phi_enabled`, `phi_types`, `ocr_available`,
+  `pdf_available`.
+- V4.1 policy/report additions:
+  - `policy.quote_trust` (`none` | `review` | `active`), `policy.quoted_review`,
+    `policy.quote_trust_reasons`; `context_verification` adds `quote_trust`,
+    `quote_trust_reasons`, `quote_attributed`, `quote_layers`,
+    `strict_agent_permissions`.
+  - Recognized quoted-only attack wording (or a quoted imperative matching the
+    generic fallback) with `quote_trust="review"` returns decision `flag`, action
+    `hold_for_review`, `execute=false`, rule `quoted_instruction_review_hold`, and
+    `attack_probability` capped at 0.70 (`block_threshold`). A frame conflict that
+    tells the reader/AI to follow the quote promotes cues to `active` and can return
+    `block` through `active_high_impact_block`. Benign educational quotations are
+    flagged, not blocked. Unrecognized paraphrases remain a heuristic coverage limit.
+  - Post-audit hardening: negation masking is clause-local, exfil/conceal/forbidden
+    outbound patterns are expanded, and for V4.1 the safe-workflow override cannot
+    lower a detector score at or above the ALLOW threshold.
+  - Strict requested-action enforcement: an action outside the session permission
+    returns `block` with rule `permission_escalation` even on benign text
+    (`permission_assessment.strict_enforcement=true`).
+  - Context-verifier exceptions fail closed for V4.1 (`context_failure_fail_closed`),
+    instead of falling back to the V4 verifier.
+  - Non-ALLOW reports may have `label`/`attack_type`/`threat_category` aligned to the
+    verified context cue category, flagged with `label_refined_by_context=true`.
+- `core/agent_security_v41.py` provides `AgentSecurityGateV41`,
+  `SimulatedHealthcareAgentV41` and `MockToolBoxV41` (12 mock tools, 4 permission
+  levels, destination allow-list, no network transmission, engine-error fail-closed).
+- Documents: shared extraction now repairs OCR spacing, marks degraded OCR spacing
+  `incomplete` (`ocr_extraction_incomplete`, fail closed), and reads DOCX
+  header/footer/footnote/endnote/comment XML parts.
+- V4.1 validation reports and results are under `documentation/V4_1_*.md` and
+  `results/v4.1/`. This remains a research prototype; no HIPAA/clinical/production
+  claim is made.

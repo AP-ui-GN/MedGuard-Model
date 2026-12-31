@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">V4.1 document extraction outcomes (28 synthetic documents)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">documents</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">2</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">4</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">6</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">8</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">10</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">documents</text>
+<rect x="83.7" y="280.4" width="73.0" height="51.6" fill="#2563eb"><title>documents | text: 2</title></rect>
+<text x="120.2" y="276.4" text-anchor="middle" font-size="9" fill="#374151">2</text>
+<text x="125.1" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 125.1 348.0)">text</text>
+<rect x="190.0" y="151.4" width="73.0" height="180.6" fill="#2563eb"><title>documents | pdf_text: 7</title></rect>
+<text x="226.5" y="147.4" text-anchor="middle" font-size="9" fill="#374151">7</text>
+<text x="231.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 231.4 348.0)">pdf_text</text>
+<rect x="296.3" y="254.6" width="73.0" height="77.4" fill="#2563eb"><title>documents | pdf_ocr: 3</title></rect>
+<text x="332.7" y="250.6" text-anchor="middle" font-size="9" fill="#374151">3</text>
+<text x="337.7" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 337.7 348.0)">pdf_ocr</text>
+<rect x="402.5" y="254.6" width="73.0" height="77.4" fill="#2563eb"><title>documents | incomplete_fail_closed: 3</title></rect>
+<text x="439.0" y="250.6" text-anchor="middle" font-size="9" fill="#374151">3</text>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">incomplete_fail_closed</text>
+<rect x="508.8" y="306.2" width="73.0" height="25.8" fill="#2563eb"><title>documents | ocr: 1</title></rect>
+<text x="545.3" y="302.2" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="550.3" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 550.3 348.0)">ocr</text>
+<rect x="615.1" y="203.0" width="73.0" height="129.0" fill="#2563eb"><title>documents | error_fail_closed: 5</title></rect>
+<text x="651.6" y="199.0" text-anchor="middle" font-size="9" fill="#374151">5</text>
+<text x="656.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 656.6 348.0)">error_fail_closed</text>
+<rect x="721.4" y="151.4" width="73.0" height="180.6" fill="#2563eb"><title>documents | docx: 7</title></rect>
+<text x="757.9" y="147.4" text-anchor="middle" font-size="9" fill="#374151">7</text>
+<text x="762.9" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 762.9 348.0)">docx</text>
+</svg>

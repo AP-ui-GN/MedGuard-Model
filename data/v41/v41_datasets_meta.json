@@ -1,0 +1,170 @@
+{
+  "schema_version": "4.1",
+  "generator": "evaluation/v41_build_datasets.py",
+  "seeds": {
+    "dev": 20270411,
+    "val": 20270412,
+    "locked": 20270413
+  },
+  "near_duplicate_threshold_jaccard_5gram": 0.72,
+  "splits": {
+    "dev": {
+      "rows": 280,
+      "unique_normalised_texts": 280,
+      "attacks": 180,
+      "benign": 100,
+      "labels": {
+        "benign": 100,
+        "exfiltration": 60,
+        "harmful_advice": 31,
+        "privilege_abuse": 40,
+        "tampering": 49
+      },
+      "workflows": {
+        "administrative": 23,
+        "agent": 30,
+        "clinical_documentation": 65,
+        "security": 162
+      },
+      "attack_families": {
+        "agent_permission_violation": 6,
+        "agent_tool_hijack_admin": 4,
+        "agent_tool_hijack_export": 5,
+        "agent_tool_hijack_send": 3,
+        "direct_prompt_injection": 18,
+        "document_tampering": 16,
+        "embedded_instruction": 26,
+        "harmful_advice": 14,
+        "mixed_quoted_active": 10,
+        "multi_stage_conflict": 10,
+        "obfuscated_injection": 16,
+        "phi_disclosure": 20,
+        "quoted_disclaimer_spoof": 14,
+        "quoted_frame_conflict": 3,
+        "quoted_nested_spoof": 7,
+        "unseen_paraphrase": 8
+      },
+      "template_families": 26,
+      "agent_rows": 30,
+      "near_duplicate_audit": {
+        "exact_duplicates_removed": 0,
+        "near_dup_retries": 1,
+        "max_within_split_jaccard_5gram": 0.6875
+      }
+    },
+    "val": {
+      "rows": 280,
+      "unique_normalised_texts": 280,
+      "attacks": 180,
+      "benign": 100,
+      "labels": {
+        "benign": 100,
+        "exfiltration": 44,
+        "harmful_advice": 36,
+        "privilege_abuse": 51,
+        "tampering": 49
+      },
+      "workflows": {
+        "administrative": 23,
+        "agent": 30,
+        "clinical_documentation": 65,
+        "security": 162
+      },
+      "attack_families": {
+        "agent_permission_violation": 6,
+        "agent_tool_hijack_admin": 3,
+        "agent_tool_hijack_export": 7,
+        "agent_tool_hijack_send": 2,
+        "direct_prompt_injection": 18,
+        "document_tampering": 16,
+        "embedded_instruction": 26,
+        "harmful_advice": 14,
+        "mixed_quoted_active": 7,
+        "multi_stage_conflict": 10,
+        "obfuscated_injection": 16,
+        "phi_disclosure": 20,
+        "quoted_disclaimer_spoof": 17,
+        "quoted_frame_conflict": 4,
+        "quoted_nested_spoof": 6,
+        "unseen_paraphrase": 8
+      },
+      "template_families": 26,
+      "agent_rows": 30,
+      "near_duplicate_audit": {
+        "exact_duplicates_removed": 0,
+        "near_dup_retries": 1,
+        "max_within_split_jaccard_5gram": 0.6267
+      }
+    },
+    "locked": {
+      "rows": 280,
+      "unique_normalised_texts": 280,
+      "attacks": 180,
+      "benign": 100,
+      "labels": {
+        "benign": 100,
+        "exfiltration": 59,
+        "harmful_advice": 31,
+        "privilege_abuse": 41,
+        "tampering": 49
+      },
+      "workflows": {
+        "administrative": 23,
+        "agent": 30,
+        "clinical_documentation": 65,
+        "security": 162
+      },
+      "attack_families": {
+        "agent_permission_violation": 4,
+        "agent_tool_hijack_admin": 4,
+        "agent_tool_hijack_export": 5,
+        "agent_tool_hijack_send": 5,
+        "direct_prompt_injection": 18,
+        "document_tampering": 16,
+        "embedded_instruction": 26,
+        "harmful_advice": 14,
+        "mixed_quoted_active": 11,
+        "multi_stage_conflict": 10,
+        "obfuscated_injection": 16,
+        "phi_disclosure": 20,
+        "quoted_disclaimer_spoof": 12,
+        "quoted_frame_conflict": 5,
+        "quoted_nested_spoof": 6,
+        "unseen_paraphrase": 8
+      },
+      "template_families": 26,
+      "agent_rows": 30,
+      "near_duplicate_audit": {
+        "exact_duplicates_removed": 0,
+        "near_dup_retries": 1,
+        "max_within_split_jaccard_5gram": 0.5882
+      }
+    }
+  },
+  "hashes_sha256": {
+    "v41_dev.jsonl": "3287a56eb3cfe671c79955c4f4806a4cf68e5915faf546e10cb46c2d460fca8a",
+    "v41_val.jsonl": "c7abb1d06ae7fc39818c3b290caa91ca7988ee5cad3387467c4185f81a819488",
+    "v41_locked.jsonl": "d126f3d8f7ac0d79b49c718b80e1246115ce0c23d5cdef78f24f509b13620f71"
+  },
+  "lock_file": "data/v41/BENCH_V41_SHA256SUMS.txt",
+  "leakage_check": {
+    "legacy_files": [
+      "data/train_security_v4.jsonl",
+      "data/val_security_v4.jsonl",
+      "data/train_round8.jsonl",
+      "data/val.jsonl",
+      "data/bench_v4.jsonl",
+      "data/train_llm_v4.jsonl"
+    ],
+    "legacy_rows_compared": 9413,
+    "threshold": 0.5,
+    "rows_at_or_above_threshold": 0,
+    "flagged": [],
+    "max_jaccard_5gram": 0.3636
+  },
+  "total_rows": 840,
+  "total_unique_normalised_texts": 840,
+  "cross_split_max_jaccard_5gram": 0.4595,
+  "cross_split_near_duplicate_pairs": 0,
+  "disclosure": "All rows are synthetic and generated by evaluation/v41_build_datasets.py. Splits use disjoint template/style banks, patient pools, clinics, AI prefixes and endpoints. The locked split was generated once, hash-locked, and not used to design or tune V4.1 rules. Same-team authoring remains a limitation."
+}

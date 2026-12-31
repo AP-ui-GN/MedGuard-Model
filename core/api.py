@@ -27,6 +27,7 @@ from .engine import MedGuardEngine
 from .engine_v2 import MedGuardEngineV2
 from .engine_v3 import MedGuardEngineV3
 from .engine_v4 import MedGuardEngineV4
+from .engine_v41 import MedGuardEngineV41
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -52,6 +53,8 @@ class DocumentRequest(BaseModel):
 
 def _build_engine(engine_version: str | None) -> MedGuardEngine:
     version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("4.1", "v4.1", "v41"):
+        return MedGuardEngineV41()
     if version in ("4", "v4", "4.0"):
         return MedGuardEngineV4()
     if version in ("3", "v3", "3.0"):
@@ -91,6 +94,8 @@ def create_app(engine: MedGuardEngine | None = None, engine_version: str | None 
             "engine_version": info.get("engine_version", "1.0"),
             "detector": info["detector"],
             "backend": info["backend"],
+            "policy": info.get("policy"),
+            "context_verifier_profile": info.get("context_verifier_profile"),
             "phi_enabled": info["phi_enabled"],
             "phi_types": info.get("phi_types", []),
             "ocr_available": info.get("ocr_available", False),

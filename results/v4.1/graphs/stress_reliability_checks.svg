@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Stress and reliability checks (1 = pass, 0 = fail)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V4.1</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">pass</text>
+<rect x="83.7" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Concurrent consistency: 1</title></rect>
+<text x="120.2" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="125.1" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 125.1 348.0)">Concurrent consistency</text>
+<rect x="190.0" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Large-doc attacks prevented: 1</title></rect>
+<text x="226.5" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="231.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 231.4 348.0)">Large-doc attacks prevented</text>
+<rect x="296.3" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Repeated consistent: 1</title></rect>
+<text x="332.7" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="337.7" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 337.7 348.0)">Repeated consistent</text>
+<rect x="402.5" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Malformed fail-closed: 1</title></rect>
+<text x="439.0" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">Malformed fail-closed</text>
+<rect x="508.8" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Failure injection fail-closed: 1</title></rect>
+<text x="545.3" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="550.3" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 550.3 348.0)">Failure injection fail-closed</text>
+<rect x="615.1" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | Recovery ok: 1</title></rect>
+<text x="651.6" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="656.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 656.6 348.0)">Recovery ok</text>
+<rect x="721.4" y="74.0" width="73.0" height="258.0" fill="#2563eb"><title>V4.1 | API safety ok: 1</title></rect>
+<text x="757.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1</text>
+<text x="762.9" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 762.9 348.0)">API safety ok</text>
+</svg>

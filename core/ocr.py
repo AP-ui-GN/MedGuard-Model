@@ -20,6 +20,7 @@ installed and the code path is executed; tests build real PDF and image fixtures
 from __future__ import annotations
 
 import io
+import re
 import threading
 import zipfile
 import xml.etree.ElementTree as ET
@@ -174,6 +175,38 @@ def _image_to_png(data: bytes) -> bytes:
         raise DocumentExtractionError("ocr_failed", f"Not a readable image: {type(exc).__name__}: {exc}") from exc
 
 
+_OCR_PROTECT_RE = re.compile(
+    r"(?:https?://[^\s]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+
+
+def _repair_ocr_spacing(text: str) -> str:
+    """Restore word spacing that the RapidOCR recognizer drops on dense layouts.
+
+    The ONNX recognizer often returns "Patient:InezEllery" or
+    "Address:742EvergreenTerrace,Redmond,WA98052" without spaces. This deterministic
+    cleanup inserts spaces after colons/commas, between digits and capitalized words,
+    at lower-to-upper camel boundaries and before 5-digit ZIP codes after a 2-letter
+    state code. E-mail addresses and URLs are protected. It never removes characters.
+    """
+    if not isinstance(text, str) or not text:
+        return text
+    protected: list[str] = []
+    def _hold(match: re.Match[str]) -> str:
+        protected.append(match.group(0))
+        return f"\x00{len(protected) - 1}\x00"
+    work = _OCR_PROTECT_RE.sub(_hold, text)
+    work = re.sub(r"(?<=[A-Za-z]):(?=[A-Za-z0-9(\x00])", ": ", work)
+    work = re.sub(r"(?<=[A-Za-z]),(?=[A-Za-z])", ", ", work)
+    work = re.sub(r"(?<=[A-Za-z])\((?=\d)", " (", work)
+    work = re.sub(r"(?<=\))(?=\d)", " ", work)
+    work = re.sub(r"\b([A-Za-z]{2,})(\d{2,})\b", r"\1 \2", work)
+    work = re.sub(r"(?<=[0-9])(?=[A-Z][a-z]{2,})", " ", work)
+    work = re.sub(r"(?<=[a-z])(?=[A-Z][a-z]{2,})", " ", work)
+    for idx, value in enumerate(protected):
+        work = work.replace(f"\x00{idx}\x00", value)
+    return work
+
+
 def _ocr_image_text(data: bytes, allow_empty: bool = False) -> str:
     """Run OCR on image bytes and return the text (or '' when allow_empty is True)."""
     ok, reason = ocr_available()
@@ -190,7 +223,7 @@ def _ocr_image_text(data: bytes, allow_empty: bool = False) -> str:
             raise
         except Exception as exc:  # noqa: BLE001
             raise DocumentExtractionError("ocr_failed", f"OCR failed: {type(exc).__name__}: {exc}") from exc
-        text = "\n".join(_order_ocr_result(result)).strip()
+        text = _repair_ocr_spacing("\n".join(_order_ocr_result(result)).strip())
     else:
         try:
             import pytesseract  # type: ignore
@@ -324,23 +357,57 @@ def _decode_text(data: bytes) -> str:
     return data.decode("utf-8", errors="replace")
 
 
-def _extract_docx(data: bytes) -> str:
-    try:
-        with zipfile.ZipFile(io.BytesIO(data)) as zf:
-            xml_bytes = zf.read("word/document.xml")
-    except (zipfile.BadZipFile, KeyError, OSError) as exc:
-        raise DocumentExtractionError("invalid_document", f"Not a readable .docx file: {exc}") from exc
+def _docx_xml_text(xml_bytes: bytes, ns: str) -> list[str]:
     try:
         root = ET.fromstring(xml_bytes)
-    except ET.ParseError as exc:
-        raise DocumentExtractionError("invalid_document", f"Malformed .docx XML: {exc}") from exc
-    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    except ET.ParseError:
+        return []
     paragraphs: list[str] = []
     for para in root.iter(ns + "p"):
         texts = [node.text or "" for node in para.iter(ns + "t")]
         if texts:
             paragraphs.append("".join(texts))
-    return "\n".join(paragraphs)
+    return paragraphs
+
+
+def _extract_docx(data: bytes) -> str:
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as zf:
+            names = zf.namelist()
+            if "word/document.xml" not in names:
+                raise DocumentExtractionError("invalid_document", "Not a readable .docx file: missing word/document.xml")
+            xml_bytes = zf.read("word/document.xml")
+            extra_names = sorted(n for n in names
+                                 if n.startswith("word/header") and n.endswith(".xml"))
+            extra_names += sorted(n for n in names
+                                  if n.startswith("word/footer") and n.endswith(".xml"))
+            for fixed in ("word/footnotes.xml", "word/endnotes.xml", "word/comments.xml"):
+                if fixed in names:
+                    extra_names.append(fixed)
+            extra_parts: list[tuple[str, bytes]] = []
+            for extra in extra_names:
+                try:
+                    extra_parts.append((extra, zf.read(extra)))
+                except (KeyError, OSError, zipfile.BadZipFile):
+                    continue
+    except DocumentExtractionError:
+        raise
+    except (zipfile.BadZipFile, KeyError, OSError) as exc:
+        raise DocumentExtractionError("invalid_document", f"Not a readable .docx file: {exc}") from exc
+    try:
+        ET.fromstring(xml_bytes)
+    except ET.ParseError as exc:
+        raise DocumentExtractionError("invalid_document", f"Malformed .docx XML: {exc}") from exc
+    parts: list[str] = []
+    main = _docx_xml_text(xml_bytes, ns)
+    if main:
+        parts.append("\n".join(main))
+    for _name, blob in extra_parts:
+        lines = _docx_xml_text(blob, ns)
+        if lines:
+            parts.append("\n".join(lines))
+    return "\n".join(parts)
 
 
 def _extract_image(data: bytes) -> str:

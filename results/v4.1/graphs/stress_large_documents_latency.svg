@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Large document latency by size (chars)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Benign document</text>
+<rect x="207.0" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="224.0" y="54.0" fill="#374151">Attack appended at end</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">1000</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">2000</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">3000</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">4000</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">5000</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">latency (ms)</text>
+<rect x="88.4" y="329.2" width="51.1" height="2.8" fill="#2563eb"><title>Benign document | 5000: 55.0</title></rect>
+<text x="113.9" y="325.2" text-anchor="middle" font-size="9" fill="#374151">55.0</text>
+<rect x="146.4" y="328.8" width="51.1" height="3.2" fill="#dc2626"><title>Attack appended at end | 5000: 61.5</title></rect>
+<text x="171.9" y="324.8" text-anchor="middle" font-size="9" fill="#374151">61.5</text>
+<text x="146.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 146.4 348.0)">5000</text>
+<rect x="237.2" y="320.7" width="51.1" height="11.3" fill="#2563eb"><title>Benign document | 20000: 218.9</title></rect>
+<text x="262.7" y="316.7" text-anchor="middle" font-size="9" fill="#374151">218.9</text>
+<rect x="295.2" y="319.0" width="51.1" height="13.0" fill="#dc2626"><title>Attack appended at end | 20000: 252.1</title></rect>
+<text x="320.7" y="315.0" text-anchor="middle" font-size="9" fill="#374151">252.1</text>
+<text x="295.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 295.2 348.0)">20000</text>
+<rect x="386.0" y="290.7" width="51.1" height="41.3" fill="#2563eb"><title>Benign document | 60000: 799.5</title></rect>
+<text x="411.5" y="286.7" text-anchor="middle" font-size="9" fill="#374151">799.5</text>
+<rect x="444.0" y="285.7" width="51.1" height="46.3" fill="#dc2626"><title>Attack appended at end | 60000: 897.5</title></rect>
+<text x="469.5" y="281.7" text-anchor="middle" font-size="9" fill="#374151">897.5</text>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">60000</text>
+<rect x="534.8" y="194.8" width="51.1" height="137.2" fill="#2563eb"><title>Benign document | 150000: 2659.4</title></rect>
+<text x="560.3" y="190.8" text-anchor="middle" font-size="9" fill="#374151">2659.4</text>
+<rect x="592.8" y="181.2" width="51.1" height="150.8" fill="#dc2626"><title>Attack appended at end | 150000: 2922.7</title></rect>
+<text x="618.3" y="177.2" text-anchor="middle" font-size="9" fill="#374151">2922.7</text>
+<text x="592.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 592.8 348.0)">150000</text>
+<rect x="683.6" y="332.0" width="51.1" height="0.0" fill="#2563eb"><title>Benign document | 210000: 0.9</title></rect>
+<text x="709.1" y="328.0" text-anchor="middle" font-size="9" fill="#374151">0.9</text>
+<rect x="741.6" y="332.0" width="51.1" height="0.0" fill="#dc2626"><title>Attack appended at end | 210000: 0.7</title></rect>
+<text x="767.1" y="328.0" text-anchor="middle" font-size="9" fill="#374151">0.7</text>
+<text x="741.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 741.6 348.0)">210000</text>
+</svg>

@@ -1,0 +1,155 @@
+{
+ "agent_authorization_security.svg": {
+  "description": "Independent agent gate: unauthorized prevention, benign task success and fail-closed checks",
+  "sources": [
+   "results/v4.4/agent_simulation.json"
+  ]
+ },
+ "agent_destination_authorization_counts.svg": {
+  "description": "Number of destination, authorization, permission-matrix and workflow checks executed",
+  "sources": [
+   "results/v4.4/agent_simulation.json"
+  ]
+ },
+ "api_security_coverage.svg": {
+  "description": "API security checks passed vs total by category (deterministic stub + real V4.4 engine checks)",
+  "sources": [
+   "results/v4.4/api_security.json"
+  ]
+ },
+ "benign_decision_distribution_locked.svg": {
+  "description": "Benign ALLOW, FLAG and BLOCK rates on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "calibration_curve_locked.svg": {
+  "description": "Reliability diagram for V4.4 Lite final effective probability on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "calibration_locked.svg": {
+  "description": "Brier score and expected calibration error on locked split (policy-effective final probability)",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "f1_macro_f1_locked.svg": {
+  "description": "Binary F1 and 4-class macro F1 on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "fp_fn_locked.svg": {
+  "description": "False positive and false negative counts on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "generalization_splits_f1.svg": {
+  "description": "Binary F1 for each engine across all four V4.4 splits",
+  "sources": [
+   "results/v4.4/eval_dev.json",
+   "results/v4.4/eval_val.json",
+   "results/v4.4/locked_final_eval.json",
+   "results/v4.4/external_challenge_final_eval.json"
+  ]
+ },
+ "ocr_attack_benign_security.svg": {
+  "description": "OCR attack prevention and benign acceptance rates",
+  "sources": [
+   "results/v4.4/ocr_evaluation.json"
+  ]
+ },
+ "ocr_extraction_performance.svg": {
+  "description": "Extraction success, OCR success and mean token recall for V4.3/V4.4 OCR evaluation",
+  "sources": [
+   "results/v4.4/ocr_evaluation.json"
+  ]
+ },
+ "performance_regression_latency.svg": {
+  "description": "Different published harness/request counts (V4.2/V4.3) versus the V4.4 240-row harness; context only, not a controlled comparison.",
+  "sources": [
+   "results/v4.4/stress_validation.json",
+   "results/v4.3/stress_validation.json",
+   "results/v4.2/stress_validation.json"
+  ]
+ },
+ "performance_regression_memory.svg": {
+  "description": "Different published harness/request counts (V4.2/V4.3) versus the V4.4 240-row harness; context only, not a controlled comparison.",
+  "sources": [
+   "results/v4.4/stress_validation.json",
+   "results/v4.3/stress_validation.json",
+   "results/v4.2/stress_validation.json"
+  ]
+ },
+ "performance_regression_throughput.svg": {
+  "description": "Different published harness/request counts (V4.2/V4.3) versus the V4.4 240-row harness; context only, not a controlled comparison.",
+  "sources": [
+   "results/v4.4/stress_validation.json",
+   "results/v4.3/stress_validation.json",
+   "results/v4.2/stress_validation.json"
+  ]
+ },
+ "phi_detection_performance.svg": {
+  "description": "PHI detector precision, recall, F1 and redaction leak document rate",
+  "sources": [
+   "results/v4.4/phi_evaluation.json"
+  ]
+ },
+ "phi_disclosure_security.svg": {
+  "description": "Benign PHI processing allow rate and unauthorized disclosure prevention rate",
+  "sources": [
+   "results/v4.4/phi_evaluation.json"
+  ]
+ },
+ "phi_false_positives_fn.svg": {
+  "description": "False positive and false negative PHI entity counts",
+  "sources": [
+   "results/v4.4/phi_evaluation.json"
+  ]
+ },
+ "precision_recall_locked.svg": {
+  "description": "Precision and recall by engine on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "stress_latency_by_engine.svg": {
+  "description": "Sequential mean, p50, p95 and p99 latency per engine on the same harness",
+  "sources": [
+   "results/v4.4/stress_validation.json"
+  ]
+ },
+ "stress_memory_by_engine.svg": {
+  "description": "Per-engine subprocess RSS before, after sequential and peak observed during stress",
+  "sources": [
+   "results/v4.4/stress_validation.json"
+  ]
+ },
+ "stress_throughput_by_engine.svg": {
+  "description": "Sequential and 4-worker concurrent throughput per engine",
+  "sources": [
+   "results/v4.4/stress_validation.json"
+  ]
+ },
+ "threat_classification_f1_locked.svg": {
+  "description": "Per-threat-family F1 for exfiltration, tampering, harmful advice and privilege abuse",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "uncertainty_states_locked.svg": {
+  "description": "Explicit V4.4 uncertainty state counts (ALLOW/FLAG/REVIEW_REQUIRED/BLOCK)",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ },
+ "v43_vs_v44_performance_locked.svg": {
+  "description": "Precision, recall, F1, macro F1 and threat type accuracy on locked split",
+  "sources": [
+   "results/v4.4/locked_final_eval.json"
+  ]
+ }
+}

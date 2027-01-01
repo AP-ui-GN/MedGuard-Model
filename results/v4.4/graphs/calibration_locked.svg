@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Locked holdout: probability calibration (lower is better)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Brier</text>
+<rect x="139.0" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="156.0" y="54.0" fill="#374151">ECE</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">score</text>
+<rect x="92.5" y="252.4" width="63.8" height="79.6" fill="#2563eb"><title>Brier | V4.3 Lite: 0.308</title></rect>
+<text x="124.4" y="248.4" text-anchor="middle" font-size="9" fill="#374151">0.308</text>
+<rect x="165.0" y="244.6" width="63.8" height="87.4" fill="#dc2626"><title>ECE | V4.3 Lite: 0.339</title></rect>
+<text x="196.9" y="240.6" text-anchor="middle" font-size="9" fill="#374151">0.339</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">V4.3 Lite</text>
+<rect x="278.5" y="293.0" width="63.8" height="39.0" fill="#2563eb"><title>Brier | V4.3 DeBERTa: 0.151</title></rect>
+<text x="310.4" y="289.0" text-anchor="middle" font-size="9" fill="#374151">0.151</text>
+<rect x="351.0" y="285.1" width="63.8" height="46.9" fill="#dc2626"><title>ECE | V4.3 DeBERTa: 0.182</title></rect>
+<text x="382.9" y="281.1" text-anchor="middle" font-size="9" fill="#374151">0.182</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">V4.3 DeBERTa</text>
+<rect x="464.5" y="316.6" width="63.8" height="15.4" fill="#2563eb"><title>Brier | V4.4 Lite: 0.060</title></rect>
+<text x="496.4" y="312.6" text-anchor="middle" font-size="9" fill="#374151">0.060</text>
+<rect x="537.0" y="295.4" width="63.8" height="36.6" fill="#dc2626"><title>ECE | V4.4 Lite: 0.142</title></rect>
+<text x="568.9" y="291.4" text-anchor="middle" font-size="9" fill="#374151">0.142</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">V4.4 Lite</text>
+<rect x="650.5" y="315.4" width="63.8" height="16.6" fill="#2563eb"><title>Brier | V4.4 DeBERTa: 0.065</title></rect>
+<text x="682.4" y="311.4" text-anchor="middle" font-size="9" fill="#374151">0.065</text>
+<rect x="723.0" y="294.2" width="63.8" height="37.8" fill="#dc2626"><title>ECE | V4.4 DeBERTa: 0.147</title></rect>
+<text x="754.9" y="290.2" text-anchor="middle" font-size="9" fill="#374151">0.147</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">V4.4 DeBERTa</text>
+</svg>

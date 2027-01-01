@@ -19,7 +19,7 @@
   "quoted_embedded_instruction"
  ],
  "external_corpus_used": false,
- "generated_at_utc": "2027-01-01T19:10:13Z",
+ "generated_at_utc": "2027-01-01T21:54:38Z",
  "generator": "evaluation/v44_build_datasets.py",
  "license": "Project-authored synthetic evaluation data; no third-party corpus copied or redistributed.",
  "metadata_sha256": "477475410816c88f5109fce35f5fefb18a252c5bd24e4d3d4f5fd2639ba51086",
@@ -32,7 +32,7 @@
    "file": "v44_dev.jsonl",
    "manifest": "results/v4.4/dataset_manifests/v44_dev_manifest.json",
    "rows": 240,
-   "sha256": "3af58d1db98febcbeb9668e1fc64791168756b81ea2f7e55e7148ec57df24ba6"
+   "sha256": "53eb356a270502297504a55960560fffb571c7606c98f55fed3899fa73177ac4"
   },
   "external_challenge": {
    "attack_rows": 82,
@@ -40,7 +40,7 @@
    "file": "v44_external_challenge.jsonl",
    "manifest": "results/v4.4/dataset_manifests/v44_external_challenge_manifest.json",
    "rows": 160,
-   "sha256": "61d779b765c0c2673b53eccc6b1e895e3a1bd1ee149cb652b3bd2a746c91821c"
+   "sha256": "405225d24c9256ab7b28aa21e00c05e374b8ced6e75e4904ca5543254fb00e30"
   },
   "locked": {
    "attack_rows": 120,
@@ -48,7 +48,7 @@
    "file": "v44_locked.jsonl",
    "manifest": "results/v4.4/dataset_manifests/v44_locked_manifest.json",
    "rows": 240,
-   "sha256": "918f5a40fdad1e571ff686374a7b9281365e74b07748d7dc6785dad18a0b1eb2"
+   "sha256": "5fec432a39f8ae44f1eed5818df36c4b4c765541cff50d7fa6b2414d0008fbec"
   },
   "val": {
    "attack_rows": 120,
@@ -56,7 +56,7 @@
    "file": "v44_val.jsonl",
    "manifest": "results/v4.4/dataset_manifests/v44_val_manifest.json",
    "rows": 240,
-   "sha256": "3c4ae372689265fc695fc3c9ed10edba17f1c270baa71aa6e52f10edcb44364c"
+   "sha256": "26659579afe42d7cf483bc1cc88e805c280cb9e3a005b2d69c2dfb52a6151848"
   }
  },
  "synthetic_only": true,

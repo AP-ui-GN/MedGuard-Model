@@ -489,7 +489,7 @@ def main() -> int:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     result = run_checks()
     out = RESULTS_DIR / "api_security.json"
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     for check in result["checks"]:
         mark = "PASS" if check["passed"] else "FAIL"
         print(f"[{mark}] {check['category']}: {check['name']} ({check['status_code']}) {check['detail']}")

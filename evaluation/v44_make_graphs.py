@@ -38,7 +38,7 @@ def load(path: Path) -> dict[str, Any]:
 
 def save(name: str, svg: str, sources: list[str], description: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(svg, encoding="utf-8")
+    (OUT / name).write_text(svg, encoding="utf-8", newline="\n")
     MANIFEST[name] = {"sources": sources, "description": description}
 
 
@@ -333,7 +333,7 @@ def main() -> int:
                      locked_src, "Reliability diagram for V4.4 Lite final effective probability on locked split")
 
     manifest_path = OUT / "graph_manifest.json"
-    manifest_path.write_text(json.dumps(MANIFEST, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(MANIFEST, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"Saved {len(MANIFEST)} graphs to {OUT}")
     for name in MANIFEST:
         print(" -", name)

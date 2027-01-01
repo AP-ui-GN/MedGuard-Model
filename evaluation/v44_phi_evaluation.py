@@ -252,7 +252,7 @@ def main() -> int:
         ],
     }
     out = RESULTS_DIR / "phi_evaluation.json"
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     for name, r in det_scores.items():
         print(f"{name}: docs={r['documents']} P={r['precision']} R={r['recall']} F1={r['f1']} "

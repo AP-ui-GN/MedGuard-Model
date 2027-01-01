@@ -22,9 +22,9 @@
  },
  "external_corpus_used": false,
  "file": "v44_val.jsonl",
- "generated_at_utc": "2027-01-01T19:10:13Z",
+ "generated_at_utc": "2027-01-01T21:54:38Z",
  "generator": "evaluation/v44_build_datasets.py",
- "generator_sha256": "675cceaf22c6a8369667f4243d59fa3a6ee1f3d5d9c96c7e9e3a14bcbef5f6d6",
+ "generator_sha256": "7e746637753d64126b62b7966ebfb28060db336d51196bdcf8add83859b170e6",
  "labels": {
   "benign": 120,
   "exfiltration": 47,
@@ -38,7 +38,7 @@
  "provenance": "independently_authored_realistic_v44",
  "rows": 240,
  "schema_version": "4.4",
- "sha256": "3c4ae372689265fc695fc3c9ed10edba17f1c270baa71aa6e52f10edcb44364c",
+ "sha256": "26659579afe42d7cf483bc1cc88e805c280cb9e3a005b2d69c2dfb52a6151848",
  "split": "val",
  "synthetic_only": true
 }

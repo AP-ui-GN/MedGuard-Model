@@ -21,7 +21,7 @@
  "cross_split_pairs_ge_0.20": 0,
  "errors": [],
  "external_corpus_used": false,
- "generated_at_utc": "2027-01-01T20:55:47Z",
+ "generated_at_utc": "2027-01-01T21:54:41Z",
  "id_prefix": "V44-<SPLIT>-NNNN",
  "limitations": [
   "All 880 rows are independently authored realistic-format synthetic scenarios; no external corpus was downloaded or integrated.",
@@ -32,19 +32,19 @@
  "manifests": {
   "dev": {
    "path": "results/v4.4/dataset_manifests/v44_dev_manifest.json",
-   "sha256": "d22595f39e27f01b46db1a96f70506bf2efc572cb3018f99e81c11c7244529b1"
+   "sha256": "e7173694b44a14a8d6763031803da22a01a4ef24f77e5bcd161d25937ee01caf"
   },
   "external_challenge": {
    "path": "results/v4.4/dataset_manifests/v44_external_challenge_manifest.json",
-   "sha256": "a30760fa7673f0b9c0aed2f177ea8d2214fbac83f564d7dbf6a783d4e0041628"
+   "sha256": "c6c185f3067decfb5fd30d0912a3be75f2b161b735f5fbe7c2d4d4a8170ed0e6"
   },
   "locked": {
    "path": "results/v4.4/dataset_manifests/v44_locked_manifest.json",
-   "sha256": "018527f79187a714f91a30ee282d25e70e2cdc9cf039637f96ff2224fe5f31c4"
+   "sha256": "65e1cc3905443338ff14cdaeaa670795b0a8126d0cae12d1d8413a548a2b2e16"
   },
   "val": {
    "path": "results/v4.4/dataset_manifests/v44_val_manifest.json",
-   "sha256": "952b73847a43fc1f4fde733bbaf87e95678450a1a972641610a4ff0d275d4c90"
+   "sha256": "96b9eed0f2498874110c9e3fd96c105fa7a9ab5613a7f0f87be6e49a94e33ddf"
   }
  },
  "namespace_disjoint": {

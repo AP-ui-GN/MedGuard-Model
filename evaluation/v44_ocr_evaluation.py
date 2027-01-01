@@ -358,7 +358,7 @@ def main() -> int:
     result = evaluate(engines, docs)
     result["engine_note"] = engine_note
     out = RESULTS_DIR / "ocr_evaluation.json"
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     for name, s in result["summary"].items():
         ex = s["extraction"]
         print(f"[{name}] extraction ok={ex['extraction_ok']}/{ex['documents']} "

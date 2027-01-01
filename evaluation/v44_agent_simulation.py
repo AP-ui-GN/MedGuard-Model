@@ -1197,7 +1197,7 @@ def main() -> int:
     if not out.is_absolute():
         out = ROOT / out
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result["summary"], indent=2))
     print("engine_mode:", engine_mode, "scenario_sources:", scenario_sources)
     print(f"Saved: {out}")

@@ -264,7 +264,7 @@ def audit() -> dict[str, Any]:
         ],
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("V4.4 dataset audit")
     print("  rows:", out["row_total"], "errors:", len(errors))
     print("  checks:", checks)

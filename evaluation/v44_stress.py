@@ -437,7 +437,7 @@ def main() -> int:
             raise SystemExit("--engine requires --engine-out")
         rows = _load_rows()
         result = benchmark_engine(args.engine, rows)
-        Path(args.engine_out).write_text(json.dumps(result, indent=1), encoding="utf-8")
+        Path(args.engine_out).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
         return 0
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -519,14 +519,14 @@ def main() -> int:
         },
     }
     out = RESULTS_DIR / "stress_validation.json"
-    out.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     perf = {
         "schema_version": "4.4", "timestamp_utc": result["timestamp_utc"],
         "description": result["description"], "machine": result["machine"],
         "harness": result["harness"], "engines": bench, "summary": result["summary"],
     }
     (RESULTS_DIR / "performance_comparison.json").write_text(
-        json.dumps(perf, indent=1), encoding="utf-8")
+        json.dumps(perf, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("Saved:", out)
     print("Saved:", RESULTS_DIR / "performance_comparison.json")
     return 0

@@ -689,7 +689,7 @@ def main() -> int:
     results = evaluate(args.split, names, bootstrap=not args.no_bootstrap, final=args.final)
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + f".tmp.{os.getpid()}")
-    tmp.write_text(json.dumps(results, indent=1), encoding="utf-8")
+    tmp.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
     os.replace(tmp, out)
     print_summary(results)
     print(f"\nSaved: {out} ({out.stat().st_size} bytes)")

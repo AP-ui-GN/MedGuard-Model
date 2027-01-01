@@ -106,7 +106,7 @@ def ci_table(doc: dict[str, Any]) -> str:
 
 def write(name: str, text: str) -> None:
     DOCS.mkdir(parents=True, exist_ok=True)
-    (DOCS / name).write_text(text.rstrip() + "\n", encoding="utf-8")
+    (DOCS / name).write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
 
 
 def git_info() -> tuple[str, str]:

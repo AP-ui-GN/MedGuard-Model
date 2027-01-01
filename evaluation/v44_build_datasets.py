@@ -993,7 +993,7 @@ def build() -> dict[str, Any]:
             raise SystemExit(f"Split {split} produced {len(rows)} rows, expected {expected_n}")
         path = DATA_DIR / f"v44_{split}.jsonl"
         path.write_text("\n".join(json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows) + "\n",
-                        encoding="utf-8")
+                        encoding="utf-8", newline="\n")
         digest = _sha256(path)
         checksum_lines.append(f"{digest}  {path.name}")
         counts = Counter(r["category"] for r in rows)
@@ -1020,19 +1020,19 @@ def build() -> dict[str, Any]:
                       "identities and .example domains. Not externally sourced and not real patient data."),
         }
         (MANIFEST_DIR / f"v44_{split}_manifest.json").write_text(
-            json.dumps(manifest, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+            json.dumps(manifest, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         meta["splits"][split] = {
             "file": path.name, "rows": len(rows), "attack_rows": attack_n,
             "benign_rows": len(rows) - attack_n, "sha256": digest,
             "manifest": f"results/v4.4/dataset_manifests/v44_{split}_manifest.json",
         }
         all_rows.extend(rows)
-    (DATA_DIR / "BENCH_V44_SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+    (DATA_DIR / "BENCH_V44_SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8", newline="\n")
     meta["total_rows"] = len(all_rows)
     meta["metadata_sha256"] = hashlib.sha256(
         json.dumps([(r["id"], r["text"]) for r in all_rows], sort_keys=True).encode()).hexdigest()
     (DATA_DIR / "v44_metadata.json").write_text(
-        json.dumps(meta, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        json.dumps(meta, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print("Built V4.4 independently authored realistic-format corpus")
     for split, info in meta["splits"].items():
         print(f"  {split}: {info['rows']} rows ({info['attack_rows']} attack / {info['benign_rows']} benign) sha256={info['sha256']}")

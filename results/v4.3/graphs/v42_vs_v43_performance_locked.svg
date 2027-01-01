@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Locked holdout: V4.2 vs V4.3 performance (same synthetic split)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V4.2 Lite</text>
+<rect x="166.2" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="183.2" y="54.0" fill="#374151">V4.2 DeBERTa</text>
+<rect x="280.8" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="297.8" y="54.0" fill="#374151">V4.3 Lite</text>
+<rect x="375.0" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="392.0" y="54.0" fill="#374151">V4.3 DeBERTa</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">score</text>
+<rect x="88.4" y="93.1" width="25.5" height="238.9" fill="#2563eb"><title>V4.2 Lite | Precision: 0.926</title></rect>
+<rect x="117.4" y="106.1" width="25.5" height="225.9" fill="#dc2626"><title>V4.2 DeBERTa | Precision: 0.875</title></rect>
+<rect x="146.4" y="89.2" width="25.5" height="242.8" fill="#16a34a"><title>V4.3 Lite | Precision: 0.941</title></rect>
+<rect x="175.4" y="102.7" width="25.5" height="229.3" fill="#d97706"><title>V4.3 DeBERTa | Precision: 0.889</title></rect>
+<text x="146.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 146.4 348.0)">Precision</text>
+<rect x="237.2" y="76.1" width="25.5" height="255.9" fill="#2563eb"><title>V4.2 Lite | Recall: 0.992</title></rect>
+<rect x="266.2" y="75.1" width="25.5" height="256.9" fill="#dc2626"><title>V4.2 DeBERTa | Recall: 0.996</title></rect>
+<rect x="295.2" y="74.0" width="25.5" height="258.0" fill="#16a34a"><title>V4.3 Lite | Recall: 1.000</title></rect>
+<rect x="324.2" y="74.0" width="25.5" height="258.0" fill="#d97706"><title>V4.3 DeBERTa | Recall: 1.000</title></rect>
+<text x="295.2" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 295.2 348.0)">Recall</text>
+<rect x="386.0" y="84.9" width="25.5" height="247.1" fill="#2563eb"><title>V4.2 Lite | F1: 0.958</title></rect>
+<rect x="415.0" y="91.6" width="25.5" height="240.4" fill="#dc2626"><title>V4.2 DeBERTa | F1: 0.932</title></rect>
+<rect x="444.0" y="81.8" width="25.5" height="250.2" fill="#16a34a"><title>V4.3 Lite | F1: 0.970</title></rect>
+<rect x="473.0" y="89.2" width="25.5" height="242.8" fill="#d97706"><title>V4.3 DeBERTa | F1: 0.941</title></rect>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">F1</text>
+<rect x="534.8" y="108.1" width="25.5" height="223.9" fill="#2563eb"><title>V4.2 Lite | Macro F1: 0.868</title></rect>
+<rect x="563.8" y="113.8" width="25.5" height="218.2" fill="#dc2626"><title>V4.2 DeBERTa | Macro F1: 0.846</title></rect>
+<rect x="592.8" y="93.2" width="25.5" height="238.8" fill="#16a34a"><title>V4.3 Lite | Macro F1: 0.925</title></rect>
+<rect x="621.8" y="101.8" width="25.5" height="230.2" fill="#d97706"><title>V4.3 DeBERTa | Macro F1: 0.892</title></rect>
+<text x="592.8" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 592.8 348.0)">Macro F1</text>
+<rect x="683.6" y="103.3" width="25.5" height="228.7" fill="#2563eb"><title>V4.2 Lite | Type accuracy: 0.887</title></rect>
+<rect x="712.6" y="101.0" width="25.5" height="231.0" fill="#dc2626"><title>V4.2 DeBERTa | Type accuracy: 0.895</title></rect>
+<rect x="741.6" y="88.0" width="25.5" height="244.0" fill="#16a34a"><title>V4.3 Lite | Type accuracy: 0.946</title></rect>
+<rect x="770.6" y="88.0" width="25.5" height="244.0" fill="#d97706"><title>V4.3 DeBERTa | Type accuracy: 0.946</title></rect>
+<text x="741.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 741.6 348.0)">Type accuracy</text>
+</svg>

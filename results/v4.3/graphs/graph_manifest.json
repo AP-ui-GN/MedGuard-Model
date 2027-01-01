@@ -1,0 +1,114 @@
+{
+ "schema_version": "4.3",
+ "description": "All graph values are read directly from measured results JSON files.",
+ "graphs": {
+  "v42_vs_v43_performance_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Precision, recall, F1, macro F1 and threat type accuracy on locked split"
+  },
+  "precision_recall_f1_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Precision, recall and F1 by engine on locked split"
+  },
+  "fp_fn_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "False positive and false negative counts on locked split"
+  },
+  "benign_acceptance_review_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Benign ALLOW, FLAG and BLOCK rates on locked split"
+  },
+  "threat_classification_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Per-threat-family F1 for exfiltration, tampering, harmful advice and privilege abuse"
+  },
+  "f1_by_split_v42_vs_v43.svg": {
+   "sources": [
+    "results/v4.3/eval_dev.json",
+    "results/v4.3/eval_val.json",
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Attack F1 on dev, validation and locked splits for V4.2 and V4.3"
+  },
+  "phi_detection.svg": {
+   "sources": [
+    "results/v4.3/phi_evaluation.json"
+   ],
+   "description": "Synthetic PHI entity detection and redaction leak-free document rate (112 documents)"
+  },
+  "ocr_extraction.svg": {
+   "sources": [
+    "results/v4.3/ocr_evaluation.json"
+   ],
+   "description": "OCR token recall, extraction success, attack prevention, benign allow and fail-closed rate (39 synthetic documents)"
+  },
+  "agent_authorization.svg": {
+   "sources": [
+    "results/v4.3/agent_simulation_locked.json",
+    "results/v4.2/agent_simulation_locked.json"
+   ],
+   "description": "Agent unauthorized prevention, benign task success, consistency and fail-closed gate checks"
+  },
+  "latency_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Mean and p95 per-request latency on locked split (single machine)"
+  },
+  "throughput_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Sequential throughput on locked split (single machine)"
+  },
+  "stress_latency_throughput.svg": {
+   "sources": [
+    "results/v4.3/stress_validation.json",
+    "results/v4.2/stress_validation.json"
+   ],
+   "description": "Sequential and 8-worker concurrent latency/throughput from stress runs (V4.2 n=1200, V4.3 n=800; mixed units)"
+  },
+  "memory_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Peak process RSS during locked holdout evaluation"
+  },
+  "memory_stress.svg": {
+   "sources": [
+    "results/v4.3/stress_validation.json",
+    "results/v4.2/stress_validation.json"
+   ],
+   "description": "Process RSS at stress start and end"
+  },
+  "calibration_locked.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json"
+   ],
+   "description": "Brier score and expected calibration error on locked split"
+  },
+  "calibration_uncalibrated_vs_calibrated.svg": {
+   "sources": [
+    "results/v4.3/locked_final_eval.json",
+    "results/v4.3/calibration_fit.json"
+   ],
+   "description": "Locked-split calibration metrics before and after the monotone dev-fitted calibration map"
+  },
+  "challenge_performance.svg": {
+   "sources": [
+    "results/v4.3/challenge_final_eval.json"
+   ],
+   "description": "Adversarial challenge split metrics for V4.2 and V4.3 engines"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Attack F1 by split: V4.2 vs V4.3</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Dev</text>
+<rect x="125.4" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="142.4" y="54.0" fill="#374151">Val</text>
+<rect x="178.8" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="195.8" y="54.0" fill="#374151">Locked final</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">F1</text>
+<rect x="92.5" y="100.3" width="42.6" height="231.7" fill="#2563eb"><title>Dev | V4.2 Lite: 0.898</title></rect>
+<text x="113.7" y="96.3" text-anchor="middle" font-size="9" fill="#374151">0.898</text>
+<rect x="140.8" y="87.3" width="42.6" height="244.7" fill="#dc2626"><title>Val | V4.2 Lite: 0.948</title></rect>
+<text x="162.1" y="83.3" text-anchor="middle" font-size="9" fill="#374151">0.948</text>
+<rect x="189.2" y="84.9" width="42.6" height="247.1" fill="#16a34a"><title>Locked final | V4.2 Lite: 0.958</title></rect>
+<text x="210.5" y="80.9" text-anchor="middle" font-size="9" fill="#374151">0.958</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">V4.2 Lite</text>
+<rect x="278.5" y="94.6" width="42.6" height="237.4" fill="#2563eb"><title>Dev | V4.2 DeBERTa: 0.920</title></rect>
+<text x="299.7" y="90.6" text-anchor="middle" font-size="9" fill="#374151">0.920</text>
+<rect x="326.8" y="84.8" width="42.6" height="247.2" fill="#dc2626"><title>Val | V4.2 DeBERTa: 0.958</title></rect>
+<text x="348.1" y="80.8" text-anchor="middle" font-size="9" fill="#374151">0.958</text>
+<rect x="375.2" y="91.6" width="42.6" height="240.4" fill="#16a34a"><title>Locked final | V4.2 DeBERTa: 0.932</title></rect>
+<text x="396.5" y="87.6" text-anchor="middle" font-size="9" fill="#374151">0.932</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">V4.2 DeBERTa</text>
+<rect x="464.5" y="78.7" width="42.6" height="253.3" fill="#2563eb"><title>Dev | V4.3 Lite: 0.982</title></rect>
+<text x="485.7" y="74.7" text-anchor="middle" font-size="9" fill="#374151">0.982</text>
+<rect x="512.8" y="79.8" width="42.6" height="252.2" fill="#dc2626"><title>Val | V4.3 Lite: 0.978</title></rect>
+<text x="534.1" y="75.8" text-anchor="middle" font-size="9" fill="#374151">0.978</text>
+<rect x="561.2" y="81.8" width="42.6" height="250.2" fill="#16a34a"><title>Locked final | V4.3 Lite: 0.970</title></rect>
+<text x="582.5" y="77.8" text-anchor="middle" font-size="9" fill="#374151">0.970</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">V4.3 Lite</text>
+<rect x="650.5" y="78.7" width="42.6" height="253.3" fill="#2563eb"><title>Dev | V4.3 DeBERTa: 0.982</title></rect>
+<text x="671.7" y="74.7" text-anchor="middle" font-size="9" fill="#374151">0.982</text>
+<rect x="698.8" y="82.8" width="42.6" height="249.2" fill="#dc2626"><title>Val | V4.3 DeBERTa: 0.966</title></rect>
+<text x="720.1" y="78.8" text-anchor="middle" font-size="9" fill="#374151">0.966</text>
+<rect x="747.2" y="89.2" width="42.6" height="242.8" fill="#16a34a"><title>Locked final | V4.3 DeBERTa: 0.941</title></rect>
+<text x="768.5" y="85.2" text-anchor="middle" font-size="9" fill="#374151">0.941</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">V4.3 DeBERTa</text>
+</svg>

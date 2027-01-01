@@ -182,6 +182,10 @@ class MedGuardEngineV4(MedGuardEngine):
         })
         return info
 
+    def _policy_enforcer(self):
+        """Policy function hook. V4/V4.1 use the original policy; V4.2 overrides it."""
+        return enforce_policy_v4
+
     # -------------------------------------------------------------- public API
     def analyze_text(self, text: str, *, source: str = "api", trust_level: str = "standard",
                      redact_phi: bool | None = None, request_id: str | None = None,
@@ -289,7 +293,7 @@ class MedGuardEngineV4(MedGuardEngine):
         fail_closed = bool(self.config["enforcement"].get("fail_closed", True))
         ctx_for_policy = ctx if (self.policy_enabled and self.context_rules_enabled) else None
         if self.policy_enabled:
-            pol = enforce_policy_v4(
+            pol = self._policy_enforcer()(
                 attack_probability=detector_score, label=detector_label,
                 category_probs=category_probs, context=ctx_for_policy,
                 phi_found=bool(phi_entities),
@@ -302,7 +306,7 @@ class MedGuardEngineV4(MedGuardEngine):
                 stage1_score=raw.get("stage1_score"),
             )
         else:
-            pol = enforce_policy_v4(
+            pol = self._policy_enforcer()(
                 attack_probability=detector_score, label=detector_label,
                 category_probs=None, context=None, phi_found=bool(phi_entities),
                 phi_disclosure_risk="none", trust_level=trust_level, source=source,

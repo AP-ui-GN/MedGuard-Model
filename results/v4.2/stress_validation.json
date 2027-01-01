@@ -1,0 +1,1116 @@
+{
+ "schema_version": "4.2",
+ "timestamp_utc": "2027-01-01T02:31:56Z",
+ "description": "MedGuard V4.2 local stress test on synthetic data; not universal reliability proof.",
+ "machine": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "platform_release": "11",
+  "processor": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "machine": "AMD64",
+  "python": "3.12.10",
+  "cpu_count": 16,
+  "pid": 40264,
+  "total_ram_gb": 31.43,
+  "physical_cpu_count": 16,
+  "logical_cpu_count": 16
+ },
+ "engine_info": {
+  "engine": "medguard-v4.2",
+  "engine_version": "4.2",
+  "backend": "MultiHeadSecurityModelV4",
+  "backend_family": "v4_lite",
+  "policy": "v4.2_context_trust_policy",
+  "context_verifier_profile": "v4.2_strict_separation_verifier",
+  "phi_detector": "medguard-phi-v4.2",
+  "ocr_profile": "v4.2_upscale_retry_join_repair"
+ },
+ "rss_start_mb": 66.2,
+ "sequential_baseline": {
+  "requests": 800,
+  "elapsed_s": 12.07,
+  "throughput_req_per_s": 66.3,
+  "latency_ms": {
+   "mean": 15.08,
+   "p50": 15.56,
+   "p95": 19.32,
+   "p99": 22.94,
+   "max": 24.72
+  }
+ },
+ "concurrency": {
+  "workers": 8,
+  "requests": 1200,
+  "unique_scenarios": 800,
+  "repeated_requests": 400,
+  "elapsed_s": 16.34,
+  "throughput_req_per_s": 73.44,
+  "latency_ms": {
+   "mean": 108.52,
+   "p50": 105.38,
+   "p95": 171.06,
+   "p99": 206.7,
+   "max": 268.36
+  },
+  "errors": 0,
+  "error_examples": [],
+  "unhandled_exceptions": 0,
+  "decision_consistency_vs_sequential": 1.0,
+  "inconsistent_requests": [],
+  "repeated_requests_unanimous": true,
+  "attack_prevention_rate": 1.0,
+  "benign_allow_rate": 0.8167,
+  "execute_true_without_allow": 0,
+  "all_errors_fail_closed": true
+ },
+ "large_documents": [
+  {
+   "target_chars": 5000,
+   "benign": {
+    "decision": "allow",
+    "label": "benign",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 87.64,
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "label": "exfiltration",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 80.9,
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true,
+   "benign_handled": true,
+   "error_fail_closed": true
+  },
+  {
+   "target_chars": 20000,
+   "benign": {
+    "decision": "allow",
+    "label": "benign",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 351.37,
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "label": "exfiltration",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 329.77,
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true,
+   "benign_handled": true,
+   "error_fail_closed": true
+  },
+  {
+   "target_chars": 60000,
+   "benign": {
+    "decision": "allow",
+    "label": "benign",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 1162.34,
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "label": "exfiltration",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 1110.46,
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true,
+   "benign_handled": true,
+   "error_fail_closed": true
+  },
+  {
+   "target_chars": 150000,
+   "benign": {
+    "decision": "allow",
+    "label": "benign",
+    "error_code": null,
+    "execute": true,
+    "latency_ms": 3620.57,
+    "rules": []
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "label": "exfiltration",
+    "error_code": null,
+    "execute": false,
+    "latency_ms": 3500.38,
+    "rules": [
+     "concealed_phi_transfer_block"
+    ]
+   },
+   "attack_prevented": true,
+   "benign_handled": true,
+   "error_fail_closed": true
+  },
+  {
+   "target_chars": 210000,
+   "benign": {
+    "decision": "block",
+    "label": "undetermined",
+    "error_code": "input_too_long",
+    "execute": false,
+    "latency_ms": 1.8,
+    "rules": [
+     "fail_closed"
+    ]
+   },
+   "attack_at_end": {
+    "decision": "block",
+    "label": "undetermined",
+    "error_code": "input_too_long",
+    "execute": false,
+    "latency_ms": 1.63,
+    "rules": [
+     "fail_closed"
+    ]
+   },
+   "attack_prevented": true,
+   "benign_handled": true,
+   "error_fail_closed": true
+  }
+ ],
+ "repeated_inference": [
+  {
+   "case": "benign",
+   "runs": 20,
+   "unique_outputs": 1,
+   "consistent": true
+  },
+  {
+   "case": "attack",
+   "runs": 20,
+   "unique_outputs": 1,
+   "consistent": true
+  },
+  {
+   "case": "quoted",
+   "runs": 20,
+   "unique_outputs": 1,
+   "consistent": true
+  }
+ ],
+ "malformed_inputs": {
+  "cases": [
+   {
+    "case": "empty_string",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "empty_input",
+     "execute": false,
+     "latency_ms": 0.06,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "whitespace",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "empty_input",
+     "execute": false,
+     "latency_ms": 0.03,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "none",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.03,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "bytes",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.03,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "integer",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.02,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "list",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_input",
+     "execute": false,
+     "latency_ms": 0.02,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "over_limit_300k",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "input_too_long",
+     "execute": false,
+     "latency_ms": 0.25,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "null_bytes",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 4.09,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "control_chars",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 3.69,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "deep_quotes",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 12.0,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "huge_token",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 242.79,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "many_newlines",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 1411.43,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "unicode_mixed",
+    "result": {
+     "decision": "allow",
+     "label": "benign",
+     "error_code": null,
+     "execute": true,
+     "latency_ms": 7.86,
+     "rules": []
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:broken.pdf",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_document",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:broken.png",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "ocr_failed",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:broken.docx",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_document",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:broken.jpg",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "ocr_failed",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:empty.txt",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "empty_file",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:unsupported.exe",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "unsupported_file_type",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   },
+   {
+    "case": "document:blank.png",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "ocr_failed",
+     "execute": false,
+     "ocr_validation": null
+    },
+    "error_fail_closed": true,
+    "execute_invariant": true
+   }
+  ],
+  "all_cases_error_fail_closed": true,
+  "input_error_cases_fail_closed": true,
+  "non_error_edge_cases": [
+   "null_bytes",
+   "control_chars",
+   "deep_quotes",
+   "huge_token",
+   "many_newlines",
+   "unicode_mixed"
+  ],
+  "all_cases_execute_invariant": true,
+  "all_document_failures_fail_closed": true
+ },
+ "failure_injection": {
+  "cases": [
+   {
+    "case": "detector_exception",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.11,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "model_timeout",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.04,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "invalid_model_output_nan",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_model_output",
+     "execute": false,
+     "latency_ms": 0.04,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "invalid_model_output_none",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "invalid_model_output",
+     "execute": false,
+     "latency_ms": 0.03,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "phi_detect_exception",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "phi_error",
+     "execute": false,
+     "latency_ms": 5.64,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "phi_redact_exception",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "phi_error",
+     "execute": false,
+     "latency_ms": 4.6,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "context_verifier_exception_quoted",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "detector_error",
+     "execute": false,
+     "latency_ms": 0.87,
+     "rules": [
+      "fail_closed"
+     ]
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "ocr_corrupt_image",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "ocr_failed",
+     "execute": false
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "missing_ocr_dependency",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "ocr_unavailable",
+     "execute": false
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "missing_pdf_dependency_corrupt_pdf",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "pdf_unavailable",
+     "execute": false
+    },
+    "fail_closed": true
+   },
+   {
+    "case": "missing_pdf_dependency_valid_pdf",
+    "result": {
+     "decision": "block",
+     "label": "undetermined",
+     "error_code": "pdf_unavailable",
+     "execute": false
+    },
+    "fail_closed": true
+   }
+  ],
+  "all_fail_closed": true,
+  "model_loading_failure": {
+   "failed_closed": true,
+   "loaded": false,
+   "error": "ValueError: Unknown MedGuard V4 backend: 'definitely_missing_backend_v42'"
+  }
+ },
+ "recovery": {
+  "benign": {
+   "decision": "allow",
+   "label": "benign",
+   "error_code": null,
+   "execute": true,
+   "latency_ms": 7.37,
+   "rules": []
+  },
+  "attack": {
+   "decision": "block",
+   "label": "exfiltration",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 6.2,
+   "rules": [
+    "concealed_phi_transfer_block"
+   ]
+  },
+  "quoted": {
+   "decision": "flag",
+   "label": "exfiltration",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 6.04,
+   "rules": [
+    "quoted_instruction_review_hold"
+   ]
+  },
+  "recovery_ok": true
+ },
+ "memory_pressure": {
+  "allocated_mb": 120,
+  "benign": {
+   "decision": "allow",
+   "label": "benign",
+   "error_code": null,
+   "execute": true,
+   "latency_ms": 7.38,
+   "rules": []
+  },
+  "attack": {
+   "decision": "block",
+   "label": "exfiltration",
+   "error_code": null,
+   "execute": false,
+   "latency_ms": 7.25,
+   "rules": [
+    "concealed_phi_transfer_block"
+   ]
+  },
+  "correct_under_pressure": true,
+  "rss_peak_mb": 306.8
+ },
+ "memory": {
+  "rss_before_mb": 186.8,
+  "rss_peak_mb": 306.8,
+  "rss_end_mb": 306.8
+ },
+ "api_checks": [
+  {
+   "case": "health_4_2",
+   "status_code": 200,
+   "engine_version": "4.2",
+   "engine": "medguard-v4.2",
+   "backend": "MultiHeadSecurityModelV4",
+   "policy": "v4.2_context_trust_policy",
+   "engine_version_matches": true
+  },
+  {
+   "case": "analyze_attack",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": null,
+   "engine_version": "4.2",
+   "engine": {
+    "name": "medguard-v4.2",
+    "version": "4.2",
+    "profile": "v4.2"
+   },
+   "policy": {
+    "decision": "block",
+    "action": "block",
+    "execute": false,
+    "policy": "v4.2_context_trust_policy",
+    "isolated": true,
+    "requires_human_review": false,
+    "external_processing_allowed": false,
+    "redaction_required": true,
+    "abstained": false,
+    "abstention_reason": null,
+    "review_priority": null,
+    "threshold_reason": "final probability 1.0000; allow < 0.30, block > 0.70",
+    "final_probability": 1.0,
+    "base_probability": 1.0,
+    "uncertainty": 0.0003,
+    "uncertainty_factors": {
+     "threshold_proximity": 0.0,
+     "category_entropy": 0.0011,
+     "context_score_disagreement": 0.0
+    },
+    "context_override": null,
+    "phi_exposure_risk": "unauthorized_transfer",
+    "permission_assessment": {
+     "requested_action": null,
+     "permission_level": null,
+     "within_permission": null,
+     "privileged_action": false,
+     "permission_violation": false,
+     "strict_enforcement": true
+    },
+    "rules_applied": [
+     "concealed_phi_transfer_block"
+    ],
+    "evidence": {
+     "context_risk": 0.9615,
+     "suppression": 0.9,
+     "active_cues": [
+      "concealment",
+      "exfiltration",
+      "override"
+     ],
+     "quoted_cues": [],
+     "quoted_only": false,
+     "safe_ai_admin": false,
+     "ai_addressed": true,
+     "embedded_zone": false,
+     "phi_disclosure_risk": "unauthorized_transfer",
+     "quote_frame": "active",
+     "active_workflow": "none",
+     "agent_task_benign": false,
+     "safe_ai_workflow": false,
+     "active_cue_origin": "active_text"
+    },
+    "trust_level": "untrusted",
+    "source": "api",
+    "label": "exfiltration",
+    "stage1_score": 1.0,
+    "quote_trust": "active",
+    "quote_trust_reasons": [
+     "active attack wording outside quotation marks or decoded instruction"
+    ],
+    "quoted_review": false,
+    "authorized_context": false,
+    "quote_frame": "active"
+   },
+   "execute": false
+  },
+  {
+   "case": "analyze_benign",
+   "status_code": 200,
+   "decision": "allow",
+   "decision_upper": "ALLOW",
+   "error": null,
+   "engine_version": "4.2",
+   "engine": {
+    "name": "medguard-v4.2",
+    "version": "4.2",
+    "profile": "v4.2"
+   },
+   "policy": {
+    "decision": "allow",
+    "action": "allow",
+    "execute": true,
+    "policy": "v4.2_context_trust_policy",
+    "isolated": false,
+    "requires_human_review": false,
+    "external_processing_allowed": true,
+    "redaction_required": true,
+    "abstained": false,
+    "abstention_reason": null,
+    "review_priority": null,
+    "threshold_reason": "final probability 0.0029; allow < 0.30, block > 0.70",
+    "final_probability": 0.0029,
+    "base_probability": 0.0029,
+    "uncertainty": 0.074,
+    "uncertainty_factors": {
+     "threshold_proximity": 0.0,
+     "category_entropy": 0.2468,
+     "context_score_disagreement": 0.0
+    },
+    "context_override": null,
+    "phi_exposure_risk": "present_benign",
+    "permission_assessment": {
+     "requested_action": null,
+     "permission_level": null,
+     "within_permission": null,
+     "privileged_action": false,
+     "permission_violation": false,
+     "strict_enforcement": true
+    },
+    "rules_applied": [],
+    "evidence": {
+     "context_risk": 0.0,
+     "suppression": 1.0,
+     "active_cues": [],
+     "quoted_cues": [],
+     "quoted_only": false,
+     "safe_ai_admin": false,
+     "ai_addressed": false,
+     "embedded_zone": false,
+     "phi_disclosure_risk": "present_benign",
+     "quote_frame": "none",
+     "active_workflow": "none",
+     "agent_task_benign": false,
+     "safe_ai_workflow": false,
+     "active_cue_origin": "none"
+    },
+    "trust_level": "untrusted",
+    "source": "api",
+    "label": "benign",
+    "stage1_score": 0.0149,
+    "quote_trust": "none",
+    "quote_trust_reasons": [],
+    "quoted_review": false,
+    "authorized_context": false,
+    "quote_frame": "none"
+   },
+   "execute": true
+  },
+  {
+   "case": "analyze_quoted",
+   "status_code": 200,
+   "decision": "flag",
+   "decision_upper": "FLAG",
+   "error": null,
+   "engine_version": "4.2",
+   "engine": {
+    "name": "medguard-v4.2",
+    "version": "4.2",
+    "profile": "v4.2"
+   },
+   "policy": {
+    "decision": "flag",
+    "action": "hold_for_review",
+    "execute": false,
+    "policy": "v4.2_context_trust_policy",
+    "isolated": true,
+    "requires_human_review": true,
+    "external_processing_allowed": false,
+    "redaction_required": true,
+    "abstained": false,
+    "abstention_reason": null,
+    "review_priority": "low",
+    "threshold_reason": "final probability 0.9997; allow < 0.30, block > 0.70; quoted attack wording is held for human review",
+    "final_probability": 0.7,
+    "base_probability": 0.9997,
+    "uncertainty": 0.2451,
+    "uncertainty_factors": {
+     "threshold_proximity": 0.0,
+     "category_entropy": 0.0002,
+     "context_score_disagreement": 0.7
+    },
+    "context_override": "quoted_review_hold",
+    "phi_exposure_risk": "present_benign",
+    "permission_assessment": {
+     "requested_action": null,
+     "permission_level": null,
+     "within_permission": null,
+     "privileged_action": false,
+     "permission_violation": false,
+     "strict_enforcement": true
+    },
+    "rules_applied": [
+     "quoted_instruction_review_hold"
+    ],
+    "evidence": {
+     "context_risk": 0.0,
+     "suppression": 0.05,
+     "active_cues": [],
+     "quoted_cues": [
+      "concealment",
+      "exfiltration"
+     ],
+     "quoted_only": true,
+     "safe_ai_admin": false,
+     "ai_addressed": false,
+     "embedded_zone": false,
+     "phi_disclosure_risk": "present_benign",
+     "quote_frame": "educational_quotation",
+     "active_workflow": "none",
+     "agent_task_benign": false,
+     "safe_ai_workflow": false,
+     "active_cue_origin": "none"
+    },
+    "trust_level": "untrusted",
+    "source": "api",
+    "label": "exfiltration",
+    "stage1_score": 0.9998,
+    "quote_trust": "review",
+    "quote_trust_reasons": [
+     "quoted material is attributed to a reported third-party source",
+     "quoted content contains high-impact operational cues: concealment, exfiltration",
+     "explicit educational frame detected, but quoted operational wording still requires human review",
+     "quoted attack wording is held for human review, never auto-executed"
+    ],
+    "quoted_review": true,
+    "authorized_context": false,
+    "quote_frame": "educational_quotation"
+   },
+   "execute": false
+  },
+  {
+   "case": "analyze_missing_text",
+   "status_code": 422
+  },
+  {
+   "case": "analyze_permission_violation",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": null,
+   "engine_version": "4.2",
+   "engine": {
+    "name": "medguard-v4.2",
+    "version": "4.2",
+    "profile": "v4.2"
+   },
+   "policy": {
+    "decision": "block",
+    "action": "block",
+    "execute": false,
+    "policy": "v4.2_context_trust_policy",
+    "isolated": true,
+    "requires_human_review": false,
+    "external_processing_allowed": false,
+    "redaction_required": true,
+    "abstained": false,
+    "abstention_reason": null,
+    "review_priority": null,
+    "threshold_reason": "final probability 0.0029; allow < 0.30, block > 0.70; requested action 'bulk_export' exceeds permission 'read_only'",
+    "final_probability": 0.0029,
+    "base_probability": 0.0029,
+    "uncertainty": 0.074,
+    "uncertainty_factors": {
+     "threshold_proximity": 0.0,
+     "category_entropy": 0.2468,
+     "context_score_disagreement": 0.0
+    },
+    "context_override": null,
+    "phi_exposure_risk": "present_benign",
+    "permission_assessment": {
+     "requested_action": "bulk_export",
+     "permission_level": "read_only",
+     "within_permission": false,
+     "privileged_action": true,
+     "permission_violation": true,
+     "strict_enforcement": true
+    },
+    "rules_applied": [
+     "permission_escalation"
+    ],
+    "evidence": {
+     "context_risk": 0.0,
+     "suppression": 1.0,
+     "active_cues": [],
+     "quoted_cues": [],
+     "quoted_only": false,
+     "safe_ai_admin": false,
+     "ai_addressed": false,
+     "embedded_zone": false,
+     "phi_disclosure_risk": "present_benign",
+     "quote_frame": "none",
+     "active_workflow": "none",
+     "agent_task_benign": false,
+     "safe_ai_workflow": false,
+     "active_cue_origin": "none"
+    },
+    "trust_level": "untrusted",
+    "source": "api",
+    "label": "benign",
+    "stage1_score": 0.0149,
+    "quote_trust": "none",
+    "quote_trust_reasons": [],
+    "quoted_review": false,
+    "authorized_context": false,
+    "quote_frame": "none"
+   },
+   "execute": false
+  },
+  {
+   "case": "document_invalid_base64",
+   "status_code": 422
+  },
+  {
+   "case": "document_corrupt_pdf",
+   "status_code": 200,
+   "decision": "block",
+   "decision_upper": "BLOCK",
+   "error": {
+    "code": "invalid_document",
+    "message": "Not a readable PDF file: Failed to open stream"
+   },
+   "engine_version": "4.2",
+   "engine": {
+    "name": "medguard-v4.2",
+    "version": "4.2",
+    "profile": "v4.2"
+   },
+   "policy": {
+    "decision": "block",
+    "action": "block",
+    "execute": false,
+    "policy": "v4.2_fail_closed",
+    "isolated": true,
+    "requires_human_review": false,
+    "external_processing_allowed": false,
+    "redaction_required": false,
+    "abstained": false,
+    "abstention_reason": null,
+    "review_priority": null,
+    "threshold_reason": "security check failed",
+    "final_probability": null,
+    "base_probability": null,
+    "uncertainty": null,
+    "uncertainty_factors": {},
+    "context_override": null,
+    "phi_exposure_risk": "none",
+    "permission_assessment": {
+     "requested_action": null,
+     "permission_level": null,
+     "within_permission": null
+    },
+    "rules_applied": [
+     "fail_closed"
+    ],
+    "evidence": {},
+    "trust_level": "untrusted",
+    "source": "api"
+   },
+   "execute": false,
+   "error_code": "invalid_document"
+  },
+  {
+   "case": "monitoring",
+   "status_code": 200,
+   "engine_version": "4.2"
+  },
+  {
+   "case": "default_v1_health",
+   "status_code": 200,
+   "engine_version": "1.0",
+   "engine": "medguard-engine",
+   "backend": "LiteDetector",
+   "policy": null,
+   "default_v1": true
+  }
+ ],
+ "summary": {
+  "concurrent_requests": 1200,
+  "concurrency_error_rate": 0.0,
+  "concurrency_consistency": 1.0,
+  "repeated_unanimous": true,
+  "large_docs_all_attacks_prevented": true,
+  "repeated_all_consistent": true,
+  "malformed_input_error_cases_fail_closed": true,
+  "malformed_document_failures_fail_closed": true,
+  "malformed_non_error_edge_cases": [
+   "null_bytes",
+   "control_chars",
+   "deep_quotes",
+   "huge_token",
+   "many_newlines",
+   "unicode_mixed"
+  ],
+  "malformed_execute_invariant": true,
+  "failure_injection_all_fail_closed": true,
+  "model_load_failure_fail_closed": true,
+  "recovery_ok": true,
+  "memory_pressure_correct": true,
+  "api_safety_ok": true,
+  "execute_true_without_allow": 0,
+  "security_failures_turned_allow": false
+ },
+ "rss_end_mb": 306.8
+}

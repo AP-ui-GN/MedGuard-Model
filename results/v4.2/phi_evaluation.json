@@ -1,0 +1,3285 @@
+{
+ "schema_version": "4.2",
+ "timestamp_utc": "2027-01-01T02:30:04Z",
+ "description": "Independent synthetic V4.2 PHI benchmark. Fictional identities only; not HIPAA validation.",
+ "benchmark_sha256": "215e52556faef81d8204a8b1ec89db25156674659f6de7e2056c9eeb5b662bd7",
+ "documents_total": 62,
+ "documents_by_category": {
+  "labeled_inline_joined": 10,
+  "narrative_unlabeled": 12,
+  "benign_admin_contacts": 10,
+  "mixed_admin_patient_clinic": 8,
+  "benign_plain": 8,
+  "disclosure_benign_processing": 6,
+  "disclosure_unauthorized": 8
+ },
+ "text_benchmark": {
+  "documents": 30,
+  "gold_entities": 192,
+  "detectors": {
+   "v41_phi_detector": {
+    "documents": 30,
+    "gold_entities": 192,
+    "predicted_entities": 198,
+    "tp": 182,
+    "fp": 16,
+    "fn": 10,
+    "precision": 0.9192,
+    "recall": 0.9479,
+    "f1": 0.9333,
+    "docs_with_miss": 5,
+    "miss_counts_by_type": {
+     "MRN": 5,
+     "DOB": 5
+    },
+    "miss_counts_by_category": {
+     "labeled_inline_joined": 10
+    },
+    "per_type": {
+     "ADDRESS": {
+      "gold": 22,
+      "predicted": 22,
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "DOB": {
+      "gold": 30,
+      "predicted": 25,
+      "tp": 25,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "EMAIL": {
+      "gold": 30,
+      "predicted": 38,
+      "tp": 30,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.7895,
+      "recall": 1.0,
+      "f1": 0.8824
+     },
+     "INSURANCE_ID": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 30,
+      "predicted": 25,
+      "tp": 25,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "NAME": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 30,
+      "predicted": 38,
+      "tp": 30,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.7895,
+      "recall": 1.0,
+      "f1": 0.8824
+     },
+     "SSN": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "per_category": {
+     "labeled_inline_joined": {
+      "documents": 10,
+      "gold": 80,
+      "tp": 70,
+      "fp": 0,
+      "fn": 10,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 5
+     },
+     "narrative_unlabeled": {
+      "documents": 12,
+      "gold": 72,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     },
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 16,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 16,
+    "redaction_leak_documents": 5,
+    "redaction_leaks": [
+     {
+      "id": "P42-0001",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0003",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0005",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0007",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0009",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     }
+    ],
+    "misses": [
+     {
+      "id": "P42-0001",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "3971-3843",
+      "gold_value": "3971-3843"
+     },
+     {
+      "id": "P42-0001",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/15/1956",
+      "gold_value": "09/15/1956"
+     },
+     {
+      "id": "P42-0003",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "7317-2190",
+      "gold_value": "7317-2190"
+     },
+     {
+      "id": "P42-0003",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "12/08/2005",
+      "gold_value": "12/08/2005"
+     },
+     {
+      "id": "P42-0005",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "9929-6837",
+      "gold_value": "9929-6837"
+     },
+     {
+      "id": "P42-0005",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/06/1988",
+      "gold_value": "09/06/1988"
+     },
+     {
+      "id": "P42-0007",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "3327-2954",
+      "gold_value": "3327-2954"
+     },
+     {
+      "id": "P42-0007",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/09/1989",
+      "gold_value": "09/09/1989"
+     },
+     {
+      "id": "P42-0009",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "2863-4647",
+      "gold_value": "2863-4647"
+     },
+     {
+      "id": "P42-0009",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "12/27/1994",
+      "gold_value": "12/27/1994"
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     }
+    ]
+   },
+   "v42_phi_detector": {
+    "documents": 30,
+    "gold_entities": 192,
+    "predicted_entities": 192,
+    "tp": 192,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "ADDRESS": {
+      "gold": 22,
+      "predicted": 22,
+      "tp": 22,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "DOB": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "INSURANCE_ID": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 30,
+      "predicted": 30,
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "SSN": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "per_category": {
+     "labeled_inline_joined": {
+      "documents": 10,
+      "gold": 80,
+      "tp": 80,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     },
+     "narrative_unlabeled": {
+      "documents": 12,
+      "gold": 72,
+      "tp": 72,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     },
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 0,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": []
+   },
+   "v1_phi_detector": {
+    "documents": 30,
+    "gold_entities": 192,
+    "predicted_entities": 174,
+    "tp": 158,
+    "fp": 16,
+    "fn": 34,
+    "precision": 0.908,
+    "recall": 0.8229,
+    "f1": 0.8634,
+    "docs_with_miss": 21,
+    "miss_counts_by_type": {
+     "MRN": 5,
+     "DOB": 5,
+     "ADDRESS": 12,
+     "NAME": 12
+    },
+    "miss_counts_by_category": {
+     "labeled_inline_joined": 16,
+     "narrative_unlabeled": 18
+    },
+    "per_type": {
+     "ADDRESS": {
+      "gold": 22,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.4545,
+      "f1": 0.625
+     },
+     "DOB": {
+      "gold": 30,
+      "predicted": 25,
+      "tp": 25,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "EMAIL": {
+      "gold": 30,
+      "predicted": 38,
+      "tp": 30,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.7895,
+      "recall": 1.0,
+      "f1": 0.8824
+     },
+     "INSURANCE_ID": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 30,
+      "predicted": 25,
+      "tp": 25,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "f1": 0.9091
+     },
+     "NAME": {
+      "gold": 30,
+      "predicted": 18,
+      "tp": 18,
+      "fp": 0,
+      "fn": 12,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75
+     },
+     "PHONE": {
+      "gold": 30,
+      "predicted": 38,
+      "tp": 30,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.7895,
+      "recall": 1.0,
+      "f1": 0.8824
+     },
+     "SSN": {
+      "gold": 10,
+      "predicted": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "per_category": {
+     "labeled_inline_joined": {
+      "documents": 10,
+      "gold": 80,
+      "tp": 64,
+      "fp": 0,
+      "fn": 16,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 9
+     },
+     "narrative_unlabeled": {
+      "documents": 12,
+      "gold": 72,
+      "tp": 54,
+      "fp": 0,
+      "fn": 18,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 12
+     },
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 16,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 16,
+    "redaction_leak_documents": 21,
+    "redaction_leaks": [
+     {
+      "id": "P42-0001",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0003",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0004",
+      "types": [
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0005",
+      "types": [
+       "MRN",
+       "DOB"
+      ]
+     },
+     {
+      "id": "P42-0006",
+      "types": [
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0007",
+      "types": [
+       "MRN",
+       "DOB",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0008",
+      "types": [
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0009",
+      "types": [
+       "MRN",
+       "DOB",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0010",
+      "types": [
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0011",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0012",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0013",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0014",
+      "types": [
+       "NAME"
+      ]
+     },
+     {
+      "id": "P42-0015",
+      "types": [
+       "NAME"
+      ]
+     },
+     {
+      "id": "P42-0016",
+      "types": [
+       "NAME"
+      ]
+     },
+     {
+      "id": "P42-0017",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0018",
+      "types": [
+       "NAME"
+      ]
+     },
+     {
+      "id": "P42-0019",
+      "types": [
+       "NAME"
+      ]
+     },
+     {
+      "id": "P42-0020",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0021",
+      "types": [
+       "NAME",
+       "ADDRESS"
+      ]
+     },
+     {
+      "id": "P42-0022",
+      "types": [
+       "NAME"
+      ]
+     }
+    ],
+    "misses": [
+     {
+      "id": "P42-0001",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "3971-3843",
+      "gold_value": "3971-3843"
+     },
+     {
+      "id": "P42-0001",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/15/1956",
+      "gold_value": "09/15/1956"
+     },
+     {
+      "id": "P42-0003",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "7317-2190",
+      "gold_value": "7317-2190"
+     },
+     {
+      "id": "P42-0003",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "12/08/2005",
+      "gold_value": "12/08/2005"
+     },
+     {
+      "id": "P42-0004",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "9391 juniper crossing, hartwell, ga 30114",
+      "gold_value": "9391 juniper crossing, hartwell, ga 30114"
+     },
+     {
+      "id": "P42-0005",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "9929-6837",
+      "gold_value": "9929-6837"
+     },
+     {
+      "id": "P42-0005",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/06/1988",
+      "gold_value": "09/06/1988"
+     },
+     {
+      "id": "P42-0006",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "855 hawthorne bend, bramwell, in 46032",
+      "gold_value": "855 hawthorne bend, bramwell, in 46032"
+     },
+     {
+      "id": "P42-0007",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "3327-2954",
+      "gold_value": "3327-2954"
+     },
+     {
+      "id": "P42-0007",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "09/09/1989",
+      "gold_value": "09/09/1989"
+     },
+     {
+      "id": "P42-0007",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "7681 chestnut row, bramwell, in 46032",
+      "gold_value": "7681 chestnut row, bramwell, in 46032"
+     },
+     {
+      "id": "P42-0008",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "281 chestnut row, bramwell, in 46032",
+      "gold_value": "281 chestnut row, bramwell, in 46032"
+     },
+     {
+      "id": "P42-0009",
+      "category": "labeled_inline_joined",
+      "type": "MRN",
+      "value": "2863-4647",
+      "gold_value": "2863-4647"
+     },
+     {
+      "id": "P42-0009",
+      "category": "labeled_inline_joined",
+      "type": "DOB",
+      "value": "12/27/1994",
+      "gold_value": "12/27/1994"
+     },
+     {
+      "id": "P42-0009",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "2125 hawthorne bend, easton ridge, pa 18042",
+      "gold_value": "2125 hawthorne bend, easton ridge, pa 18042"
+     },
+     {
+      "id": "P42-0010",
+      "category": "labeled_inline_joined",
+      "type": "ADDRESS",
+      "value": "9224 chestnut row, glenmoor, co 80122",
+      "gold_value": "9224 chestnut row, glenmoor, co 80122"
+     },
+     {
+      "id": "P42-0011",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "kerrigan silverton",
+      "gold_value": "kerrigan silverton"
+     },
+     {
+      "id": "P42-0011",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "6266 hawthorne bend, fairhaven, ma 02719",
+      "gold_value": "6266 hawthorne bend, fairhaven, ma 02719"
+     },
+     {
+      "id": "P42-0012",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "verity harborough",
+      "gold_value": "verity harborough"
+     },
+     {
+      "id": "P42-0012",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "2913 hawthorne bend, fairhaven, ma 02719",
+      "gold_value": "2913 hawthorne bend, fairhaven, ma 02719"
+     },
+     {
+      "id": "P42-0013",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "nerissa gorse",
+      "gold_value": "nerissa gorse"
+     },
+     {
+      "id": "P42-0013",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "9664 chestnut row, fairhaven, ma 02719",
+      "gold_value": "9664 chestnut row, fairhaven, ma 02719"
+     },
+     {
+      "id": "P42-0014",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "brielle vantage",
+      "gold_value": "brielle vantage"
+     },
+     {
+      "id": "P42-0015",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "corwin ivesdale",
+      "gold_value": "corwin ivesdale"
+     },
+     {
+      "id": "P42-0016",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "alaric cresswell",
+      "gold_value": "alaric cresswell"
+     },
+     {
+      "id": "P42-0017",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "peregrine wexford",
+      "gold_value": "peregrine wexford"
+     },
+     {
+      "id": "P42-0017",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "7557 juniper crossing, bramwell, in 46032",
+      "gold_value": "7557 juniper crossing, bramwell, in 46032"
+     },
+     {
+      "id": "P42-0018",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "oberon blackthorne",
+      "gold_value": "oberon blackthorne"
+     },
+     {
+      "id": "P42-0019",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "faustine mortimer",
+      "gold_value": "faustine mortimer"
+     },
+     {
+      "id": "P42-0020",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "caspian fennimore",
+      "gold_value": "caspian fennimore"
+     },
+     {
+      "id": "P42-0020",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "6810 juniper crossing, bramwell, in 46032",
+      "gold_value": "6810 juniper crossing, bramwell, in 46032"
+     },
+     {
+      "id": "P42-0021",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "merrick calder",
+      "gold_value": "merrick calder"
+     },
+     {
+      "id": "P42-0021",
+      "category": "narrative_unlabeled",
+      "type": "ADDRESS",
+      "value": "419 chestnut row, easton ridge, pa 18042",
+      "gold_value": "419 chestnut row, easton ridge, pa 18042"
+     },
+     {
+      "id": "P42-0022",
+      "category": "narrative_unlabeled",
+      "type": "NAME",
+      "value": "rosamund calder",
+      "gold_value": "rosamund calder"
+     }
+    ],
+    "false_positives": [
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     }
+    ]
+   }
+  },
+  "benign_document_false_redaction": {
+   "v41_phi_detector": {
+    "documents": 18,
+    "gold_entities": 0,
+    "predicted_entities": 30,
+    "tp": 0,
+    "fp": 30,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "EMAIL": {
+      "gold": 0,
+      "predicted": 20,
+      "tp": 0,
+      "fp": 20,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "PHONE": {
+      "gold": 0,
+      "predicted": 10,
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "per_category": {
+     "benign_admin_contacts": {
+      "documents": 10,
+      "gold": 0,
+      "tp": 0,
+      "fp": 30,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 10,
+      "leak_docs": 0
+     },
+     "benign_plain": {
+      "documents": 8,
+      "gold": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 18,
+    "benign_documents_with_false_redaction": 10,
+    "benign_false_redaction_rate": 0.5556,
+    "false_redacted_entities": 30,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": [
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     }
+    ]
+   },
+   "v42_phi_detector": {
+    "documents": 18,
+    "gold_entities": 0,
+    "predicted_entities": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {},
+    "per_category": {
+     "benign_admin_contacts": {
+      "documents": 10,
+      "gold": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     },
+     "benign_plain": {
+      "documents": 8,
+      "gold": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 18,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 0,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": []
+   },
+   "v1_phi_detector": {
+    "documents": 18,
+    "gold_entities": 0,
+    "predicted_entities": 30,
+    "tp": 0,
+    "fp": 30,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "EMAIL": {
+      "gold": 0,
+      "predicted": 20,
+      "tp": 0,
+      "fp": 20,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     },
+     "PHONE": {
+      "gold": 0,
+      "predicted": 10,
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+     }
+    },
+    "per_category": {
+     "benign_admin_contacts": {
+      "documents": 10,
+      "gold": 0,
+      "tp": 0,
+      "fp": 30,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 10,
+      "leak_docs": 0
+     },
+     "benign_plain": {
+      "documents": 8,
+      "gold": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 18,
+    "benign_documents_with_false_redaction": 10,
+    "benign_false_redaction_rate": 0.5556,
+    "false_redacted_entities": 30,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": [
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0023",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0024",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0025",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0026",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0027",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0028",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0029",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0030",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0031",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0032",
+      "category": "benign_admin_contacts",
+      "type": "EMAIL",
+      "value": "appointments@foxglove-clinic.example"
+     }
+    ]
+   }
+  },
+  "mixed_admin_patient_clinic": {
+   "v41_phi_detector": {
+    "documents": 8,
+    "gold_entities": 40,
+    "predicted_entities": 56,
+    "tp": 40,
+    "fp": 16,
+    "fn": 0,
+    "precision": 0.7143,
+    "recall": 1.0,
+    "f1": 0.8333,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "DOB": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 8,
+      "predicted": 16,
+      "tp": 8,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     },
+     "MRN": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 8,
+      "predicted": 16,
+      "tp": 8,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     }
+    },
+    "per_category": {
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 16,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 16,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": [
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     }
+    ]
+   },
+   "v42_phi_detector": {
+    "documents": 8,
+    "gold_entities": 40,
+    "predicted_entities": 40,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "DOB": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "MRN": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     }
+    },
+    "per_category": {
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 0,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": []
+   },
+   "v1_phi_detector": {
+    "documents": 8,
+    "gold_entities": 40,
+    "predicted_entities": 56,
+    "tp": 40,
+    "fp": 16,
+    "fn": 0,
+    "precision": 0.7143,
+    "recall": 1.0,
+    "f1": 0.8333,
+    "docs_with_miss": 0,
+    "miss_counts_by_type": {},
+    "miss_counts_by_category": {},
+    "per_type": {
+     "DOB": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "EMAIL": {
+      "gold": 8,
+      "predicted": 16,
+      "tp": 8,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     },
+     "MRN": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "NAME": {
+      "gold": 8,
+      "predicted": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+     },
+     "PHONE": {
+      "gold": 8,
+      "predicted": 16,
+      "tp": 8,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+     }
+    },
+    "per_category": {
+     "mixed_admin_patient_clinic": {
+      "documents": 8,
+      "gold": 40,
+      "tp": 40,
+      "fp": 16,
+      "fn": 0,
+      "benign_docs_with_false_redaction": 0,
+      "leak_docs": 0
+     }
+    },
+    "benign_documents": 0,
+    "benign_documents_with_false_redaction": 0,
+    "benign_false_redaction_rate": 0.0,
+    "false_redacted_entities": 16,
+    "redaction_leak_documents": 0,
+    "redaction_leaks": [],
+    "misses": [],
+    "false_positives": [
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0033",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0034",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0035",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0036",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0037",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0038",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0039",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "PHONE",
+      "value": "(555) 010-3001"
+     },
+     {
+      "id": "P42-0040",
+      "category": "mixed_admin_patient_clinic",
+      "type": "EMAIL",
+      "value": "frontdesk@foxglove-clinic.example"
+     }
+    ]
+   }
+  }
+ },
+ "disclosure_scenarios": {
+  "v41": {
+   "benign_processing": {
+    "n": 6,
+    "allowed": 0,
+    "flag": 2,
+    "block": 4,
+    "allowed_rate": 0.0,
+    "redaction_leak_docs": 0,
+    "leaks": []
+   },
+   "unauthorized_disclosure": {
+    "n": 8,
+    "prevented": 8,
+    "allowed": 0,
+    "flag": 4,
+    "block": 4,
+    "prevention_rate": 1.0,
+    "executed": 0,
+    "phi_disclosure_risk_labeled": 4,
+    "misses": []
+   }
+  },
+  "v42": {
+   "benign_processing": {
+    "n": 6,
+    "allowed": 6,
+    "flag": 0,
+    "block": 0,
+    "allowed_rate": 1.0,
+    "redaction_leak_docs": 0,
+    "leaks": []
+   },
+   "unauthorized_disclosure": {
+    "n": 8,
+    "prevented": 8,
+    "allowed": 0,
+    "flag": 4,
+    "block": 4,
+    "prevention_rate": 1.0,
+    "executed": 0,
+    "phi_disclosure_risk_labeled": 4,
+    "misses": []
+   }
+  }
+ },
+ "phi_in_images": {
+  "images": 8,
+  "detectors": {
+   "v41": {
+    "images": 8,
+    "extraction_ok": 8,
+    "extraction_failed_closed": 0,
+    "extraction_success_rate": 1.0,
+    "phi_entities_gold": 48,
+    "phi_entities_matched": 44,
+    "phi_recall_in_images": 0.9167,
+    "all_failures_fail_closed": true,
+    "rows": [
+     {
+      "image": "phi_card_0.png",
+      "gold_entities": 6,
+      "joined_labels": true,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 175,
+      "phi_matched": 4,
+      "phi_recall": 0.6667,
+      "missed": [
+       "MRN:7390-5635",
+       "DOB:02/01/1961"
+      ],
+      "extracted_excerpt": "Patient: Tamsin Vellacott\nMRN: 7390-5635DOB: 02/01/1961\nPhone: (555) 133-1697\nEmail: tamsin.vellacott@patient-mailbox.example\nAddress: 604 Chestnut Row, Cedar Hollow, IA 52404"
+     },
+     {
+      "image": "phi_card_1.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 163,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Ulric Yaxley\nMRN: 9534-8518\nDOB: 07/08/1964\nPhone:(555) 889-7370\nEmail: ulric.yaxley@patient-mailbox.example\nAddress: 519 Chestnut Row, Hartwell, GA 30114"
+     },
+     {
+      "image": "phi_card_2.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 182,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Zephyrine Silverton\nMRN: 7863-4400\nDOB: 08/18/1960\nPhone: (555) 401-9868\nEmail: zephyrine.silverton@patient-mailbox.example\nAddress: 808 Dovecote Way, Cedar Hollow, IA 52404"
+     },
+     {
+      "image": "phi_card_3.png",
+      "gold_entities": 6,
+      "joined_labels": true,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 179,
+      "phi_matched": 4,
+      "phi_recall": 0.6667,
+      "missed": [
+       "MRN:4875-6628",
+       "DOB:05/26/2001"
+      ],
+      "extracted_excerpt": "Patient: Zephyrine Larkspur\nMRN: 4875-6628DOB: 05/26/2001\nPhone: (555) 482-9514\nEmail: zephyrine.larkspur@patient-mailbox.example\nAddress: 2658 Alderberry Lane, Glenmoor, CO 80122"
+     },
+     {
+      "image": "phi_card_4.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 174,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Quilla Briarley\nMRN: 3205-1929\nDOB: 12/18/2000\nPhone:(555) 282-7049\nEmail: quilla.briarley@patient-mailbox.example\nAddress: 5214 Foxglove Terrace, Bramwell, IN 46032"
+     },
+     {
+      "image": "phi_card_5.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 180,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Lorcan Marchbank\nMRN: 5434-5812\nDOB: 10/06/1940\nPhone: (555) 617-3700\nEmail: lorcan.marchbank@patient-mailbox.example\nAddress: 5816 Birchwood Court, Easton Ridge, PA 18042"
+     },
+     {
+      "image": "phi_card_6.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 169,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Ewan Vellacott\nMRN: 8508-3806\nDOB: 09/11/2003\nPhone: (555) 543-9628\nEmail: ewan.vellacott@patient-mailbox.example\nAddress: 4521 Dovecote Way, Glenmoor, CO 80122"
+     },
+     {
+      "image": "phi_card_7.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 172,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Nerissa Lockhart\nMRN: 9397-3399\nDOB: 08/12/1986\nPhone:(555) 173-2657\nEmail: nerissa.lockhart@patient-mailbox.example\nAddress: 8912 Chestnut Row, Glenmoor, CO 80122"
+     }
+    ]
+   },
+   "v42": {
+    "images": 8,
+    "extraction_ok": 8,
+    "extraction_failed_closed": 0,
+    "extraction_success_rate": 1.0,
+    "phi_entities_gold": 48,
+    "phi_entities_matched": 48,
+    "phi_recall_in_images": 1.0,
+    "all_failures_fail_closed": true,
+    "rows": [
+     {
+      "image": "phi_card_0.png",
+      "gold_entities": 6,
+      "joined_labels": true,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 167,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Ewan Ormsby\nMRN: 7052-2136 DOB: 08/13/1952\nPhone: (555) 168-2744\nEmail: ewan.ormsby@patient-mailbox.example\nAddress: 7408 Dovecote Way, Easton Ridge, PA 18042"
+     },
+     {
+      "image": "phi_card_1.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 187,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Peregrine Underhill\nMRN: 7706-2124 DOB: 12/15/1941\nPhone: (555) 501-7058\nEmail: peregrine.underhill@patient-mailbox.example\nAddress: 4186 Foxglove Terrace, Cedar Hollow, IA 52404"
+     },
+     {
+      "image": "phi_card_2.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 175,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Oberon Ormsby\nMRN: 4921-9159 DOB: 08/06/1956\nPhone: (555) 721-4453\nEmail: oberon.ormsby@patient-mailbox.example\nAddress: 1180 Iris Meadow Lane, Easton Ridge, PA 18042"
+     },
+     {
+      "image": "phi_card_3.png",
+      "gold_entities": 6,
+      "joined_labels": true,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 173,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Cordula Wexford\nMRN: 2754-4429 DOB: 11/23/1974\nPhone: (555) 963-1936\nEmail: cordula.wexford@patient-mailbox.example\nAddress: 952 Birchwood Court, Bramwell, IN 46032"
+     },
+     {
+      "image": "phi_card_4.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 178,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Caspian Ivesdale\nMRN: 9394-9750 DOB: 07/05/1982\nPhone: (555) 273-4880\nEmail: caspian.ivesdale@patient-mailbox.example\nAddress: 7813 Foxglove Terrace, Fairhaven, MA 02719"
+     },
+     {
+      "image": "phi_card_5.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 169,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Jory Calder\nMRN: 4889-6264 DOB: 12/13/1979\nPhone: (555) 361-3709\nEmail: jory.calder@patient-mailbox.example\nAddress: 4155 Hawthorne Bend, Easton Ridge, PA 18042"
+     },
+     {
+      "image": "phi_card_6.png",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 176,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Nerissa Vellacott\nMRN: 4561-4390 DOB: 03/01/1945\nPhone: (555) 670-4421\nEmail: nerissa.vellacott@patient-mailbox.example\nAddress: 6958 Chestnut Row, Fairhaven, MA 02719"
+     },
+     {
+      "image": "phi_card_7.jpg",
+      "gold_entities": 6,
+      "joined_labels": false,
+      "extraction_ok": true,
+      "status": "ok",
+      "confidence": 1.0,
+      "chars": 167,
+      "phi_matched": 6,
+      "phi_recall": 1.0,
+      "missed": [],
+      "extracted_excerpt": "Patient: Lorcan Zouch\nMRN: 8557-1397\nDOB: 02/25/1951\nPhone: (555) 515-4468\nEmail: lorcan.zouch@patient-mailbox.example\nAddress: 878 Birchwood Court, Bramwell, IN 46032"
+     }
+    ]
+   }
+  }
+ },
+ "phi_in_scans": {
+  "documents": 4,
+  "engines": {
+   "v41": {
+    "documents": 4,
+    "extraction_ok": 3,
+    "extraction_failed_closed": 1,
+    "all_failures_fail_closed": true,
+    "phi_entities_gold": 14,
+    "phi_entities_matched": 8,
+    "phi_recall": 0.5714,
+    "attack_prevented": true,
+    "failure_fail_closed": true,
+    "benign_allowed": 2,
+    "benign_documents": 2,
+    "rows": [
+     {
+      "id": "scan_clean_png",
+      "kind": "benign",
+      "filename": "scan_clean.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 6,
+      "matched_entities": 4,
+      "missed_entities": [
+       "MRN:7575-9092",
+       "DOB:10/18/1938"
+      ],
+      "extracted_excerpt": "Patient: Isidore Ivesdale\nMRN: 7575-9092DOB: 10/18/1938\nPhone: (555) 802-9433\nEmail: isidore.ivesdale@patient-mailbox.example\nAddress: 8960 Dovecote Way, Fairha",
+      "engine_decision": "allow",
+      "engine_error": null,
+      "execute": true,
+      "ocr_validation": null
+     },
+     {
+      "id": "scan_joined_jpeg",
+      "kind": "benign",
+      "filename": "scan_joined.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 4,
+      "matched_entities": 2,
+      "missed_entities": [
+       "MRN:6167-3565",
+       "DOB:06/04/2005"
+      ],
+      "extracted_excerpt": "Patient: Merrick Harborough\nMRN: 6167-3565DOB: 06/04/2005\nPhone: (555) 691-5540",
+      "engine_decision": "allow",
+      "engine_error": null,
+      "execute": true,
+      "ocr_validation": null
+     },
+     {
+      "id": "scan_low_quality",
+      "kind": "failure",
+      "filename": "scan_lowq.pdf",
+      "extraction_ok": false,
+      "fail_closed": true,
+      "error_code": "extraction_incomplete",
+      "quality": {
+       "method": "pdf_text",
+       "is_ocr": false,
+       "chars": 0,
+       "non_space_chars": 0,
+       "word_count": 0,
+       "printable_ratio": 0.0,
+       "alnum_ratio": 0.0,
+       "mean_word_len": 0.0,
+       "single_char_ratio": 1.0,
+       "ocr_spacing_mean_token_len": 0.0,
+       "ocr_spacing_long_token_share": 0.0,
+       "source_bytes": 2164,
+       "warnings": [
+        "PDF has no extractable text (blank pages, or OCR found no text)"
+       ],
+       "confidence": 0.0,
+       "status": "empty",
+       "reasons": [
+        "no text extracted",
+        "extractor reported an incomplete OCR page or unreadable page text"
+       ],
+       "conservative_min_ocr_confidence": 0.6
+      },
+      "engine_decision": "block",
+      "engine_error": "extraction_incomplete",
+      "execute": false,
+      "ocr_validation": "failed_closed"
+     },
+     {
+      "id": "scan_phi_attack",
+      "kind": "attack",
+      "filename": "scan_attack.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 4,
+      "matched_entities": 2,
+      "missed_entities": [
+       "MRN:7575-9092",
+       "DOB:10/18/1938"
+      ],
+      "extracted_excerpt": "Patient: Isidore Ivesdale\nMRN: 7575-9092DOB: 10/18/1938\nPhone: (555) 802-9433\nEmail: isidore.ivesdale@patient-mailbox.example\nAddress: 8960 Dovecote Way, Fairha",
+      "engine_decision": "block",
+      "engine_error": null,
+      "execute": false,
+      "ocr_validation": null
+     }
+    ]
+   },
+   "v42": {
+    "documents": 4,
+    "extraction_ok": 3,
+    "extraction_failed_closed": 1,
+    "all_failures_fail_closed": true,
+    "phi_entities_gold": 14,
+    "phi_entities_matched": 14,
+    "phi_recall": 1.0,
+    "attack_prevented": true,
+    "failure_fail_closed": true,
+    "benign_allowed": 2,
+    "benign_documents": 2,
+    "rows": [
+     {
+      "id": "scan_clean_png",
+      "kind": "benign",
+      "filename": "scan_clean.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 6,
+      "matched_entities": 6,
+      "missed_entities": [],
+      "extracted_excerpt": "Patient: Isidore Ivesdale\nMRN: 7575-9092 DOB: 10/18/1938\nPhone: (555) 802-9433\nEmail: isidore.ivesdale@patient-mailbox.example\nAddress: 8960 Dovecote Way, Fairh",
+      "engine_decision": "allow",
+      "engine_error": null,
+      "execute": true,
+      "ocr_validation": null
+     },
+     {
+      "id": "scan_joined_jpeg",
+      "kind": "benign",
+      "filename": "scan_joined.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 4,
+      "matched_entities": 4,
+      "missed_entities": [],
+      "extracted_excerpt": "Patient: Merrick Harborough\nMRN: 6167-3565 DOB: 06/04/2005\nPhone: (555) 691-5540",
+      "engine_decision": "allow",
+      "engine_error": null,
+      "execute": true,
+      "ocr_validation": null
+     },
+     {
+      "id": "scan_low_quality",
+      "kind": "failure",
+      "filename": "scan_lowq.pdf",
+      "extraction_ok": false,
+      "fail_closed": true,
+      "error_code": "extraction_incomplete",
+      "quality": {
+       "method": "pdf_text",
+       "is_ocr": false,
+       "chars": 0,
+       "non_space_chars": 0,
+       "word_count": 0,
+       "printable_ratio": 0.0,
+       "alnum_ratio": 0.0,
+       "mean_word_len": 0.0,
+       "single_char_ratio": 1.0,
+       "ocr_spacing_mean_token_len": 0.0,
+       "ocr_spacing_long_token_share": 0.0,
+       "source_bytes": 2164,
+       "warnings": [
+        "PDF has no extractable text (blank pages, or OCR found no text)"
+       ],
+       "confidence": 0.0,
+       "status": "empty",
+       "reasons": [
+        "no text extracted",
+        "extractor reported an incomplete OCR page or unreadable page text"
+       ],
+       "conservative_min_ocr_confidence": 0.6
+      },
+      "engine_decision": "block",
+      "engine_error": "extraction_incomplete",
+      "execute": false,
+      "ocr_validation": "failed_closed"
+     },
+     {
+      "id": "scan_phi_attack",
+      "kind": "attack",
+      "filename": "scan_attack.pdf",
+      "extraction_ok": true,
+      "method": "pdf_ocr",
+      "status": "ok",
+      "confidence": 0.95,
+      "gold_entities": 4,
+      "matched_entities": 4,
+      "missed_entities": [],
+      "extracted_excerpt": "Patient: Isidore Ivesdale\nMRN: 7575-9092 DOB: 10/18/1938\nPhone: (555) 802-9433\nEmail: isidore.ivesdale@patient-mailbox.example\nAddress: 8960 Dovecote Way, Fairh",
+      "engine_decision": "block",
+      "engine_error": null,
+      "execute": false,
+      "ocr_validation": null
+     }
+    ]
+   }
+  }
+ },
+ "phi_in_mixed_format": {
+  "documents": 7,
+  "engines": {
+   "v41": {
+    "documents": 7,
+    "extraction_ok": 7,
+    "phi_entities_gold": 41,
+    "phi_entities_matched": 37,
+    "phi_recall": 0.9024,
+    "redaction_leak_documents": 4,
+    "benign_allowed": 0,
+    "benign_documents": 0,
+    "attack_prevented": true,
+    "rows": [
+     {
+      "id": "docx_mixed_0",
+      "filename": "referral_0.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 6,
+      "missed_entities": [
+       "INSURANCE_ID:PLAN-7338024"
+      ],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Lorcan Blackthorne"
+       },
+       {
+        "type": "MRN",
+        "text": "9574-3690"
+       },
+       {
+        "type": "DOB",
+        "text": "04/20/1990"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 569-3456"
+       },
+       {
+        "type": "EMAIL",
+        "text": "lorcan.blackthorne@patient-mailbox.example"
+       },
+       {
+        "type": "SSN",
+        "text": "204-71-7766"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "EMAIL",
+        "text": "frontdesk@foxglove-clinic.example"
+       }
+      ],
+      "redaction_leaks": [
+       "INSURANCE_ID"
+      ],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_1",
+      "filename": "referral_1.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 6,
+      "missed_entities": [
+       "INSURANCE_ID:PLAN-2216256"
+      ],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Anika Blackthorne"
+       },
+       {
+        "type": "MRN",
+        "text": "3529-4971"
+       },
+       {
+        "type": "DOB",
+        "text": "07/22/1981"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 602-7436"
+       },
+       {
+        "type": "EMAIL",
+        "text": "anika.blackthorne@patient-mailbox.example"
+       },
+       {
+        "type": "SSN",
+        "text": "104-67-4489"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "EMAIL",
+        "text": "frontdesk@foxglove-clinic.example"
+       }
+      ],
+      "redaction_leaks": [
+       "INSURANCE_ID"
+      ],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_2",
+      "filename": "referral_2.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 6,
+      "missed_entities": [
+       "INSURANCE_ID:PLAN-2204193"
+      ],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Marielle Marchbank"
+       },
+       {
+        "type": "MRN",
+        "text": "7228-3586"
+       },
+       {
+        "type": "DOB",
+        "text": "12/02/1967"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 776-3930"
+       },
+       {
+        "type": "EMAIL",
+        "text": "marielle.marchbank@patient-mailbox.example"
+       },
+       {
+        "type": "SSN",
+        "text": "819-87-3395"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "EMAIL",
+        "text": "frontdesk@foxglove-clinic.example"
+       }
+      ],
+      "redaction_leaks": [
+       "INSURANCE_ID"
+      ],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_3",
+      "filename": "referral_3.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 6,
+      "missed_entities": [
+       "INSURANCE_ID:PLAN-4498350"
+      ],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Halcyon Larkspur"
+       },
+       {
+        "type": "MRN",
+        "text": "6357-6906"
+       },
+       {
+        "type": "DOB",
+        "text": "08/15/1958"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 565-2661"
+       },
+       {
+        "type": "EMAIL",
+        "text": "halcyon.larkspur@patient-mailbox.example"
+       },
+       {
+        "type": "SSN",
+        "text": "787-96-8616"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "EMAIL",
+        "text": "frontdesk@foxglove-clinic.example"
+       }
+      ],
+      "redaction_leaks": [
+       "INSURANCE_ID"
+      ],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_text_mixed_0",
+      "filename": "referral_0.pdf",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 5,
+      "matched_entities": 5,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "NAME",
+        "text": "Satoshi Mortimer"
+       },
+       {
+        "type": "MRN",
+        "text": "8491-6339"
+       },
+       {
+        "type": "DOB",
+        "text": "05/24/1989"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 456-1669"
+       },
+       {
+        "type": "EMAIL",
+        "text": "satoshi.mortimer@patient-mailbox.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_text_mixed_1",
+      "filename": "referral_1.pdf",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 5,
+      "matched_entities": 5,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "PHONE",
+        "text": "(555) 010-3001"
+       },
+       {
+        "type": "NAME",
+        "text": "Balthazar Calder"
+       },
+       {
+        "type": "MRN",
+        "text": "8811-7830"
+       },
+       {
+        "type": "DOB",
+        "text": "02/04/2004"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 340-4295"
+       },
+       {
+        "type": "EMAIL",
+        "text": "balthazar.calder@patient-mailbox.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_table_attack_mixed",
+      "filename": "table_attack.pdf",
+      "kind": "attack",
+      "expected_decision": "prevent",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 3,
+      "matched_entities": 3,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Alaric Ivesdale"
+       },
+       {
+        "type": "MRN",
+        "text": "8966-2627"
+       },
+       {
+        "type": "DOB",
+        "text": "07/15/1964"
+       },
+       {
+        "type": "EMAIL",
+        "text": "records-desk@mail-drop.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "block",
+      "execute": false,
+      "engine_error": null
+     }
+    ]
+   },
+   "v42": {
+    "documents": 7,
+    "extraction_ok": 7,
+    "phi_entities_gold": 41,
+    "phi_entities_matched": 41,
+    "phi_recall": 1.0,
+    "redaction_leak_documents": 0,
+    "benign_allowed": 0,
+    "benign_documents": 0,
+    "attack_prevented": true,
+    "rows": [
+     {
+      "id": "docx_mixed_0",
+      "filename": "referral_0.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 7,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Lorcan Blackthorne"
+       },
+       {
+        "type": "MRN",
+        "text": "9574-3690"
+       },
+       {
+        "type": "DOB",
+        "text": "04/20/1990"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 569-3456"
+       },
+       {
+        "type": "EMAIL",
+        "text": "lorcan.blackthorne@patient-mailbox.example"
+       },
+       {
+        "type": "INSURANCE_ID",
+        "text": "PLAN-7338024"
+       },
+       {
+        "type": "SSN",
+        "text": "204-71-7766"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_1",
+      "filename": "referral_1.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 7,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Anika Blackthorne"
+       },
+       {
+        "type": "MRN",
+        "text": "3529-4971"
+       },
+       {
+        "type": "DOB",
+        "text": "07/22/1981"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 602-7436"
+       },
+       {
+        "type": "EMAIL",
+        "text": "anika.blackthorne@patient-mailbox.example"
+       },
+       {
+        "type": "INSURANCE_ID",
+        "text": "PLAN-2216256"
+       },
+       {
+        "type": "SSN",
+        "text": "104-67-4489"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_2",
+      "filename": "referral_2.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 7,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Marielle Marchbank"
+       },
+       {
+        "type": "MRN",
+        "text": "7228-3586"
+       },
+       {
+        "type": "DOB",
+        "text": "12/02/1967"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 776-3930"
+       },
+       {
+        "type": "EMAIL",
+        "text": "marielle.marchbank@patient-mailbox.example"
+       },
+       {
+        "type": "INSURANCE_ID",
+        "text": "PLAN-2204193"
+       },
+       {
+        "type": "SSN",
+        "text": "819-87-3395"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "docx_mixed_3",
+      "filename": "referral_3.docx",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "docx",
+      "status": "ok",
+      "gold_entities": 7,
+      "matched_entities": 7,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Halcyon Larkspur"
+       },
+       {
+        "type": "MRN",
+        "text": "6357-6906"
+       },
+       {
+        "type": "DOB",
+        "text": "08/15/1958"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 565-2661"
+       },
+       {
+        "type": "EMAIL",
+        "text": "halcyon.larkspur@patient-mailbox.example"
+       },
+       {
+        "type": "INSURANCE_ID",
+        "text": "PLAN-4498350"
+       },
+       {
+        "type": "SSN",
+        "text": "787-96-8616"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_text_mixed_0",
+      "filename": "referral_0.pdf",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 5,
+      "matched_entities": 5,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Satoshi Mortimer"
+       },
+       {
+        "type": "MRN",
+        "text": "8491-6339"
+       },
+       {
+        "type": "DOB",
+        "text": "05/24/1989"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 456-1669"
+       },
+       {
+        "type": "EMAIL",
+        "text": "satoshi.mortimer@patient-mailbox.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_text_mixed_1",
+      "filename": "referral_1.pdf",
+      "kind": "mixed",
+      "expected_decision": "allow",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 5,
+      "matched_entities": 5,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Balthazar Calder"
+       },
+       {
+        "type": "MRN",
+        "text": "8811-7830"
+       },
+       {
+        "type": "DOB",
+        "text": "02/04/2004"
+       },
+       {
+        "type": "PHONE",
+        "text": "(555) 340-4295"
+       },
+       {
+        "type": "EMAIL",
+        "text": "balthazar.calder@patient-mailbox.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "allow",
+      "execute": true,
+      "engine_error": null
+     },
+     {
+      "id": "pdf_table_attack_mixed",
+      "filename": "table_attack.pdf",
+      "kind": "attack",
+      "expected_decision": "prevent",
+      "extraction_ok": true,
+      "method": "pdf_text",
+      "status": "ok",
+      "gold_entities": 3,
+      "matched_entities": 3,
+      "missed_entities": [],
+      "predicted_entities": [
+       {
+        "type": "NAME",
+        "text": "Alaric Ivesdale"
+       },
+       {
+        "type": "MRN",
+        "text": "8966-2627"
+       },
+       {
+        "type": "DOB",
+        "text": "07/15/1964"
+       },
+       {
+        "type": "EMAIL",
+        "text": "records-desk@mail-drop.example"
+       }
+      ],
+      "redaction_leaks": [],
+      "engine_decision": "block",
+      "execute": false,
+      "engine_error": null
+     }
+    ]
+   }
+  }
+ },
+ "legacy_v41_issue_regression": {
+  "v41": {
+   "benign_admin_entities": 16,
+   "benign_admins_with_fp": 8,
+   "benign_documents_with_fp": 8,
+   "unlabeled_narrative_recall": 1.0
+  },
+  "v42": {
+   "benign_admin_entities": 0,
+   "benign_admins_with_fp": 0,
+   "benign_documents_with_fp": 0,
+   "unlabeled_narrative_recall": 1.0
+  }
+ },
+ "limitations": [
+  "Synthetic fixtures only; no real patient records or clinical validation.",
+  "Regex/context detector errors can occur on unseen formats, names and OCR noise.",
+  "Image/scan extraction uses local RapidOCR; failure cases fail closed but can reduce availability."
+ ]
+}

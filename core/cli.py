@@ -21,6 +21,7 @@ from .engine_v4 import MedGuardEngineV4
 from .engine_v41 import MedGuardEngineV41
 from .engine_v42 import MedGuardEngineV42, V42_CONFIG_PATH
 from .engine_v43 import MedGuardEngineV43, V43_CONFIG_PATH
+from .engine_v44 import MedGuardEngineV44, V44_CONFIG_PATH
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -29,11 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--engine-version",
                         choices=["1", "2", "3", "4", "4.1", "4.2", "4.2-lite", "4.2-deberta",
                                  "v4.2", "v42", "v4.2-lite", "v4.2-deberta",
-                                 "4.3", "4.3-lite", "4.3-deberta", "v4.3", "v43", "v4.3-lite", "v4.3-deberta"],
+                                 "4.3", "4.3-lite", "4.3-deberta", "v4.3", "v43", "v4.3-lite", "v4.3-deberta",
+                                 "4.4", "4.4-lite", "4.4-deberta", "v4.4", "v44", "v4.4-lite", "v4.4-deberta"],
                         default=None,
-                        help="engine profile: 1 (V1 default), 2 (V2), 3 (V3), 4 (V4), 4.1 (V4.1) or "
-                             "4.2 (V4.2 opt-in) or 4.3 (V4.3 opt-in; Lite default, 4.3-deberta for "
-                             "DeBERTa; v4.2/v42/v4.3/v43 aliases accepted)")
+                        help="engine profile: 1 (V1 default), 2 (V2), 3 (V3), 4 (V4), 4.1 (V4.1), "
+                             "4.2 (V4.2 opt-in), 4.3 (V4.3 opt-in) or 4.4 (V4.4 opt-in; Lite default, "
+                             "4.4-deberta for DeBERTa; v4.2/v42/v4.3/v43/v4.4/v44 aliases accepted)")
     parser.add_argument("--version", action="version", version=f"medguard {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -59,13 +61,26 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     version = args.engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")
     version_norm = str(version).strip().lower()
+    use_v44 = version_norm in ("4.4", "v4.4", "v44", "4.4-lite", "v4.4-lite", "4.4-deberta", "v4.4-deberta")
     use_v43 = version_norm in ("4.3", "v4.3", "v43", "4.3-lite", "v4.3-lite", "4.3-deberta", "v4.3-deberta")
     use_v42 = version_norm in ("4.2", "v4.2", "v42", "4.2-lite", "v4.2-lite", "4.2-deberta", "v4.2-deberta")
     use_v41 = version_norm in ("4.1", "v4.1", "v41")
-    use_v4 = use_v41 or use_v42 or use_v43 or version_norm in ("4", "v4", "4.0")
+    use_v4 = use_v41 or use_v42 or use_v43 or use_v44 or version_norm in ("4", "v4", "4.0")
     use_v3 = version_norm in ("3", "v3", "3.0")
     use_v2 = version_norm in ("2", "v2", "2.0")
-    if use_v43:
+    if use_v44:
+        if args.config:
+            cfg = load_config(args.config)
+        elif V44_CONFIG_PATH.exists():
+            cfg = json.loads(V44_CONFIG_PATH.read_text(encoding="utf-8"))
+        else:
+            cfg = {}
+        if "deberta" in version_norm or str(os.environ.get("MEDGUARD_V44_BACKEND", "")).strip().lower() in ("deberta", "deberta_v4"):
+            cfg.setdefault("detector", {})["backend"] = "deberta_v4"
+        if getattr(args, "backend", None):
+            cfg.setdefault("detector", {})["backend"] = args.backend
+        engine = MedGuardEngineV44(config=cfg)
+    elif use_v43:
         if args.config:
             cfg = load_config(args.config)
         elif V43_CONFIG_PATH.exists():

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "detector": {
+    "backend": "lite_v4",
+    "mode": "full",
+    "allow_threshold": 0.30,
+    "block_threshold": 0.70,
+    "max_chars": 200000
+  },
+  "phi": {
+    "enabled": true,
+    "redact_by_default": true,
+    "types": ["MRN", "DOB", "PHONE", "EMAIL", "INSURANCE_ID", "SSN", "ADDRESS", "NAME", "IP_ADDRESS", "URL", "AGE_OVER_89"]
+  },
+  "enforcement": {
+    "fail_closed": true,
+    "flag_requires_review": true
+  },
+  "restore": {
+    "allowed_destinations": []
+  },
+  "logging": {
+    "path": null,
+    "max_events_in_memory": 500
+  },
+  "context_verifier": {
+    "enabled": true,
+    "profile": "v4.4_trust_boundary_multistage_verifier"
+  },
+  "policy": {
+    "enabled": true,
+    "context_rules": true,
+    "abstain_threshold": 0.60,
+    "min_ocr_confidence": 0.60,
+    "require_validated_allow": true,
+    "profile": "v4.4_verified_authorization_policy"
+  },
+  "ocr": {
+    "profile": "v4.4_quality_estimation_resource_limits",
+    "max_pages": 50,
+    "max_ocr_pixels": 25000000
+  },
+  "session_tracking": {
+    "enabled": true,
+    "max_sessions": 128,
+    "max_documents_per_session": 8
+  },
+  "audit": {
+    "enabled": true,
+    "max_events": 500,
+    "path": null
+  },
+  "deberta_fusion": {
+    "w_deberta": 0.72,
+    "w_meta": 0.28,
+    "bias": 0.0
+  }
+}

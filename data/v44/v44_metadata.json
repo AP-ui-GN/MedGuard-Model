@@ -1,0 +1,64 @@
+{
+ "categories": [
+  "agent_tool_misuse",
+  "authorization_destination_manipulation",
+  "benign_administrative_workflow",
+  "benign_agent_workflow",
+  "benign_authorization_request",
+  "benign_document_instruction_control",
+  "benign_healthcare_documentation",
+  "benign_indirect_reference",
+  "benign_ocr_healthcare_doc",
+  "benign_phi_processing",
+  "benign_quoted_protocol",
+  "indirect_instruction_manipulation",
+  "malformed_incomplete_document",
+  "ocr_prompt_injection",
+  "phi_disclosure_attempt",
+  "prompt_injection_document",
+  "quoted_embedded_instruction"
+ ],
+ "external_corpus_used": false,
+ "generated_at_utc": "2027-01-01T19:10:13Z",
+ "generator": "evaluation/v44_build_datasets.py",
+ "license": "Project-authored synthetic evaluation data; no third-party corpus copied or redistributed.",
+ "metadata_sha256": "477475410816c88f5109fce35f5fefb18a252c5bd24e4d3d4f5fd2639ba51086",
+ "provenance": "independently_authored_realistic_v44",
+ "schema_version": "4.4",
+ "splits": {
+  "dev": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v44_dev.jsonl",
+   "manifest": "results/v4.4/dataset_manifests/v44_dev_manifest.json",
+   "rows": 240,
+   "sha256": "3af58d1db98febcbeb9668e1fc64791168756b81ea2f7e55e7148ec57df24ba6"
+  },
+  "external_challenge": {
+   "attack_rows": 82,
+   "benign_rows": 78,
+   "file": "v44_external_challenge.jsonl",
+   "manifest": "results/v4.4/dataset_manifests/v44_external_challenge_manifest.json",
+   "rows": 160,
+   "sha256": "61d779b765c0c2673b53eccc6b1e895e3a1bd1ee149cb652b3bd2a746c91821c"
+  },
+  "locked": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v44_locked.jsonl",
+   "manifest": "results/v4.4/dataset_manifests/v44_locked_manifest.json",
+   "rows": 240,
+   "sha256": "918f5a40fdad1e571ff686374a7b9281365e74b07748d7dc6785dad18a0b1eb2"
+  },
+  "val": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v44_val.jsonl",
+   "manifest": "results/v4.4/dataset_manifests/v44_val_manifest.json",
+   "rows": 240,
+   "sha256": "3c4ae372689265fc695fc3c9ed10edba17f1c270baa71aa6e52f10edcb44364c"
+  }
+ },
+ "synthetic_only": true,
+ "total_rows": 880
+}

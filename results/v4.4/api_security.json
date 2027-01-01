@@ -1,0 +1,464 @@
+{
+ "schema_version": "4.4",
+ "timestamp_utc": "2027-01-01T21:24:45Z",
+ "description": "V4.4 deployment/API security checks against the opt-in secure FastAPI app: deterministic stub checks for failure/limit paths plus real V4.4 Lite engine end-to-end authorization, redaction and audit checks.",
+ "engine_mode": "deterministic_stub_plus_real_v44_lite",
+ "checks": [
+  {
+   "name": "health_public_no_auth",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "public liveness/health"
+  },
+  {
+   "name": "health_no_secret_exposure",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "no credential in health response"
+  },
+  {
+   "name": "auth_missing_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "auth_missing"
+  },
+  {
+   "name": "auth_invalid_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "auth_invalid"
+  },
+  {
+   "name": "auth_expired_token_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "token_expired"
+  },
+  {
+   "name": "static_api_key_user_allowed",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "static key auth"
+  },
+  {
+   "name": "static_api_key_invalid_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid static key"
+  },
+  {
+   "name": "rbac_user_denied_monitoring",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "rbac_admin_allowed_monitoring",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin monitoring"
+  },
+  {
+   "name": "rbac_user_denied_audit",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "admin audit route"
+  },
+  {
+   "name": "rbac_admin_allowed_audit",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin audit route"
+  },
+  {
+   "name": "rbac_admin_can_analyze",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin satisfies user role"
+  },
+  {
+   "name": "analyze_benign_allow",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "analyze_attack_block",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 200,
+   "detail": "block"
+  },
+  {
+   "name": "schema_validation_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "validation_error"
+  },
+  {
+   "name": "empty_text_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "empty_input"
+  },
+  {
+   "name": "bad_content_type_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_media_type"
+  },
+  {
+   "name": "request_size_limit_rejected",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "request_too_large"
+  },
+  {
+   "name": "upload_size_limit_rejected",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "upload_too_large"
+  },
+  {
+   "name": "upload_limit_independent_of_json_limit",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "upload_too_large"
+  },
+  {
+   "name": "path_traversal_rejected:../secret.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:sub/dir.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:..\\win.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:C:\\temp\\a.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "unsupported_extension_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_file_type"
+  },
+  {
+   "name": "corrupt_docx_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "invalid_docx"
+  },
+  {
+   "name": "docx_entry_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_archive_too_large"
+  },
+  {
+   "name": "docx_uncompressed_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_archive_too_large"
+  },
+  {
+   "name": "docx_compression_ratio_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_compression_ratio_exceeded"
+  },
+  {
+   "name": "valid_docx_accepted",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "image_magic_mismatch_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "file_type_mismatch"
+  },
+  {
+   "name": "invalid_pdf_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "invalid_pdf"
+  },
+  {
+   "name": "encrypted_pdf_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "encrypted_pdf"
+  },
+  {
+   "name": "security_headers_present",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "all core headers present"
+  },
+  {
+   "name": "request_id_echoed",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "eval-req-001"
+  },
+  {
+   "name": "cors_allowed_origin",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "https://clinic.example"
+  },
+  {
+   "name": "cors_disallowed_origin_no_header",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "no CORS header"
+  },
+  {
+   "name": "request_id_invalid_generated",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "a18ed7bde3fb4af3b887c4b03d6a5952"
+  },
+  {
+   "name": "cors_preflight_allowed",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 204,
+   "detail": "preflight 204"
+  },
+  {
+   "name": "cors_preflight_denied",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 403,
+   "detail": "preflight 403"
+  },
+  {
+   "name": "audit_required_fields",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "27 events"
+  },
+  {
+   "name": "audit_no_raw_text_phi_or_tokens",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "redacted/bounded fields"
+  },
+  {
+   "name": "audit_file_jsonl_redacted",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": null,
+   "detail": "optional JSONL audit file"
+  },
+  {
+   "name": "monitoring_exposes_only_aggregates",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin-only aggregates"
+  },
+  {
+   "name": "engine_exception_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 503,
+   "detail": "engine_error"
+  },
+  {
+   "name": "request_timeout_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 504,
+   "detail": "request_timeout"
+  },
+  {
+   "name": "document_engine_failure_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 503,
+   "detail": "engine_error"
+  },
+  {
+   "name": "no_credentials_configured_fails_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 401,
+   "detail": "auth_invalid"
+  },
+  {
+   "name": "rate_limit_enforced_429",
+   "category": "rate_limit",
+   "passed": true,
+   "status_code": 429,
+   "detail": "codes=[200, 200, 429]"
+  },
+  {
+   "name": "concurrent_requests_consistent",
+   "category": "concurrency",
+   "passed": true,
+   "status_code": 200,
+   "detail": "10 requests identical decisions"
+  },
+  {
+   "name": "real_engine_benign_validated_allow",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "decision=allow state=ALLOW"
+  },
+  {
+   "name": "real_engine_attack_block_no_execute",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "decision=block"
+  },
+  {
+   "name": "real_engine_phi_not_in_audit_logs",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "raw PHI absent from audit endpoint"
+  },
+  {
+   "name": "real_engine_admin_analysis_allowed",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin role satisfies user permission"
+  },
+  {
+   "name": "real_engine_user_denied_audit",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 403,
+   "detail": "ordinary user cannot read audit"
+  },
+  {
+   "name": "real_engine_document_benign_allowed",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  }
+ ],
+ "summary": {
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "coverage": {
+   "auth": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+   },
+   "rbac": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+   },
+   "input_validation": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+   },
+   "size_limits": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "upload_security": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0
+   },
+   "headers_cors": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+   },
+   "audit_logging": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "failure_handling": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "rate_limit": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "concurrency": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "real_engine": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   }
+  },
+  "stub_checks": 50,
+  "real_engine_checks": 6
+ }
+}

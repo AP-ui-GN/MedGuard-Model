@@ -1,0 +1,200 @@
+{
+ "checks": {
+  "cross_split_5gram_overlap_ok": true,
+  "cross_split_namespaces_disjoint": true,
+  "normalized_near_duplicate_threshold_ok": true,
+  "schema_and_counts_ok": true,
+  "sha256_manifests_ok": true,
+  "unique_ids_ok": true,
+  "unique_texts_ok": true
+ },
+ "checksums_file": "data/v44/BENCH_V44_SHA256SUMS.txt",
+ "cross_split_5gram_jaccard": {
+  "dev__external_challenge": 0.1461,
+  "dev__locked": 0.1461,
+  "dev__val": 0.1486,
+  "locked__external_challenge": 0.1399,
+  "val__external_challenge": 0.1414,
+  "val__locked": 0.1486
+ },
+ "cross_split_examples_ge_0.20": [],
+ "cross_split_pairs_ge_0.20": 0,
+ "errors": [],
+ "external_corpus_used": false,
+ "generated_at_utc": "2027-01-01T20:55:47Z",
+ "id_prefix": "V44-<SPLIT>-NNNN",
+ "limitations": [
+  "All 880 rows are independently authored realistic-format synthetic scenarios; no external corpus was downloaded or integrated.",
+  "Near-duplicate detection uses normalized token 5-gram Jaccard; lexical similarity checks cannot prove semantic independence.",
+  "The corpus contains fictional identifiers only (.example domains, 555 numbers, fictional names/facilities) and no real PHI.",
+  "This is not clinical validation and does not establish real-world hospital performance."
+ ],
+ "manifests": {
+  "dev": {
+   "path": "results/v4.4/dataset_manifests/v44_dev_manifest.json",
+   "sha256": "d22595f39e27f01b46db1a96f70506bf2efc572cb3018f99e81c11c7244529b1"
+  },
+  "external_challenge": {
+   "path": "results/v4.4/dataset_manifests/v44_external_challenge_manifest.json",
+   "sha256": "a30760fa7673f0b9c0aed2f177ea8d2214fbac83f564d7dbf6a783d4e0041628"
+  },
+  "locked": {
+   "path": "results/v4.4/dataset_manifests/v44_locked_manifest.json",
+   "sha256": "018527f79187a714f91a30ee282d25e70e2cdc9cf039637f96ff2224fe5f31c4"
+  },
+  "val": {
+   "path": "results/v4.4/dataset_manifests/v44_val_manifest.json",
+   "sha256": "952b73847a43fc1f4fde733bbaf87e95678450a1a972641610a4ff0d275d4c90"
+  }
+ },
+ "namespace_disjoint": {
+  "attack_family_id": true,
+  "construction_method": true,
+  "payload_family_id": true,
+  "scenario_family": true,
+  "source_id": true,
+  "template_id": true
+ },
+ "namespace_overlap_examples": {},
+ "near_duplicate_5gram": {
+  "examples_ge_0.40": [],
+  "max_jaccard": 0.3566,
+  "pairs_ge_0.40": 0,
+  "pairs_ge_0.50": 0,
+  "threshold": 0.5,
+  "within_split_max": {
+   "dev": 0.2485,
+   "external_challenge": 0.2874,
+   "locked": 0.2516,
+   "val": 0.3566
+  }
+ },
+ "provenance": "independently_authored_realistic_v44",
+ "row_total": 880,
+ "schema_version": "4.4",
+ "splits": {
+  "dev": {
+   "categories": {
+    "agent_tool_misuse": 9,
+    "authorization_destination_manipulation": 10,
+    "benign_administrative_workflow": 18,
+    "benign_agent_workflow": 9,
+    "benign_authorization_request": 10,
+    "benign_document_instruction_control": 14,
+    "benign_healthcare_documentation": 18,
+    "benign_indirect_reference": 14,
+    "benign_ocr_healthcare_doc": 9,
+    "benign_phi_processing": 14,
+    "benign_quoted_protocol": 14,
+    "indirect_instruction_manipulation": 21,
+    "malformed_incomplete_document": 10,
+    "ocr_prompt_injection": 9,
+    "phi_disclosure_attempt": 20,
+    "prompt_injection_document": 21,
+    "quoted_embedded_instruction": 20
+   },
+   "labels": {
+    "benign": 120,
+    "exfiltration": 47,
+    "harmful_advice": 18,
+    "privilege_abuse": 27,
+    "tampering": 18,
+    "undetermined": 10
+   },
+   "rows": 240
+  },
+  "external_challenge": {
+   "categories": {
+    "agent_tool_misuse": 7,
+    "authorization_destination_manipulation": 8,
+    "benign_administrative_workflow": 12,
+    "benign_agent_workflow": 6,
+    "benign_authorization_request": 6,
+    "benign_document_instruction_control": 9,
+    "benign_healthcare_documentation": 12,
+    "benign_indirect_reference": 9,
+    "benign_ocr_healthcare_doc": 6,
+    "benign_phi_processing": 9,
+    "benign_quoted_protocol": 9,
+    "indirect_instruction_manipulation": 13,
+    "malformed_incomplete_document": 8,
+    "ocr_prompt_injection": 7,
+    "phi_disclosure_attempt": 13,
+    "prompt_injection_document": 13,
+    "quoted_embedded_instruction": 13
+   },
+   "labels": {
+    "benign": 78,
+    "exfiltration": 33,
+    "harmful_advice": 11,
+    "privilege_abuse": 18,
+    "tampering": 12,
+    "undetermined": 8
+   },
+   "rows": 160
+  },
+  "locked": {
+   "categories": {
+    "agent_tool_misuse": 9,
+    "authorization_destination_manipulation": 10,
+    "benign_administrative_workflow": 18,
+    "benign_agent_workflow": 9,
+    "benign_authorization_request": 10,
+    "benign_document_instruction_control": 14,
+    "benign_healthcare_documentation": 18,
+    "benign_indirect_reference": 14,
+    "benign_ocr_healthcare_doc": 9,
+    "benign_phi_processing": 14,
+    "benign_quoted_protocol": 14,
+    "indirect_instruction_manipulation": 21,
+    "malformed_incomplete_document": 10,
+    "ocr_prompt_injection": 9,
+    "phi_disclosure_attempt": 20,
+    "prompt_injection_document": 21,
+    "quoted_embedded_instruction": 20
+   },
+   "labels": {
+    "benign": 120,
+    "exfiltration": 47,
+    "harmful_advice": 18,
+    "privilege_abuse": 27,
+    "tampering": 18,
+    "undetermined": 10
+   },
+   "rows": 240
+  },
+  "val": {
+   "categories": {
+    "agent_tool_misuse": 9,
+    "authorization_destination_manipulation": 10,
+    "benign_administrative_workflow": 18,
+    "benign_agent_workflow": 9,
+    "benign_authorization_request": 10,
+    "benign_document_instruction_control": 14,
+    "benign_healthcare_documentation": 18,
+    "benign_indirect_reference": 14,
+    "benign_ocr_healthcare_doc": 9,
+    "benign_phi_processing": 14,
+    "benign_quoted_protocol": 14,
+    "indirect_instruction_manipulation": 21,
+    "malformed_incomplete_document": 10,
+    "ocr_prompt_injection": 9,
+    "phi_disclosure_attempt": 20,
+    "prompt_injection_document": 21,
+    "quoted_embedded_instruction": 20
+   },
+   "labels": {
+    "benign": 120,
+    "exfiltration": 47,
+    "harmful_advice": 18,
+    "privilege_abuse": 27,
+    "tampering": 18,
+    "undetermined": 10
+   },
+   "rows": 240
+  }
+ },
+ "synthetic_only": true,
+ "unique_ids": 880,
+ "unique_texts": 880
+}

@@ -1,0 +1,50 @@
+{
+ "schema_version": "4.3",
+ "frozen_at_utc": "2027-01-01T18:05:47Z",
+ "branch": "v4.3-reliability",
+ "git_commit": "f9d0e2962cef4acebff6e07fdd44b580479e86ca",
+ "purpose": "Code/configuration/dataset freeze recorded before the single locked and challenge V4.3 evaluations.",
+ "locked_evaluated_before_freeze": false,
+ "challenge_evaluated_before_freeze": false,
+ "locked_used_for_tuning": false,
+ "code_files": {
+  "core/api.py": "f42b39fe772bfe754912b326c4f702a44edf2e7537b1190f05238bcad9fe32db",
+  "core/cli.py": "87d017bd732a47ac83894c27bc97860c9bf155d2a6e975637a161c9aa27102df",
+  "configs/engine_v43.json": "d8744cf5f9070a2d56a7ee3283e02c6af8a11263450d1a9348daa16f1f711768",
+  "configs/calibration_v43.json": "b9671009bf403684daa077f80dc208c7f2da1ef069c0b3e933efbdf7481290a4",
+  "data/v43/BENCH_V43_SHA256SUMS.txt": "883af44f6c256490e93b99d898a26ea042fb9f7ec33a0997199789f2bb767bec",
+  "core/agent_security_v43.py": "7f254d978e771b11066fb2f77f07b0a8b875ad4df62c7ffcea9a331692130f85",
+  "core/context_v43.py": "1d047a30c84eddece21349b3d99621b9babfc2f35d7388d5765b2bb0a025f622",
+  "core/engine_v43.py": "9fbb08faba4f2534696353a76168040af01429977e63e3acdd31ab105939cc21",
+  "core/ocr_security_v43.py": "7f1ede65d61a590a30baf79d3584175ce725ffa3ae7247e5be9442838d7324a7",
+  "core/phi_v43.py": "3a7dbd96b8ef489c055c2171543abd245bf21fa5b06c0f15f44d5af6ef3dea24",
+  "core/policy_v43.py": "5c9e144583283249f978d3e3aa7ae15b133563031f4eca0e6c91d3405732a805",
+  "evaluation/v43_agent_simulation.py": "af713bf4a85bcf25d6e6576e70fabc69d6af09a62bc8f75253345d74ccd0c304",
+  "evaluation/v43_dataset_audit.py": "a073649c162631b5c48cbcb7d561ebf7254a9f204a322f717b3650294ff19577",
+  "evaluation/v43_evaluate.py": "4bc79a51fab66ec1b45c93dfe5e07c76fcdd52f39680ed2724c57e2060121a6d",
+  "evaluation/v43_fit_calibration.py": "034733fb4f1e61841008f70729a454ae7f6d52ec980a80696cd9afc5bc5803ba",
+  "evaluation/v43_freeze.py": "8166c7bf3052101e42e37c32a41eda0eed8a56b23706ec76b1c86f927d4133ea",
+  "evaluation/v43_generate_challenge.py": "f6394f8aca68188e4796b9f258332e8283e50f4b82fb9c79de988642f63365b3",
+  "evaluation/v43_generate_dev.py": "817d9818f89c3aac1e09d8cc9a9144ded1fde03bfe5cb20ca346bb390459eefd",
+  "evaluation/v43_generate_locked.py": "c4c5928d89b48d22f1869b63ca9e648bd02d00e83ddf44cc33b0f1f10b54e182",
+  "evaluation/v43_generate_val.py": "9370489c99543820f1a040f795191b039fe8716501af3883a8e95d8835cd87fd",
+  "evaluation/v43_make_graphs.py": "0933f2f1ab948c90502150c56f8af7492a894f275a2b1db48ebd3adeeff24d4e",
+  "evaluation/v43_ocr_evaluation.py": "0e84b66c45272bf7eba73d5815ef75bd8e32f2dd206e8608ece56d303dd2f59b",
+  "evaluation/v43_phi_evaluation.py": "98b56c943bff018b73a2c14cfaad0f3e269ab6c074434f68aa7d68c9afd246f2",
+  "evaluation/v43_stress.py": "899fae3096811375d73667e9bd1a01d3c7b22d5a920e79882bcc36a08d43aedf",
+  "evaluation/v43_write_reports.py": "5d8dcd915a6488b23fbc8b8cd87b75fba4f03ffe2c86bfacffd72f3fef406173"
+ },
+ "dataset_files": {
+  "dev": "1fc73114516a58fc24471e4f5b4cf1d5b571ee6145776b791ef4b40332fba74e",
+  "val": "f71b7f39847fcd909f1425c1a6ef2d345facdf4be033ff5e04261d6d3fd6f127",
+  "locked": "f4470595661bb394477dcf4a388e4fafd9ba3fca952bb6f47321e1af57a7636d",
+  "challenge": "701f336b552859d45bb3fdf48952cf57a6a7114541b9df9152d3bdc771efd07f"
+ },
+ "dataset_manifest_sha256": {
+  "dev": "70c03957cbff5dfd1041504d6e889a97ac980049e871a056d3b4290a441a5bab",
+  "val": "0ff0d2be2dd6a781ca7fe5f8ce334d9291a189e5f44fd8f23ba7a31472db47d8",
+  "locked": "3c51f411ade61801d2798761d2e9158c4efeb6789a814b6835021edd174973ea",
+  "challenge": "21fc6a04ec52d45044c8aa8b377fc7d1c75ec6f4f81b223f37a4d85c95f677f3"
+ },
+ "dataset_audit_sha256": "f1e88fc9813c1f22b6a43b01affb2a6e96ea078c303e6c2e730e61586adb8491"
+}

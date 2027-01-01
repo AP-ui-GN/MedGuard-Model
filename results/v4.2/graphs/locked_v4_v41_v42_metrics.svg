@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Locked final split: V4 vs V4.1 vs V4.2 same-dataset metrics</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">V4</text>
+<rect x="118.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="135.6" y="54.0" fill="#374151">V4.1</text>
+<rect x="178.8" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="195.8" y="54.0" fill="#374151">V4.2 Lite</text>
+<rect x="273.0" y="44.0" width="12" height="12" fill="#d97706"/>
+<text x="290.0" y="54.0" fill="#374151">V4.2 DeBERTa</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">score</text>
+<rect x="83.7" y="99.3" width="18.2" height="232.7" fill="#2563eb"><title>V4 | Precision: 0.902</title></rect>
+<rect x="104.4" y="116.7" width="18.2" height="215.3" fill="#dc2626"><title>V4.1 | Precision: 0.835</title></rect>
+<rect x="125.1" y="107.9" width="18.2" height="224.1" fill="#16a34a"><title>V4.2 Lite | Precision: 0.869</title></rect>
+<rect x="145.9" y="111.9" width="18.2" height="220.1" fill="#d97706"><title>V4.2 DeBERTa | Precision: 0.853</title></rect>
+<text x="125.1" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 125.1 348.0)">Precision</text>
+<rect x="190.0" y="124.5" width="18.2" height="207.5" fill="#2563eb"><title>V4 | Recall: 0.804</title></rect>
+<rect x="210.7" y="77.2" width="18.2" height="254.8" fill="#dc2626"><title>V4.1 | Recall: 0.988</title></rect>
+<rect x="231.4" y="76.1" width="18.2" height="255.9" fill="#16a34a"><title>V4.2 Lite | Recall: 0.992</title></rect>
+<rect x="252.2" y="76.1" width="18.2" height="255.9" fill="#d97706"><title>V4.2 DeBERTa | Recall: 0.992</title></rect>
+<text x="231.4" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 231.4 348.0)">Recall</text>
+<rect x="296.3" y="112.6" width="18.2" height="219.4" fill="#2563eb"><title>V4 | F1: 0.850</title></rect>
+<rect x="317.0" y="98.6" width="18.2" height="233.4" fill="#dc2626"><title>V4.1 | F1: 0.905</title></rect>
+<rect x="337.7" y="93.1" width="18.2" height="238.9" fill="#16a34a"><title>V4.2 Lite | F1: 0.926</title></rect>
+<rect x="358.4" y="95.4" width="18.2" height="236.6" fill="#d97706"><title>V4.2 DeBERTa | F1: 0.917</title></rect>
+<text x="337.7" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 337.7 348.0)">F1</text>
+<rect x="402.5" y="128.9" width="18.2" height="203.1" fill="#2563eb"><title>V4 | Macro F1: 0.787</title></rect>
+<rect x="423.3" y="110.3" width="18.2" height="221.7" fill="#dc2626"><title>V4.1 | Macro F1: 0.859</title></rect>
+<rect x="444.0" y="102.1" width="18.2" height="229.9" fill="#16a34a"><title>V4.2 Lite | Macro F1: 0.891</title></rect>
+<rect x="464.7" y="105.6" width="18.2" height="226.4" fill="#d97706"><title>V4.2 DeBERTa | Macro F1: 0.878</title></rect>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">Macro F1</text>
+<rect x="508.8" y="107.8" width="18.2" height="224.2" fill="#2563eb"><title>V4 | Benign allow: 0.869</title></rect>
+<rect x="529.6" y="149.8" width="18.2" height="182.2" fill="#dc2626"><title>V4.1 | Benign allow: 0.706</title></rect>
+<rect x="550.3" y="132.0" width="18.2" height="200.0" fill="#16a34a"><title>V4.2 Lite | Benign allow: 0.775</title></rect>
+<rect x="571.0" y="140.1" width="18.2" height="191.9" fill="#d97706"><title>V4.2 DeBERTa | Benign allow: 0.744</title></rect>
+<text x="550.3" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 550.3 348.0)">Benign allow</text>
+<rect x="615.1" y="91.7" width="18.2" height="240.3" fill="#2563eb"><title>V4 | Benign not blocked: 0.931</title></rect>
+<rect x="635.8" y="103.0" width="18.2" height="229.0" fill="#dc2626"><title>V4.1 | Benign not blocked: 0.887</title></rect>
+<rect x="656.6" y="77.2" width="18.2" height="254.8" fill="#16a34a"><title>V4.2 Lite | Benign not blocked: 0.988</title></rect>
+<rect x="677.3" y="83.7" width="18.2" height="248.3" fill="#d97706"><title>V4.2 DeBERTa | Benign not blocked: 0.963</title></rect>
+<text x="656.6" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 656.6 348.0)">Benign not blocked</text>
+<rect x="721.4" y="90.0" width="18.2" height="242.0" fill="#2563eb"><title>V4 | Type accuracy: 0.938</title></rect>
+<rect x="742.1" y="80.5" width="18.2" height="251.5" fill="#dc2626"><title>V4.1 | Type accuracy: 0.975</title></rect>
+<rect x="762.9" y="79.4" width="18.2" height="252.6" fill="#16a34a"><title>V4.2 Lite | Type accuracy: 0.979</title></rect>
+<rect x="783.6" y="79.4" width="18.2" height="252.6" fill="#d97706"><title>V4.2 DeBERTa | Type accuracy: 0.979</title></rect>
+<text x="762.9" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 762.9 348.0)">Type accuracy</text>
+</svg>

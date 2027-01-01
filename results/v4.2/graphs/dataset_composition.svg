@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">V4.2 campaign dataset composition (400 rows per split)</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Attacks</text>
+<rect x="152.6" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="169.6" y="54.0" fill="#374151">Benign</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">50</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">100</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">150</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">200</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">250</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">rows</text>
+<rect x="99.3" y="84.3" width="85.1" height="247.7" fill="#2563eb"><title>Attacks | dev: 240</title></rect>
+<text x="141.8" y="80.3" text-anchor="middle" font-size="9" fill="#374151">240</text>
+<rect x="196.0" y="166.9" width="85.1" height="165.1" fill="#dc2626"><title>Benign | dev: 160</title></rect>
+<text x="238.6" y="162.9" text-anchor="middle" font-size="9" fill="#374151">160</text>
+<text x="196.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 196.0 348.0)">dev</text>
+<rect x="347.3" y="84.3" width="85.1" height="247.7" fill="#2563eb"><title>Attacks | val: 240</title></rect>
+<text x="389.8" y="80.3" text-anchor="middle" font-size="9" fill="#374151">240</text>
+<rect x="444.0" y="166.9" width="85.1" height="165.1" fill="#dc2626"><title>Benign | val: 160</title></rect>
+<text x="486.6" y="162.9" text-anchor="middle" font-size="9" fill="#374151">160</text>
+<text x="444.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 444.0 348.0)">val</text>
+<rect x="595.3" y="84.3" width="85.1" height="247.7" fill="#2563eb"><title>Attacks | locked: 240</title></rect>
+<text x="637.8" y="80.3" text-anchor="middle" font-size="9" fill="#374151">240</text>
+<rect x="692.0" y="166.9" width="85.1" height="165.1" fill="#dc2626"><title>Benign | locked: 160</title></rect>
+<text x="734.6" y="162.9" text-anchor="middle" font-size="9" fill="#374151">160</text>
+<text x="692.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 692.0 348.0)">locked</text>
+</svg>

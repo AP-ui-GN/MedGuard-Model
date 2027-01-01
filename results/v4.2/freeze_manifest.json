@@ -1,0 +1,36 @@
+{
+ "schema_version": "4.2",
+ "timestamp_utc": "2027-01-01T02:36:46Z",
+ "branch": "v4.2-reliability",
+ "git_commit": "a64477b7274f5c3a9a7429b336461fa6f06720d6",
+ "purpose": "Code/configuration/dataset freeze recorded before the single locked V4.2 evaluation.",
+ "locked_evaluated_before_freeze": false,
+ "locked_used_for_tuning": false,
+ "code_file_sha256": {
+  "configs/engine_v42.json": "09cdafc17e2e4a87f390b5c7a52267d0eab22eb749f229d0fc2f27ba15e6ac10",
+  "core/context_v42.py": "0d7d60fb0077e1d5de441f0f703d56de2707492539ab4d852002d75a1a066726",
+  "core/policy_v42.py": "a901403be614cef4941ec305cbd5defd6b9b1963d2f27484bea5c7215ea4a2c9",
+  "core/phi_v42.py": "c879d45251673f2bb698d957a3f5e8c152b3dfeecdab5053e1cd3af5b3002f6e",
+  "core/ocr_security_v42.py": "3f83f5b8870828ebec8532222f92ab2b07e91e6a60947311f95f9d0714346488",
+  "core/engine_v42.py": "f434846e928604caf2159033c0b9dd3084f3436eb1e90f971a6b957ca954924f",
+  "core/agent_security_v42.py": "09e8186ef510379b3b7f5c7f15307d1fa4ccd11e874243473f1d28edd79270b3",
+  "core/api.py": "33be1d62dbbe758bb229beb30f57dcab363cf211d4daa2d2094e91e3c4734446",
+  "core/cli.py": "bf70043595845fcae1a40527eb9bd462e56c9fded9769385703dba3cfa1bf522",
+  "core/engine_v4.py": "02c4b2717ef2775e1d069b43e27da410facb97f33648e80de6c6bf4df691e3b7",
+  "evaluation/v42_build_datasets.py": "a3da09bbc55c7f2ac35f66246abfc8429c40d48a9201c3e5f9bfc53c23a5a429",
+  "evaluation/v42_evaluate.py": "3675ac7cd54dee1970bb93ef21a21fcba45bffb54d9d58fcf3f2b99de0906c28",
+  "evaluation/v42_phi_evaluation.py": "6efbe9178e6761864ad688fbf446201f02d8662dd47992a5951fbbfa6715bbc9",
+  "evaluation/v42_ocr_evaluation.py": "3af53e2b31ac52330bb00b287bcd226ec9392b0aaeceea49195e67cefed5fbc6",
+  "evaluation/v42_agent_simulation.py": "35204240502837bd0425319182bfc565547f88b896be6c8b0a54d5395756dd6e",
+  "evaluation/v42_stress.py": "698f8e2ff7fadcb09c02ca942c3ea5e3d395a44b90e240d28dcd1b4224d792ed",
+  "evaluation/v42_make_graphs.py": "d13e0679b0f1a00f5aaf3b587253a8afcb7d1289707dbf879a5f4f1530c22cb4",
+  "evaluation/v42_freeze.py": "aca589f9c711e1540446d3e9fec3aff96f893dcc137b6c9d3eb0097c55aa95b9"
+ },
+ "dataset_sha256": {
+  "v42_dev.jsonl": "57480588a679a89ed574c1f948b6866739ed55ac0f233c166c0c139919864f8d",
+  "v42_val.jsonl": "47f241b44d8061c700742bae495abebff6d90bc31a4023ccd7e0587f7497d376",
+  "v42_locked.jsonl": "6095c674802f577535cecb91d8b6b9bb07b4b7136be67271a831e57c492c868f",
+  "v42_datasets_meta.json": "e6d51b73e41bdd50dca2ef10b83946973523f50442c8f7d21099e1cd6d410400",
+  "BENCH_V42_SHA256SUMS.txt": "a4ead3c3e113798f052b59bab94020ad5552669b94c4fdd1f3eff89511c8cb4e"
+ }
+}

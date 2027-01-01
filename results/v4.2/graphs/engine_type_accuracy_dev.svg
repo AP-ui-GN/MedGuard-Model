@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Threat type accuracy (prevented attacks) - dev split</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">type_accuracy</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">type accuracy</text>
+<rect x="92.5" y="91.5" width="127.7" height="240.5" fill="#2563eb"><title>type_accuracy | V4: 0.932</title></rect>
+<text x="156.3" y="87.5" text-anchor="middle" font-size="9" fill="#374151">0.932</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">V4</text>
+<rect x="278.5" y="81.6" width="127.7" height="250.4" fill="#2563eb"><title>type_accuracy | V4.1: 0.971</title></rect>
+<text x="342.3" y="77.6" text-anchor="middle" font-size="9" fill="#374151">0.971</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">V4.1</text>
+<rect x="464.5" y="82.6" width="127.7" height="249.4" fill="#2563eb"><title>type_accuracy | V4.2 Lite: 0.967</title></rect>
+<text x="528.3" y="78.6" text-anchor="middle" font-size="9" fill="#374151">0.967</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">V4.2 Lite</text>
+<rect x="650.5" y="82.6" width="127.7" height="249.4" fill="#2563eb"><title>type_accuracy | V4.2 DeBERTa: 0.967</title></rect>
+<text x="714.3" y="78.6" text-anchor="middle" font-size="9" fill="#374151">0.967</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">V4.2 DeBERTa</text>
+</svg>

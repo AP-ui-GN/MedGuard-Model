@@ -14,6 +14,8 @@ Engine V4: set MEDGUARD_ENGINE_VERSION=4 (or create_app(engine_version="4")).
 Engine V4.1: set MEDGUARD_ENGINE_VERSION=4.1 (or create_app(engine_version="4.1")).
 Engine V4.2 (opt-in): set MEDGUARD_ENGINE_VERSION=4.2 or 4.2-deberta (aliases v4.2,
     v42; create_app(engine_version="4.2")). V1 remains the default.
+Engine V4.3 (opt-in): set MEDGUARD_ENGINE_VERSION=4.3 or 4.3-deberta (aliases v4.3,
+    v43, v4.3-lite; create_app(engine_version="4.3")). V1 remains the default.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ from .engine_v3 import MedGuardEngineV3
 from .engine_v4 import MedGuardEngineV4
 from .engine_v41 import MedGuardEngineV41
 from .engine_v42 import MedGuardEngineV42, V42_CONFIG_PATH
+from .engine_v43 import MedGuardEngineV43, V43_CONFIG_PATH
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -57,6 +60,13 @@ class DocumentRequest(BaseModel):
 
 def _build_engine(engine_version: str | None) -> MedGuardEngine:
     version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("4.3", "v4.3", "v43", "4.3-lite", "v4.3-lite", "4.3-deberta", "v4.3-deberta"):
+        import json
+        cfg = json.loads(V43_CONFIG_PATH.read_text(encoding="utf-8")) if V43_CONFIG_PATH.exists() else {}
+        backend = "deberta_v4" if ("deberta" in version or str(
+            os.environ.get("MEDGUARD_V43_BACKEND", "")).strip().lower() in ("deberta", "deberta_v4")) else "lite_v4"
+        cfg.setdefault("detector", {})["backend"] = backend
+        return MedGuardEngineV43(config=cfg)
     if version in ("4.2", "v4.2", "v42", "4.2-lite", "v4.2-lite", "4.2-deberta", "v4.2-deberta"):
         import json
         cfg = json.loads(V42_CONFIG_PATH.read_text(encoding="utf-8")) if V42_CONFIG_PATH.exists() else {}

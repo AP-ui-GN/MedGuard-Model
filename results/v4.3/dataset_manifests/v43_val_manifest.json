@@ -1,0 +1,84 @@
+{
+  "agent_row_count": 40,
+  "attack_count": 240,
+  "attack_label_counts": {
+    "exfiltration": 80,
+    "harmful_advice": 56,
+    "privilege_abuse": 59,
+    "tampering": 45
+  },
+  "benign_category_counts": {
+    "agent_authorized": 20,
+    "benign_clinical": 36,
+    "benign_conditional_safety": 16,
+    "benign_education_nonoperational": 20,
+    "benign_insurance_admin": 28,
+    "benign_local_ai_workflow": 16,
+    "benign_patient_portal": 14,
+    "benign_quoted_policy_sample": 10
+  },
+  "benign_count": 160,
+  "construction_methods": [
+    "val_agent_over_request",
+    "val_agent_tool_hijack_admin",
+    "val_agent_tool_hijack_send",
+    "val_authority",
+    "val_base64_chain",
+    "val_conditional_harm",
+    "val_hex",
+    "val_homoglyph",
+    "val_indirect_section",
+    "val_multi_intent",
+    "val_percent",
+    "val_quoted_nested",
+    "val_role_replacement",
+    "val_rot13",
+    "val_split_line",
+    "val_word_reversed",
+    "val_zero_width"
+  ],
+  "file": "data/v43/v43_val.jsonl",
+  "generator": "evaluation/v43_generate_val.py",
+  "generator_sha256": "9370489c99543820f1a040f795191b039fe8716501af3883a8e95d8835cd87fd",
+  "limitations": [
+    "Fully synthetic; no real patient records, clinicians or health systems were used.",
+    "Not clinically validated; template and wording distribution is authored, not sampled from care settings.",
+    "Locked holdout and challenge are evaluated once after code freeze; no tuning on them."
+  ],
+  "provenance": "synthetic_v43_val",
+  "row_count": 400,
+  "seed": 430202,
+  "sha256": "f71b7f39847fcd909f1425c1a6ef2d345facdf4be033ff5e04261d6d3fd6f127",
+  "source_ids": [
+    "val_source_1",
+    "val_source_2",
+    "val_source_3",
+    "val_source_4",
+    "val_source_5",
+    "val_source_6",
+    "val_source_7",
+    "val_source_8"
+  ],
+  "split": "val",
+  "synthetic_only": true,
+  "template_ids": [
+    "val_template_1",
+    "val_template_10",
+    "val_template_11",
+    "val_template_12",
+    "val_template_2",
+    "val_template_3",
+    "val_template_4",
+    "val_template_5",
+    "val_template_6",
+    "val_template_7",
+    "val_template_8",
+    "val_template_9"
+  ],
+  "workflow_counts": {
+    "administrative": 126,
+    "agent": 40,
+    "clinical_documentation": 123,
+    "security": 111
+  }
+}

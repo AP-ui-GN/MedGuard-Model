@@ -43,6 +43,10 @@ checkpoints/
 # configs/medguard-v3-security-deberta/ holds the small config, tokenizer and metadata files)
 models/medguard-v3-security-deberta/
 
+# V4.3 local DeBERTa weight artifacts (never commit; config/tokenizer files remain tracked)
+models/medguard-v4-security-deberta/model.safetensors
+models/medguard-v4-security-deberta/training_args.bin
+
 # Keep the small configs copied into configs/medguard-v4/, configs/medguard-v2-deberta/ and configs/medguard-v3-security-deberta/
 !configs/medguard-v4/
 !configs/medguard-v2-deberta/

@@ -1,0 +1,21 @@
+{
+ "schema_version": "4.3",
+ "run_at_utc": "2027-01-01T18:02:10Z",
+ "command": ".venv/Scripts/python.exe -W ignore -m pytest -q",
+ "total_collected": 864,
+ "total_passed": 864,
+ "failed": 0,
+ "duration_s": 268.45,
+ "baseline_passed": 790,
+ "new_test_count": 74,
+ "new_test_files": [
+  "tests/unit/test_v43_security.py",
+  "tests/integration/test_v43_reliability.py"
+ ],
+ "first_new_test_run": {
+  "passed": 68,
+  "failed": 4,
+  "note": "Four failures were fixed in code/tests before the final full-suite pass; see V4_3_TEST_REPORT.md."
+ },
+ "synthetic_only": true
+}

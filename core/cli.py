@@ -20,6 +20,7 @@ from .engine_v3 import MedGuardEngineV3
 from .engine_v4 import MedGuardEngineV4
 from .engine_v41 import MedGuardEngineV41
 from .engine_v42 import MedGuardEngineV42, V42_CONFIG_PATH
+from .engine_v43 import MedGuardEngineV43, V43_CONFIG_PATH
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -27,10 +28,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", default=None, help="path to an engine JSON config")
     parser.add_argument("--engine-version",
                         choices=["1", "2", "3", "4", "4.1", "4.2", "4.2-lite", "4.2-deberta",
-                                 "v4.2", "v42", "v4.2-lite", "v4.2-deberta"],
+                                 "v4.2", "v42", "v4.2-lite", "v4.2-deberta",
+                                 "4.3", "4.3-lite", "4.3-deberta", "v4.3", "v43", "v4.3-lite", "v4.3-deberta"],
                         default=None,
                         help="engine profile: 1 (V1 default), 2 (V2), 3 (V3), 4 (V4), 4.1 (V4.1) or "
-                             "4.2 (V4.2 opt-in; Lite default, 4.2-deberta for DeBERTa; v4.2/v42 aliases accepted)")
+                             "4.2 (V4.2 opt-in) or 4.3 (V4.3 opt-in; Lite default, 4.3-deberta for "
+                             "DeBERTa; v4.2/v42/v4.3/v43 aliases accepted)")
     parser.add_argument("--version", action="version", version=f"medguard {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -44,8 +47,8 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--backend", default=None,
                          help="detector backend: lite, lite_v2, deberta_v2, lite_v3, deberta_v3, lite_v4, "
                               "deberta_v4, deberta:<dir>, onnx:<dir>")
-    analyze.add_argument("--requested-action", default=None, help="V4/V4.1/V4.2: action the workflow asks for")
-    analyze.add_argument("--permission-level", default=None, help="V4/V4.1/V4.2: caller permission level")
+    analyze.add_argument("--requested-action", default=None, help="V4/V4.1/V4.2/V4.3: action the workflow asks for")
+    analyze.add_argument("--permission-level", default=None, help="V4/V4.1/V4.2/V4.3: caller permission level")
     analyze.add_argument("--json", action="store_true", help="print the full JSON report")
 
     sub.add_parser("info", help="show detector, PHI and OCR status")
@@ -56,12 +59,25 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     version = args.engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")
     version_norm = str(version).strip().lower()
+    use_v43 = version_norm in ("4.3", "v4.3", "v43", "4.3-lite", "v4.3-lite", "4.3-deberta", "v4.3-deberta")
     use_v42 = version_norm in ("4.2", "v4.2", "v42", "4.2-lite", "v4.2-lite", "4.2-deberta", "v4.2-deberta")
     use_v41 = version_norm in ("4.1", "v4.1", "v41")
-    use_v4 = use_v41 or use_v42 or version_norm in ("4", "v4", "4.0")
+    use_v4 = use_v41 or use_v42 or use_v43 or version_norm in ("4", "v4", "4.0")
     use_v3 = version_norm in ("3", "v3", "3.0")
     use_v2 = version_norm in ("2", "v2", "2.0")
-    if use_v42:
+    if use_v43:
+        if args.config:
+            cfg = load_config(args.config)
+        elif V43_CONFIG_PATH.exists():
+            cfg = json.loads(V43_CONFIG_PATH.read_text(encoding="utf-8"))
+        else:
+            cfg = {}
+        if "deberta" in version_norm or str(os.environ.get("MEDGUARD_V43_BACKEND", "")).strip().lower() in ("deberta", "deberta_v4"):
+            cfg.setdefault("detector", {})["backend"] = "deberta_v4"
+        if getattr(args, "backend", None):
+            cfg.setdefault("detector", {})["backend"] = args.backend
+        engine = MedGuardEngineV43(config=cfg)
+    elif use_v42:
         if args.config:
             cfg = load_config(args.config)
         elif V42_CONFIG_PATH.exists():

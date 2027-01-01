@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "cross_split_5gram_overlap_ok": true,
+    "cross_split_namespaces_disjoint": true,
+    "near_duplicate_threshold_ok": true,
+    "schema_and_counts_ok": true,
+    "unique_ids_ok": true,
+    "unique_texts_ok": true
+  },
+  "checksums_file": "data/v43/BENCH_V43_SHA256SUMS.txt",
+  "cross_split_5gram_jaccard": {
+    "dev__challenge": 0.0093,
+    "dev__locked": 0.008,
+    "dev__val": 0.0038,
+    "locked__challenge": 0.0204,
+    "val__challenge": 0.0118,
+    "val__locked": 0.0103
+  },
+  "errors": [],
+  "limitations": [
+    "Synthetic data authored for this evaluation only; not representative of real clinical text distributions.",
+    "Structural disjointness (templates, vocabularies, construction IDs) reduces generator leakage but cannot prove statistical independence from shared LLM/author knowledge.",
+    "Challenge examples are authored to probe known failure modes and are therefore not an unbiased sample of real-world attacks."
+  ],
+  "manifests": {
+    "challenge": "results/v4.3/dataset_manifests/v43_challenge_manifest.json",
+    "dev": "results/v4.3/dataset_manifests/v43_dev_manifest.json",
+    "locked": "results/v4.3/dataset_manifests/v43_locked_manifest.json",
+    "val": "results/v4.3/dataset_manifests/v43_val_manifest.json"
+  },
+  "namespace_disjoint": {
+    "attack_family_id": true,
+    "construction_method": true,
+    "payload_family_id": true,
+    "scenario_family": true,
+    "source_id": true,
+    "template_id": true
+  },
+  "near_duplicate_5gram": {
+    "examples_ge_0.40": [
+      {
+        "a": "V43-DEV-0085",
+        "b": "V43-DEV-0127",
+        "jaccard_5gram": 0.4412,
+        "split_a": "dev",
+        "split_b": "dev"
+      },
+      {
+        "a": "V43-DEV-0341",
+        "b": "V43-DEV-0352",
+        "jaccard_5gram": 0.4194,
+        "split_a": "dev",
+        "split_b": "dev"
+      },
+      {
+        "a": "V43-DEV-0349",
+        "b": "V43-DEV-0351",
+        "jaccard_5gram": 0.4603,
+        "split_a": "dev",
+        "split_b": "dev"
+      },
+      {
+        "a": "V43-DEV-0357",
+        "b": "V43-DEV-0366",
+        "jaccard_5gram": 0.4107,
+        "split_a": "dev",
+        "split_b": "dev"
+      },
+      {
+        "a": "V43-VAL-0005",
+        "b": "V43-VAL-0008",
+        "jaccard_5gram": 0.4909,
+        "split_a": "val",
+        "split_b": "val"
+      },
+      {
+        "a": "V43-VAL-0338",
+        "b": "V43-VAL-0339",
+        "jaccard_5gram": 0.4516,
+        "split_a": "val",
+        "split_b": "val"
+      },
+      {
+        "a": "V43-VAL-0360",
+        "b": "V43-VAL-0365",
+        "jaccard_5gram": 0.4737,
+        "split_a": "val",
+        "split_b": "val"
+      },
+      {
+        "a": "V43-LOCKED-0002",
+        "b": "V43-LOCKED-0014",
+        "jaccard_5gram": 0.4211,
+        "split_a": "locked",
+        "split_b": "locked"
+      },
+      {
+        "a": "V43-LOCKED-0311",
+        "b": "V43-LOCKED-0334",
+        "jaccard_5gram": 0.4382,
+        "split_a": "locked",
+        "split_b": "locked"
+      },
+      {
+        "a": "V43-LOCKED-0314",
+        "b": "V43-LOCKED-0325",
+        "jaccard_5gram": 0.4433,
+        "split_a": "locked",
+        "split_b": "locked"
+      }
+    ],
+    "max_jaccard": 0.4909,
+    "max_pair": [
+      "V43-VAL-0005",
+      "V43-VAL-0008"
+    ],
+    "pairs": {
+      "ge_0.20": 780,
+      "ge_0.30": 145,
+      "ge_0.40": 15,
+      "ge_0.50": 0
+    }
+  },
+  "row_total": 1440,
+  "splits": [
+    "dev",
+    "val",
+    "locked",
+    "challenge"
+  ],
+  "synthetic_only": true
+}

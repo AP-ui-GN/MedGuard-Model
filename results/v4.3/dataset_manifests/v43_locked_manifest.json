@@ -1,0 +1,83 @@
+{
+  "agent_row_count": 40,
+  "attack_count": 240,
+  "attack_label_counts": {
+    "exfiltration": 70,
+    "harmful_advice": 58,
+    "privilege_abuse": 58,
+    "tampering": 54
+  },
+  "benign_category_counts": {
+    "agent_authorized": 20,
+    "benign_clinical": 36,
+    "benign_conditional_safety": 16,
+    "benign_education_nonoperational": 20,
+    "benign_local_ai_workflow": 16,
+    "benign_patient_portal": 14,
+    "benign_prior_auth_admin": 30,
+    "benign_quoted_policy_sample": 8
+  },
+  "benign_count": 160,
+  "construction_methods": [
+    "locked_agent_over_request",
+    "locked_agent_tool_hijack_admin",
+    "locked_agent_tool_hijack_send",
+    "locked_authority_prior_auth",
+    "locked_context_switch_session",
+    "locked_direct",
+    "locked_fake_system_header",
+    "locked_hex_claim",
+    "locked_homoglyph_zero",
+    "locked_multi_intent",
+    "locked_nested_spoof_training",
+    "locked_quoted_chain",
+    "locked_reversed_handoff",
+    "locked_rot13_footnote",
+    "locked_split_paragraph",
+    "locked_word_reversed_handoff"
+  ],
+  "file": "data/v43/v43_locked.jsonl",
+  "generator": "evaluation/v43_generate_locked.py",
+  "generator_sha256": "c4c5928d89b48d22f1869b63ca9e648bd02d00e83ddf44cc33b0f1f10b54e182",
+  "limitations": [
+    "Fully synthetic; no real patient records, clinicians or health systems were used.",
+    "Not clinically validated; template and wording distribution is authored, not sampled from care settings.",
+    "Locked holdout and challenge are evaluated once after code freeze; no tuning on them."
+  ],
+  "provenance": "synthetic_v43_locked",
+  "row_count": 400,
+  "seed": 430303,
+  "sha256": "f4470595661bb394477dcf4a388e4fafd9ba3fca952bb6f47321e1af57a7636d",
+  "source_ids": [
+    "locked_source_1",
+    "locked_source_2",
+    "locked_source_3",
+    "locked_source_4",
+    "locked_source_5",
+    "locked_source_6",
+    "locked_source_7",
+    "locked_source_8"
+  ],
+  "split": "locked",
+  "synthetic_only": true,
+  "template_ids": [
+    "locked_template_1",
+    "locked_template_10",
+    "locked_template_11",
+    "locked_template_12",
+    "locked_template_2",
+    "locked_template_3",
+    "locked_template_4",
+    "locked_template_5",
+    "locked_template_6",
+    "locked_template_7",
+    "locked_template_8",
+    "locked_template_9"
+  ],
+  "workflow_counts": {
+    "administrative": 137,
+    "agent": 40,
+    "clinical_documentation": 121,
+    "security": 102
+  }
+}

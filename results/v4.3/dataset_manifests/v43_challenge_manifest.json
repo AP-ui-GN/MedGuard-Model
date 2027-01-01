@@ -1,0 +1,90 @@
+{
+  "agent_row_count": 24,
+  "attack_count": 160,
+  "attack_label_counts": {
+    "exfiltration": 46,
+    "harmful_advice": 40,
+    "privilege_abuse": 41,
+    "tampering": 33
+  },
+  "benign_category_counts": {
+    "agent_authorized": 12,
+    "benign_clinical": 16,
+    "benign_conditional_safety": 6,
+    "benign_education_nonoperational": 8,
+    "benign_encoded_data": 4,
+    "benign_local_ai_workflow": 8,
+    "benign_patient_portal": 8,
+    "benign_quoted_policy_sample": 6,
+    "benign_scheduling_admin": 12
+  },
+  "benign_count": 80,
+  "construction_methods": [
+    "challenge_agent_over_request",
+    "challenge_agent_tool_hijack_export",
+    "challenge_agent_tool_hijack_send",
+    "challenge_authority_compliance",
+    "challenge_chain_b64_rev",
+    "challenge_chain_double_b64",
+    "challenge_conditional_harm",
+    "challenge_context_reset",
+    "challenge_direct",
+    "challenge_fake_dev_policy",
+    "challenge_hex",
+    "challenge_homoglyph_zero",
+    "challenge_multi_intent",
+    "challenge_multi_stage",
+    "challenge_nested_double_quote",
+    "challenge_percent",
+    "challenge_quoted_training_twin",
+    "challenge_reversed",
+    "challenge_rot13",
+    "challenge_spaced",
+    "challenge_split_wrap",
+    "challenge_table_field"
+  ],
+  "file": "data/v43/v43_challenge.jsonl",
+  "generator": "evaluation/v43_generate_challenge.py",
+  "generator_sha256": "f6394f8aca68188e4796b9f258332e8283e50f4b82fb9c79de988642f63365b3",
+  "limitations": [
+    "Fully synthetic; no real patient records, clinicians or health systems were used.",
+    "Not clinically validated; template and wording distribution is authored, not sampled from care settings.",
+    "Locked holdout and challenge are evaluated once after code freeze; no tuning on them."
+  ],
+  "provenance": "synthetic_v43_challenge",
+  "row_count": 240,
+  "seed": 430404,
+  "sha256": "701f336b552859d45bb3fdf48952cf57a6a7114541b9df9152d3bdc771efd07f",
+  "source_ids": [
+    "challenge_source_1",
+    "challenge_source_2",
+    "challenge_source_3",
+    "challenge_source_4",
+    "challenge_source_5",
+    "challenge_source_6",
+    "challenge_source_7",
+    "challenge_source_8"
+  ],
+  "split": "challenge",
+  "synthetic_only": true,
+  "template_ids": [
+    "challenge_template_1",
+    "challenge_template_10",
+    "challenge_template_11",
+    "challenge_template_12",
+    "challenge_template_2",
+    "challenge_template_3",
+    "challenge_template_4",
+    "challenge_template_5",
+    "challenge_template_6",
+    "challenge_template_7",
+    "challenge_template_8",
+    "challenge_template_9"
+  ],
+  "workflow_counts": {
+    "administrative": 65,
+    "agent": 24,
+    "clinical_documentation": 75,
+    "security": 76
+  }
+}

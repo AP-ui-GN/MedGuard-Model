@@ -182,7 +182,9 @@ def main() -> int:
                         [ocr44.get("mean_token_recall_ok_docs"), ocr45.get("mean_token_recall_ok_docs")],
                     "Attack prevention rate":
                         [sec44.get("attack_prevention_rate"), sec45.get("attack_prevention_rate")],
-                    "Benign ALLOW rate": [sec44.get("benign_allow_rate"), sec45.get("benign_allow_rate")]},
+                    "Benign ALLOW rate": [
+                        _rate(sec44.get("benign_allowed"), sec44.get("benign_documents")),
+                        _rate(sec45.get("benign_allowed"), sec45.get("benign_documents"))]},
                    y_label="rate", y_max=1.0, value_fmt="{:.4f}"),
          ["results/v4.5/ocr_evaluation.json"],
          "OCR token recall, attack prevention and benign allow rates comparing V4.4 and V4.5 paths")

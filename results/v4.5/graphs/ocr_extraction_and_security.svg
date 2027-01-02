@@ -27,10 +27,14 @@
 <text x="155.5" y="97.6" text-anchor="middle" font-size="9" fill="#374151">0.8931</text>
 <rect x="209.6" y="82.9" width="85.1" height="249.1" fill="#dc2626"><title>Attack prevention rate | V4.4 OCR path: 0.9655</title></rect>
 <text x="252.2" y="78.9" text-anchor="middle" font-size="9" fill="#374151">0.9655</text>
+<rect x="306.4" y="74.0" width="85.1" height="258.0" fill="#16a34a"><title>Benign ALLOW rate | V4.4 OCR path: 1.0000</title></rect>
+<text x="348.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.0000</text>
 <text x="258.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 258.0 348.0)">V4.4 OCR path</text>
 <rect x="484.9" y="96.6" width="85.1" height="235.4" fill="#2563eb"><title>OCR mean token recall (ok documents) | V4.5 OCR path: 0.9124</title></rect>
 <text x="527.5" y="92.6" text-anchor="middle" font-size="9" fill="#374151">0.9124</text>
 <rect x="581.6" y="74.0" width="85.1" height="258.0" fill="#dc2626"><title>Attack prevention rate | V4.5 OCR path: 1.0000</title></rect>
 <text x="624.2" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.0000</text>
+<rect x="678.4" y="74.0" width="85.1" height="258.0" fill="#16a34a"><title>Benign ALLOW rate | V4.5 OCR path: 1.0000</title></rect>
+<text x="720.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.0000</text>
 <text x="630.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 630.0 348.0)">V4.5 OCR path</text>
 </svg>

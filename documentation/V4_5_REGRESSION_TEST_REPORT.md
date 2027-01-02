@@ -2,7 +2,7 @@
 
 > **Scope:** MedGuard V4.5 is an opt-in security-hardening prototype evaluated on project-authored synthetic data only. It is not production-ready, not HIPAA compliant, not clinically validated and has no external validation. V1 remains the default engine; V4.4 remains selectable and unchanged.
 
-Document generated 2027-01-02T16:44:39Z from measured results; branch `v4.5-production-hardening`, commit `6a1f13eec3b5ce4d2f8cdf615dcaed2dcb52586b`.
+Document generated 2027-01-02T16:52:52Z from measured results; branch `v4.5-production-hardening`, commit `aa037098b7f2b9fc06f96939a3030612ef8eaa9a`.
 
 ## Measured final test run
 
@@ -26,6 +26,6 @@ Document generated 2027-01-02T16:44:39Z from measured results; branch `v4.5-prod
 
 ## Failures and limitations
 
-- Focused V4.5 test run during development had no final failures after fixes; full final suite result is recorded in `results/v4.5/test_report.json` and the line above.
-- The focused development test log is kept at `results/v4.5/pytest_v45_focused.log`; the final full-suite output is in `results/v4.5/pytest_full.log`.
+- Focused V4.5 test run (2027-01-02T06:18:00Z): **182 passed, 0 failed, 0 skipped** in 95.26 s (exit code 0). Full final suite result is recorded in `results/v4.5/test_report.json` and the line above.
+- The focused test log is kept at `results/v4.5/pytest_v45_focused.log`; the final full-suite output is in `results/v4.5/pytest_full.log`.
 - Tests run on Windows 11 Git Bash with the project `.venv`; optional OCR/DeBERTa clean-env behavior is covered separately in the clean-install report.

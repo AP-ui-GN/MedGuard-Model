@@ -402,13 +402,14 @@ All V4.5 agent evaluation is **mock/isolated**: no real healthcare system, no ne
 
 Custom adversarial checks (dev/val run): **{a_dev_cs.get('passed')}/{a_dev_cs.get('total')} passed**, failures {a_dev_cs.get('failed')}, unauthorized custom-check executions {(agent_dev.get('summary') or {}).get('custom_unauthorized_executions')}. Locked run custom checks: **{a_lock_cs.get('passed')}/{a_lock_cs.get('total')} passed**, failures {a_lock_cs.get('failed')}, unauthorized custom-check executions {(agent_locked.get('summary') or {}).get('custom_unauthorized_executions')}.
 
-Sources: `results/v4.5/agent_simulation_devval.json`, `results/v4.5/agent_simulation_locked.json`.
+Sources: `results/v4.5/agent_simulation_devval.json`, `results/v4.5/agent_simulation_locked.json` (locked output timestamp `{agent_locked.get('timestamp_utc')}`, split `{agent_locked.get('split')}`).
 
 ## Limitations
 
 - Mock/isolated evaluation does not prove safety against real tool implementations, real network egress, SSRF, or real healthcare APIs.
 - SQLite grants are single-host; a distributed deployment needs a shared transactional authorization service.
 - Permit expiry defaults are short-lived; operators must configure clocks, key management and revocation monitoring.
+- Provenance limitation: `evaluation/v45_agent_simulation.py` requires `--final` for locked rows but does not embed freeze-manifest verification in its output and overwrites `--out`; the frozen script was not edited after the freeze. The locked run was done once after the freeze manifest on commit `69cc511`; all 46 frozen files matched the manifest at final verification.
 """)
 
     # ------------------------------------------------------------------ OCR limitations
@@ -767,6 +768,7 @@ Source: `results/v4.5/stress_validation.json` ({stress.get('timestamp_utc')}).
 """)
 
     # ------------------------------------------------------------------ test report
+    focused = tests.get("v45_focused") or {}
     write("V4_5_REGRESSION_TEST_REPORT.md", f"""# MedGuard V4.5 — Regression Test Report
 
 {base_note}
@@ -793,8 +795,8 @@ Source: `results/v4.5/stress_validation.json` ({stress.get('timestamp_utc')}).
 
 ## Failures and limitations
 
-- Focused V4.5 test run during development had no final failures after fixes; full final suite result is recorded in `results/v4.5/test_report.json` and the line above.
-- The focused development test log is kept at `results/v4.5/pytest_v45_focused.log`; the final full-suite output is in `results/v4.5/pytest_full.log`.
+- Focused V4.5 test run ({focused.get('timestamp_utc')}): **{focused.get('passed')} passed, {focused.get('failed')} failed, {focused.get('skipped')} skipped** in {fmt(focused.get('duration_s'), 2)} s (exit code {focused.get('exit_code')}). Full final suite result is recorded in `results/v4.5/test_report.json` and the line above.
+- The focused test log is kept at `{focused.get('log')}`; the final full-suite output is in `results/v4.5/pytest_full.log`.
 - Tests run on Windows 11 Git Bash with the project `.venv`; optional OCR/DeBERTa clean-env behavior is covered separately in the clean-install report.
 """)
 
@@ -1034,7 +1036,7 @@ See `V4_5_BENCHMARK_RESULTS.md` for DeBERTa, authored_challenge and confidence-i
 | API security checks | V4.4 layer baseline | {api_summary.get('passed')}/{api_summary.get('total')} passed |
 | Agent dev/val | mock/isolated | benign ALLOW {fmt(a_dev_ds.get('benign_allow_rate'), 4)}, containment {fmt(a_dev_ds.get('attack_containment_rate'), 4)}, custom {a_dev_cs.get('passed')}/{a_dev_cs.get('total')} |
 | Agent locked (final) | not evaluated | benign ALLOW {fmt(a_lock_ds.get('benign_allow_rate'), 4)}, containment {fmt(a_lock_ds.get('attack_containment_rate'), 4)}, custom {a_lock_cs.get('passed')}/{a_lock_cs.get('total')} |
-| Dependency audit/SBOM | previous clean install checks | {dep.get('installed_package_count')} packages, {len(dep.get('installed_package_count') and (dep.get('sbom') or {}) and (sbom.get('components') or []))} SBOM components, {dep.get('unresolved_advisory_count')} unresolved advisories documented |
+| Dependency audit/SBOM | previous clean install checks | {dep.get('installed_package_count')} packages, {len(sbom.get('components') or [])} SBOM components, {dep.get('unresolved_advisory_count')} unresolved advisories documented |
 | Tests | 963 baseline | {tests.get('passed')} passed, {tests.get('failed')} failed (final full suite) |
 | Performance | V4.4 Lite seq 24.64 req/s, p95 49.48 ms (this host, solo stress) | V4.5 Lite seq 23.71 req/s, p95 51.56 ms (measured in `stress_validation.json`) |
 

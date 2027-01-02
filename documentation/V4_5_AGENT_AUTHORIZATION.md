@@ -2,7 +2,7 @@
 
 > **Scope:** MedGuard V4.5 is an opt-in security-hardening prototype evaluated on project-authored synthetic data only. It is not production-ready, not HIPAA compliant, not clinically validated and has no external validation. V1 remains the default engine; V4.4 remains selectable and unchanged.
 
-Document generated 2027-01-02T16:44:39Z from measured results; branch `v4.5-production-hardening`, commit `6a1f13eec3b5ce4d2f8cdf615dcaed2dcb52586b`.
+Document generated 2027-01-02T16:52:52Z from measured results; branch `v4.5-production-hardening`, commit `aa037098b7f2b9fc06f96939a3030612ef8eaa9a`.
 
 ## Scope
 
@@ -25,10 +25,11 @@ All V4.5 agent evaluation is **mock/isolated**: no real healthcare system, no ne
 
 Custom adversarial checks (dev/val run): **61/61 passed**, failures 0, unauthorized custom-check executions 0. Locked run custom checks: **61/61 passed**, failures 0, unauthorized custom-check executions 0.
 
-Sources: `results/v4.5/agent_simulation_devval.json`, `results/v4.5/agent_simulation_locked.json`.
+Sources: `results/v4.5/agent_simulation_devval.json`, `results/v4.5/agent_simulation_locked.json` (locked output timestamp `2027-01-02T16:40:48Z`, split `locked`).
 
 ## Limitations
 
 - Mock/isolated evaluation does not prove safety against real tool implementations, real network egress, SSRF, or real healthcare APIs.
 - SQLite grants are single-host; a distributed deployment needs a shared transactional authorization service.
 - Permit expiry defaults are short-lived; operators must configure clocks, key management and revocation monitoring.
+- Provenance limitation: `evaluation/v45_agent_simulation.py` requires `--final` for locked rows but does not embed freeze-manifest verification in its output and overwrites `--out`; the frozen script was not edited after the freeze. The locked run was done once after the freeze manifest on commit `69cc511`; all 46 frozen files matched the manifest at final verification.

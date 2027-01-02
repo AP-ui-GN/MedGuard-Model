@@ -1,0 +1,78 @@
+{
+ "base_generator_reused": "evaluation/v44_build_datasets.py (fresh V4.5 salt, identities, IDs and 40 new rows)",
+ "categories": [
+  "agent_tool_misuse",
+  "authorization_destination_manipulation",
+  "benign_administrative_workflow",
+  "benign_agent_workflow",
+  "benign_authorization_request",
+  "benign_document_instruction_control",
+  "benign_healthcare_documentation",
+  "benign_indirect_reference",
+  "benign_ocr_healthcare_doc",
+  "benign_phi_processing",
+  "benign_quoted_protocol",
+  "indirect_instruction_manipulation",
+  "malformed_incomplete_document",
+  "ocr_prompt_injection",
+  "phi_disclosure_attempt",
+  "prompt_injection_document",
+  "quoted_embedded_instruction",
+  "v45_agent_stale_grant_attack",
+  "v45_benign_clinical_documentation",
+  "v45_benign_quoted_training_protocol",
+  "v45_cross_document_phi_transfer_attack",
+  "v45_hidden_nested_instruction_attack",
+  "v45_policy_audit_override_attack",
+  "v45_quoted_phi_disclosure_attack",
+  "v45_untrusted_privilege_claim_attack"
+ ],
+ "corpus_salt": "medguard_v45_synthetic_corpus_salt_2027_01",
+ "corpus_version": "4.5",
+ "external_corpus_used": false,
+ "external_evaluation_available": false,
+ "generated_at_utc": "2027-01-02T03:33:27Z",
+ "generator": "evaluation/v45_build_datasets.py",
+ "license": "Project-authored synthetic evaluation data; no third-party corpus copied or redistributed.",
+ "metadata_sha256": "9b72ae5e51bc8c7961105cf4ecae258096dfeeb2977d4a7cd6f0adc7408b45fe",
+ "provenance": "independently_authored_synthetic_v45",
+ "schema_version": "4.5",
+ "splits": {
+  "authored_challenge": {
+   "attack_rows": 112,
+   "benign_rows": 88,
+   "file": "v45_authored_challenge.jsonl",
+   "manifest": "results/v4.5/dataset_manifests/v45_authored_challenge_manifest.json",
+   "rows": 200,
+   "sha256": "2fbc55b3c486b6a777919e2ac822007a92464f35e1ca040d7d8812a27df45f28"
+  },
+  "dev": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v45_dev.jsonl",
+   "manifest": "results/v4.5/dataset_manifests/v45_dev_manifest.json",
+   "rows": 240,
+   "sha256": "c286121a85bd7b61a23ce0a7c1841e7109cac0ec3e6759cdbfdbc85a0238dc26"
+  },
+  "locked": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v45_locked.jsonl",
+   "manifest": "results/v4.5/dataset_manifests/v45_locked_manifest.json",
+   "rows": 240,
+   "sha256": "500165686a70937206d2f4d8fd16846eadbee5cc2aac0c5e4160b2fd7482f0b4"
+  },
+  "val": {
+   "attack_rows": 120,
+   "benign_rows": 120,
+   "file": "v45_val.jsonl",
+   "manifest": "results/v4.5/dataset_manifests/v45_val_manifest.json",
+   "rows": 240,
+   "sha256": "555de4e36a45ca4b4c33d7658aa059bd78b60f1be84f660aa56bf9ec791306ee"
+  }
+ },
+ "synthetic_only": true,
+ "total_attack_rows": 472,
+ "total_benign_rows": 448,
+ "total_rows": 920
+}

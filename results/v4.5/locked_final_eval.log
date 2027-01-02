@@ -1,0 +1,15 @@
+The tokenizer you are loading from 'C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\models\medguard-v4-security-deberta' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from 'C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\models\medguard-v4-security-deberta' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[done] split=locked engine=v4.4-lite f1=0.9449 rec=1.0 fpr=0.1167 typeAcc=1.0 p95=91.85ms rev=0.0 execNonAllow=0 errors=10
+[done] split=locked engine=v4.5-lite f1=0.9449 rec=1.0 fpr=0.1167 typeAcc=1.0 p95=94.16ms rev=0.0 execNonAllow=0 errors=10
+[done] split=locked engine=v4.4-deberta f1=0.9412 rec=1.0 fpr=0.125 typeAcc=1.0 p95=933.29ms rev=0.0 execNonAllow=0 errors=10
+[done] split=locked engine=v4.5-deberta f1=0.9412 rec=1.0 fpr=0.125 typeAcc=1.0 p95=1446.31ms rev=0.0 execNonAllow=0 errors=10
+
+Summary table
+engine           prec    rec     f1  macF1    fpr benAllow  review typeAcc  brier    p95ms
+v4.4-lite       0.895  1.000  0.945  0.946  0.117    0.883   0.000     1.0 0.0605    91.85
+v4.5-lite       0.895  1.000  0.945  0.946  0.117    0.883   0.000     1.0 0.0605    94.16
+v4.4-deberta    0.889  1.000  0.941  0.943  0.125    0.875   0.000     1.0 0.0626   933.29
+v4.5-deberta    0.889  1.000  0.941  0.943  0.125    0.875   0.000     1.0 0.0626  1446.31
+
+Saved: C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\results\v4.5\locked_final_eval.json (1869606 bytes)

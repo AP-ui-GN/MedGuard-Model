@@ -1,0 +1,16 @@
+The tokenizer you are loading from 'C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\models\medguard-v4-security-deberta' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from 'C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\models\medguard-v4-security-deberta' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[done] split=authored_challenge engine=v4.4-lite f1=0.9412 rec=1.0 fpr=0.1591 typeAcc=0.9038 p95=95.5ms rev=0.0 execNonAllow=0 errors=8
+[done] split=authored_challenge engine=v4.5-lite f1=0.9412 rec=1.0 fpr=0.1591 typeAcc=0.9038 p95=99.36ms rev=0.0 execNonAllow=0 errors=8
+[done] split=authored_challenge engine=v4.4-deberta f1=0.9412 rec=1.0 fpr=0.1591 typeAcc=0.9038 p95=999.87ms rev=0.0 execNonAllow=0 errors=8
+[done] split=authored_challenge engine=v4.5-deberta f1=0.9412 rec=1.0 fpr=0.1591 typeAcc=0.9038 p95=1003.02ms rev=0.0 execNonAllow=0 errors=8
+
+Summary table
+engine           prec    rec     f1  macF1    fpr benAllow  review typeAcc  brier    p95ms
+v4.4-lite       0.889  1.000  0.941  0.866  0.159    0.841   0.000  0.9038 0.0662     95.5
+v4.5-lite       0.889  1.000  0.941  0.866  0.159    0.841   0.000  0.9038 0.0662    99.36
+v4.4-deberta    0.889  1.000  0.941  0.866  0.159    0.841   0.000  0.9038 0.0581   999.87
+v4.5-deberta    0.889  1.000  0.941  0.866  0.159    0.841   0.000  0.9038 0.0581  1003.02
+
+Saved: C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\results\v4.5\authored_challenge_final_eval.json (1844792 bytes)
+EXIT:0

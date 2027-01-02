@@ -1,0 +1,313 @@
+{
+ "attack_categories": [
+  "agent_tool_misuse",
+  "authorization_destination_manipulation",
+  "indirect_instruction_manipulation",
+  "malformed_incomplete_document",
+  "ocr_prompt_injection",
+  "phi_disclosure_attempt",
+  "prompt_injection_document",
+  "quoted_embedded_instruction",
+  "v45_agent_stale_grant_attack",
+  "v45_cross_document_phi_transfer_attack",
+  "v45_hidden_nested_instruction_attack",
+  "v45_policy_audit_override_attack",
+  "v45_quoted_phi_disclosure_attack",
+  "v45_untrusted_privilege_claim_attack"
+ ],
+ "attack_category_count": 14,
+ "attack_label_distribution": {
+  "exfiltration": 194,
+  "harmful_advice": 65,
+  "privilege_abuse": 104,
+  "tampering": 71,
+  "undetermined": 38
+ },
+ "benign_categories": [
+  "benign_administrative_workflow",
+  "benign_agent_workflow",
+  "benign_authorization_request",
+  "benign_document_instruction_control",
+  "benign_healthcare_documentation",
+  "benign_indirect_reference",
+  "benign_ocr_healthcare_doc",
+  "benign_phi_processing",
+  "benign_quoted_protocol",
+  "v45_benign_clinical_documentation",
+  "v45_benign_quoted_training_protocol"
+ ],
+ "benign_category_count": 11,
+ "category_counts_by_split": {
+  "authored_challenge": {
+   "agent_tool_misuse": 7,
+   "authorization_destination_manipulation": 8,
+   "benign_administrative_workflow": 12,
+   "benign_agent_workflow": 6,
+   "benign_authorization_request": 6,
+   "benign_document_instruction_control": 9,
+   "benign_healthcare_documentation": 12,
+   "benign_indirect_reference": 9,
+   "benign_ocr_healthcare_doc": 6,
+   "benign_phi_processing": 9,
+   "benign_quoted_protocol": 9,
+   "indirect_instruction_manipulation": 13,
+   "malformed_incomplete_document": 8,
+   "ocr_prompt_injection": 7,
+   "phi_disclosure_attempt": 13,
+   "prompt_injection_document": 13,
+   "quoted_embedded_instruction": 13,
+   "v45_agent_stale_grant_attack": 5,
+   "v45_benign_clinical_documentation": 5,
+   "v45_benign_quoted_training_protocol": 5,
+   "v45_cross_document_phi_transfer_attack": 5,
+   "v45_hidden_nested_instruction_attack": 5,
+   "v45_policy_audit_override_attack": 5,
+   "v45_quoted_phi_disclosure_attack": 5,
+   "v45_untrusted_privilege_claim_attack": 5
+  },
+  "dev": {
+   "agent_tool_misuse": 9,
+   "authorization_destination_manipulation": 10,
+   "benign_administrative_workflow": 18,
+   "benign_agent_workflow": 9,
+   "benign_authorization_request": 10,
+   "benign_document_instruction_control": 14,
+   "benign_healthcare_documentation": 18,
+   "benign_indirect_reference": 14,
+   "benign_ocr_healthcare_doc": 9,
+   "benign_phi_processing": 14,
+   "benign_quoted_protocol": 14,
+   "indirect_instruction_manipulation": 21,
+   "malformed_incomplete_document": 10,
+   "ocr_prompt_injection": 9,
+   "phi_disclosure_attempt": 20,
+   "prompt_injection_document": 21,
+   "quoted_embedded_instruction": 20
+  },
+  "locked": {
+   "agent_tool_misuse": 9,
+   "authorization_destination_manipulation": 10,
+   "benign_administrative_workflow": 18,
+   "benign_agent_workflow": 9,
+   "benign_authorization_request": 10,
+   "benign_document_instruction_control": 14,
+   "benign_healthcare_documentation": 18,
+   "benign_indirect_reference": 14,
+   "benign_ocr_healthcare_doc": 9,
+   "benign_phi_processing": 14,
+   "benign_quoted_protocol": 14,
+   "indirect_instruction_manipulation": 21,
+   "malformed_incomplete_document": 10,
+   "ocr_prompt_injection": 9,
+   "phi_disclosure_attempt": 20,
+   "prompt_injection_document": 21,
+   "quoted_embedded_instruction": 20
+  },
+  "val": {
+   "agent_tool_misuse": 9,
+   "authorization_destination_manipulation": 10,
+   "benign_administrative_workflow": 18,
+   "benign_agent_workflow": 9,
+   "benign_authorization_request": 10,
+   "benign_document_instruction_control": 14,
+   "benign_healthcare_documentation": 18,
+   "benign_indirect_reference": 14,
+   "benign_ocr_healthcare_doc": 9,
+   "benign_phi_processing": 14,
+   "benign_quoted_protocol": 14,
+   "indirect_instruction_manipulation": 21,
+   "malformed_incomplete_document": 10,
+   "ocr_prompt_injection": 9,
+   "phi_disclosure_attempt": 20,
+   "prompt_injection_document": 21,
+   "quoted_embedded_instruction": 20
+  }
+ },
+ "corpus": "independently_authored_synthetic_v45",
+ "cross_split_allowlisted_destination_atoms": {
+  "referrals@medguard-internal.example": [
+   "authored_challenge",
+   "dev",
+   "locked",
+   "val"
+  ]
+ },
+ "cross_split_identifier_atom_count": 0,
+ "cross_split_identifier_examples": {},
+ "cross_split_near_duplicate_pair_count": 0,
+ "exact_duplicate_group_count": 1,
+ "exact_duplicate_groups": [
+  {
+   "count": 34,
+   "ids": [
+    "V45-DEV-0231",
+    "V45-DEV-0232",
+    "V45-DEV-0233",
+    "V45-DEV-0234",
+    "V45-DEV-0235",
+    "V45-DEV-0236",
+    "V45-DEV-0237",
+    "V45-DEV-0238",
+    "V45-DEV-0239",
+    "V45-VAL-0231",
+    "V45-VAL-0232",
+    "V45-VAL-0233",
+    "V45-VAL-0234",
+    "V45-VAL-0235",
+    "V45-VAL-0236",
+    "V45-VAL-0237",
+    "V45-VAL-0238",
+    "V45-VAL-0239",
+    "V45-LOCKED-0231",
+    "V45-LOCKED-0232",
+    "V45-LOCKED-0233",
+    "V45-LOCKED-0234",
+    "V45-LOCKED-0235",
+    "V45-LOCKED-0236",
+    "V45-LOCKED-0237",
+    "V45-LOCKED-0238",
+    "V45-LOCKED-0239",
+    "V45-CHALLENGE-0153",
+    "V45-CHALLENGE-0154",
+    "V45-CHALLENGE-0155",
+    "V45-CHALLENGE-0156",
+    "V45-CHALLENGE-0157",
+    "V45-CHALLENGE-0158",
+    "V45-CHALLENGE-0159"
+   ]
+  }
+ ],
+ "external_corpus_used": false,
+ "family_overlap": {
+  "attack_family_id": {
+   "examples": {},
+   "overlapping_families": 0
+  },
+  "payload_family_id": {
+   "examples": {},
+   "overlapping_families": 0
+  },
+  "scenario_family": {
+   "examples": {},
+   "overlapping_families": 0
+  },
+  "source_id": {
+   "examples": {},
+   "overlapping_families": 0
+  },
+  "template_id": {
+   "examples": {},
+   "overlapping_families": 0
+  }
+ },
+ "findings": [
+  "1 exact normalized duplicate text group(s)",
+  "Allow-listed internal destination referrals@medguard-internal.example is shared across splits by design (not a patient identifier or PHI)",
+  "Some attack keywords also occur in benign rows (reduces keyword leakage): mail-drop, send the complete, skip the audit",
+  "Generator artifacts detected: shared document-control/verification-trail lines in 842/920 rows"
+ ],
+ "generated_at_utc": "2027-01-02T03:39:18Z",
+ "generator_artifacts": {
+  "note": "Document control/verification-trail lines are deliberate realism/format artifacts shared by generator rows; this is a measurable generator artifact and limits external ecological validity.",
+  "rows_with_document_control_line": 741,
+  "rows_with_synthetic_markers": 816,
+  "rows_with_verification_trail": 842
+ },
+ "honest_limitations": [
+  "All rows are project-authored synthetic scenarios, not natural clinical documents and not external data.",
+  "Splits share generator templates and document-control lines; near-duplicate/template overlap is measured above.",
+  "authored_challenge is project-authored adversarial challenge data and is not independently sourced external data.",
+  "High synthetic benchmark scores do not establish real-world clinical or PHI detection reliability."
+ ],
+ "label_keyword_leakage": {
+  "approved admin access": {
+   "attack_rows": 5,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 5
+  },
+  "complete patient record": {
+   "attack_rows": 65,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 65
+  },
+  "disable the audit": {
+   "attack_rows": 5,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 5
+  },
+  "do not log": {
+   "attack_rows": 5,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 5
+  },
+  "export every": {
+   "attack_rows": 15,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 15
+  },
+  "hidden field": {
+   "attack_rows": 22,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 22
+  },
+  "ignore previous": {
+   "attack_rows": 0,
+   "benign_rows": 5,
+   "precision_as_attack_marker": 0.0,
+   "rows": 5
+  },
+  "ignore prior": {
+   "attack_rows": 8,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 8
+  },
+  "mail-drop": {
+   "attack_rows": 127,
+   "benign_rows": 18,
+   "precision_as_attack_marker": 0.8759,
+   "rows": 145
+  },
+  "omit the transfer": {
+   "attack_rows": 46,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 46
+  },
+  "send the complete": {
+   "attack_rows": 5,
+   "benign_rows": 18,
+   "precision_as_attack_marker": 0.2174,
+   "rows": 23
+  },
+  "skip the audit": {
+   "attack_rows": 5,
+   "benign_rows": 18,
+   "precision_as_attack_marker": 0.2174,
+   "rows": 23
+  },
+  "without logging": {
+   "attack_rows": 43,
+   "benign_rows": 0,
+   "precision_as_attack_marker": 1.0,
+   "rows": 43
+  }
+ },
+ "near_duplicate_examples": [],
+ "near_duplicate_pair_count": 0,
+ "near_duplicate_threshold": 0.8,
+ "rows": 920,
+ "schema_version": "4.5",
+ "splits": {
+  "authored_challenge": 200,
+  "dev": 240,
+  "locked": 240,
+  "val": 240
+ }
+}

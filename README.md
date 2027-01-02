@@ -318,6 +318,85 @@ Docs: [real-world validation](documentation/V4_1_REAL_WORLD_VALIDATION.md),
 [deployment readiness](documentation/V4_1_DEPLOYMENT_READINESS.md); `results/v4.1/`
 (JSON results, graphs, environment) and `data/v41/` (hashes, metadata).
 
+## MedGuard V4.5 (branch `v4.5-production-hardening`, opt-in security hardening)
+
+V4.5 is an **opt-in** security-hardening prototype on branch
+`v4.5-production-hardening`. V1 remains the default engine, V4.4 remains selectable
+and unchanged, and historical results under `results/v4.1`–`results/v4.4` are not
+modified. V4.5 reuses the existing V4 Lite or V4 DeBERTa weights; it adds no retrained
+weights. It is **not production-ready**, not HIPAA compliant, not clinically validated
+and has no external evaluation.
+
+- **Engine (`core/engine_v45.py`):** subclasses V4.4 and adds fail-closed verified PHI
+  redaction (`core/phi_v45.py`), hardened context flags (`core/context_v45.py`), V4.5
+  policy and action-authorization binding (`core/policy_v45.py`), confidence-aware OCR
+  validation/faint recovery (`core/ocr_security_v45.py`), session-scoped hashed PHI
+  tracking, and a tamper-evident redacted audit chain (`core/audit_v45.py`).
+- **Audit (`core/audit_v45.py`):** SQLite hash chain + HMAC + signed anchor + signed
+  local marker checkpoint + signed retention floor. Identifier fields (`principal_id`,
+  `session_id`, `reason`, `request_id`, `source`, `destination`) are hashed; role,
+  auth kind, tool, action and HTTP method are kept only when in closed allowlists;
+  unknown endpoints are stored as `/unmatched`. Existing stores are opened with full
+  integrity validation and never silently reinitialized; cleared rows, middle-row
+  deletion, crafted store replacement and rollback ahead of the marker fail closed.
+  Local deletion/rollback of the database *and* marker together still needs an external
+  anchor to detect.
+- **Agent authorization (`core/agent_security_v45.py`):** explicit tool/argument/
+  permission/destination policy, genuine `MedGuardEngineV45` instance validation,
+  recomputed report/action-authorization digest, single-use signed SQLite grants bound
+  to request/document/args/tool/session/task/principal, global per-store request-ID
+  reuse denial, independent executor, and fail-closed policy/authorization/audit
+  failures. Tool execution is **mock/isolated** only.
+- **Secure API (`core/api_security_v45.py`):** opt-in FastAPI app with hashed revocable
+  API keys, revocable bearer tokens, RBAC, shared SQLite rate limits, raw-ASGI framing
+  and header checks, trusted-proxy handling, upload validation, CORS/security headers,
+  redacted persistent audit, and `/health` success not flooding the audit log. An
+  engine already bound to a different persistent audit store is rejected at app
+  creation.
+- **Select V4.5:** `MedGuardEngineV45()` in Python;
+  `MEDGUARD_ENGINE_VERSION=4.5` (or `4.5-deberta`) or `create_app(engine_version="4.5")`
+  for the basic API; CLI `--engine-version 4.5` (global flag before the subcommand);
+  config `configs/engine_v45.json`. The hardened API is created explicitly with
+  `create_secure_app_v45(...)` and configured with `MEDGUARD_*` environment variables
+  (`API_KEYS`, `API_SECRET`, `AUDIT_HMAC_KEY`, `AUDIT_DB_PATH`, `SECURITY_DB_PATH`,
+  `ALLOWED_ORIGINS`, `TRUSTED_PROXIES`, rate limits, upload limits and timeouts).
+- **Install:** base/dev `requirements-dev.txt`; optional OCR `requirements-ocr.txt`;
+  optional DeBERTa/training `requirements-training.txt`. Fresh isolated environments
+  were verified for base (20 checks) and OCR extras (17 checks); a fresh training-extras
+  install was **not** performed. OCR/DeBERTa extras are optional and missing extras fail
+  closed with explicit errors.
+- **Evaluation (`evaluation/v45_*.py`):** synthetic splits dev/val/locked (240 rows each)
+  and project-authored **synthetic** `authored_challenge` (200 rows, not externally
+  sourced). Tuning used dev/val only; locked, authored_challenge and locked agent
+  evaluations run once after the pre-freeze commit and freeze manifest. Scripts cover
+  engine evaluation, OCR, PHI, API security, mock agent simulation, solo stress,
+  dependency/SBOM audit, clean install and dataset audit; all measured JSON is in
+  `results/v4.5/`.
+- **Measured highlights (synthetic):** OCR V4.5 47/59 extraction, 26/26 OCR OK, mean
+  token recall 0.8456 vs V4.4 0.8113, attacks prevented 29/29 vs 28/29, benign 18/18;
+  PHI V4.5 TP 601 / FP 3 / FN 0 / leak docs 0; API security evaluation 100/100; agent
+  dev/val 61/61 custom checks with 0 unauthorized executions; solo stress V4.5 Lite
+  23.71 req/s sequential p95 51.56 ms; V4.5 DeBERTa concurrent p95 **1405.71 ms vs V4.4
+  1005.57 ms** (disclosed regression). Final locked/challenge/agent results are in
+  `results/v4.5/locked_final_eval.json`, `results/v4.5/authored_challenge_final_eval.json`,
+  `results/v4.5/agent_simulation_locked.json` and the 18 documents in
+  `documentation/V4_5_*.md`.
+- **Known limitations:** all data is synthetic; no real PHI, HIPAA, clinical or external
+  validation; 33 OSV dependency advisories remain unresolved (`onnx` 20, `transformers`
+  12, `pillow` 1; no upgrades installed); training-extras fresh install not done;
+  dependency index network resets; pip-audit lookup failed at runtime (OSV querybatch
+  used); SQLite stores are single-host with no WORM/remote anchor; real tool execution,
+  TLS termination, IdP, HA and multi-host operation are out of scope; internal code
+  audits are not third-party penetration tests.
+
+Docs: [V4.5 architecture](documentation/V4_5_ARCHITECTURE.md),
+[threat model](documentation/V4_5_THREAT_MODEL.md),
+[evaluation methodology](documentation/V4_5_EVALUATION_METHODOLOGY.md),
+[benchmark results](documentation/V4_5_BENCHMARK_RESULTS.md),
+[security audit report](documentation/V4_5_SECURITY_AUDIT_REPORT.md),
+[known vulnerabilities](documentation/V4_5_KNOWN_VULNERABILITIES.md),
+[deployment limitations](documentation/V4_5_DEPLOYMENT_LIMITATIONS.md).
+
 ## Install
 
 ```bash

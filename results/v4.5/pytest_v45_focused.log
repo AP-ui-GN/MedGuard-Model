@@ -1,0 +1,10 @@
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+......................................                                   [100%]
+============================== warnings summary ===============================
+tests/unit/test_v45_ocr.py::test_v45_corrupt_empty_and_unsupported_fail_closed[broken.pdf-%PDF-1.4 broken-expected_codes2]
+  C:\Users\abhik\OneDrive\Documents\MEDGAURD\medguard\.venv\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+182 passed, 1 warning in 95.26s (0:01:35)

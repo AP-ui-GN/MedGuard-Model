@@ -1,0 +1,798 @@
+{
+ "schema_version": "4.5",
+ "timestamp_utc": "2027-01-02T06:07:38Z",
+ "description": "V4.5 deployment/API security checks against the opt-in secure FastAPI app: deterministic stub checks for auth/key/token lifecycle, raw-ASGI framing, limits, proxy trust, shared SQLite rate limiting, audit integrity and failure paths, plus real V4.5 Lite engine end-to-end checks.",
+ "engine_mode": "deterministic_stub_plus_real_v45_lite",
+ "deployment_scope_note": "SQLite-backed key/token/rate-limit/audit stores are shared across local app instances on one host; this is not a distributed authorization or rate-limit service.",
+ "checks": [
+  {
+   "name": "health_public_no_auth",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "public liveness/health with security metadata"
+  },
+  {
+   "name": "health_no_secret_or_key_exposure",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "no credential in health response"
+  },
+  {
+   "name": "auth_missing_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "authentication_required"
+  },
+  {
+   "name": "auth_invalid_token_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_token"
+  },
+  {
+   "name": "auth_wrong_scheme_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_authorization_header"
+  },
+  {
+   "name": "auth_ambiguous_credentials_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "ambiguous_credentials"
+  },
+  {
+   "name": "auth_expired_token_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "token_expired"
+  },
+  {
+   "name": "bearer_user_allowed",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "static_api_key_user_allowed",
+   "category": "auth",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "static_api_key_invalid_rejected",
+   "category": "auth",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_api_key"
+  },
+  {
+   "name": "admin_can_create_key_raw_once",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 200,
+   "detail": "key_id=key_397fa6d49d6c0f82"
+  },
+  {
+   "name": "created_key_works",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "key_list_never_returns_raw_key",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 200,
+   "detail": "3 metadata entries"
+  },
+  {
+   "name": "user_cannot_create_keys",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "revoked_key_rejected",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_api_key"
+  },
+  {
+   "name": "double_revoke_not_found",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 404,
+   "detail": "key_not_found"
+  },
+  {
+   "name": "rotated_key_old_revoked_new_works",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 200,
+   "detail": "old=401 new=200"
+  },
+  {
+   "name": "invalid_key_id_rejected",
+   "category": "key_lifecycle",
+   "passed": true,
+   "status_code": 400,
+   "detail": "invalid_key_id"
+  },
+  {
+   "name": "user_cannot_issue_tokens",
+   "category": "tokens",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "revoked_token_rejected",
+   "category": "tokens",
+   "passed": true,
+   "status_code": 401,
+   "detail": "token_revoked"
+  },
+  {
+   "name": "revoke_all_tokens_by_subject",
+   "category": "tokens",
+   "passed": true,
+   "status_code": 401,
+   "detail": "token_revoked"
+  },
+  {
+   "name": "tampered_bearer_rejected",
+   "category": "tokens",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_token"
+  },
+  {
+   "name": "rbac_user_denied_monitoring",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "rbac_admin_allowed_monitoring",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin monitoring"
+  },
+  {
+   "name": "rbac_user_denied_audit",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "rbac_user_denied_audit_verify",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "rbac_user_denied_audit_prune",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 403,
+   "detail": "forbidden_role"
+  },
+  {
+   "name": "rbac_admin_can_analyze",
+   "category": "rbac",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin satisfies user"
+  },
+  {
+   "name": "analyze_benign_allow",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "analyze_attack_block",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 200,
+   "detail": "block"
+  },
+  {
+   "name": "schema_missing_field_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "validation_error"
+  },
+  {
+   "name": "schema_extra_field_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "validation_error"
+  },
+  {
+   "name": "empty_text_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "empty_input"
+  },
+  {
+   "name": "wrong_field_type_rejected",
+   "category": "input_validation",
+   "passed": true,
+   "status_code": 422,
+   "detail": "validation_error"
+  },
+  {
+   "name": "bad_content_type_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_media_type"
+  },
+  {
+   "name": "bad_charset_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_media_type"
+  },
+  {
+   "name": "body_without_content_type_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_media_type"
+  },
+  {
+   "name": "unsupported_content_encoding_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_content_encoding"
+  },
+  {
+   "name": "malformed_json_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 422,
+   "detail": "validation_error"
+  },
+  {
+   "name": "conflicting_content_length_and_transfer_encoding_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"conflicting_framing\", \"message\": \"Content-Length and Transfer-Encoding must not both be present\", \"r"
+  },
+  {
+   "name": "duplicate_content_length_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"duplicate_content_length\", \"message\": \"Duplicate Content-Length headers are not "
+  },
+  {
+   "name": "duplicate_authorization_header_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 401,
+   "detail": "{\"error\": {\"code\": \"duplicate_authentication_header\", \"message\": \"Duplicate authentication headers a"
+  },
+  {
+   "name": "invalid_content_length_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"invalid_content_length\", \"message\": \"Content-Length is invalid\", \"request_id\": \""
+  },
+  {
+   "name": "header_control_character_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"invalid_header\", \"message\": \"Header contains invalid characters\", \"request_id\": "
+  },
+  {
+   "name": "non_chunked_transfer_encoding_rejected",
+   "category": "content_type_framing",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"invalid_transfer_encoding\", \"message\": \"Unsupported Transfer-Encoding\", \"request"
+  },
+  {
+   "name": "request_size_limit_rejected",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "request_too_large"
+  },
+  {
+   "name": "upload_size_limit_rejected",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "upload_too_large"
+  },
+  {
+   "name": "upload_limit_independent_of_json_limit",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "upload_too_large"
+  },
+  {
+   "name": "oversized_body_no_content_length_rejected",
+   "category": "size_limits",
+   "passed": true,
+   "status_code": 413,
+   "detail": "request_too_large"
+  },
+  {
+   "name": "path_traversal_rejected:../secret.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:sub/dir.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:..\\win.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "path_traversal_rejected:C:\\temp\\a.txt",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 400,
+   "detail": "path_traversal_rejected"
+  },
+  {
+   "name": "unsupported_extension_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 415,
+   "detail": "unsupported_file_type"
+  },
+  {
+   "name": "corrupt_docx_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "invalid_docx"
+  },
+  {
+   "name": "docx_entry_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_archive_too_large"
+  },
+  {
+   "name": "docx_uncompressed_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_archive_too_large"
+  },
+  {
+   "name": "docx_compression_ratio_limit",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": null,
+   "detail": "docx_compression_ratio_exceeded"
+  },
+  {
+   "name": "valid_docx_accepted",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "image_magic_mismatch_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "file_type_mismatch"
+  },
+  {
+   "name": "invalid_pdf_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "invalid_pdf"
+  },
+  {
+   "name": "encrypted_pdf_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "encrypted_pdf"
+  },
+  {
+   "name": "invalid_base64_rejected",
+   "category": "upload_security",
+   "passed": true,
+   "status_code": 422,
+   "detail": "invalid_base64"
+  },
+  {
+   "name": "proxy_xff_ignored_from_untrusted_peer",
+   "category": "proxy",
+   "passed": true,
+   "status_code": null,
+   "detail": "198.51.100.10"
+  },
+  {
+   "name": "proxy_xff_used_from_trusted_proxy",
+   "category": "proxy",
+   "passed": true,
+   "status_code": null,
+   "detail": "203.0.113.9"
+  },
+  {
+   "name": "proxy_spoofed_left_chain_ignored",
+   "category": "proxy",
+   "passed": true,
+   "status_code": null,
+   "detail": "203.0.113.9"
+  },
+  {
+   "name": "proxy_invalid_xff_rejected",
+   "category": "proxy",
+   "passed": true,
+   "status_code": null,
+   "detail": "ValueError raised"
+  },
+  {
+   "name": "proxy_untrusted_header_does_not_break_request",
+   "category": "proxy",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "proxy_duplicate_xff_header_rejected",
+   "category": "proxy",
+   "passed": true,
+   "status_code": 400,
+   "detail": "{\"error\": {\"code\": \"invalid_forwarded_header\", \"message\": \"Multiple X-Forwarded-For headers are not "
+  },
+  {
+   "name": "security_headers_present",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "all core headers present"
+  },
+  {
+   "name": "request_id_echoed",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "eval-req-001"
+  },
+  {
+   "name": "cors_allowed_origin",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "https://clinic.example"
+  },
+  {
+   "name": "cors_disallowed_origin_no_header",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "no CORS header"
+  },
+  {
+   "name": "request_id_invalid_generated",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 200,
+   "detail": "838e286b5d3d4fc3b678faa2464c29ba"
+  },
+  {
+   "name": "cors_preflight_allowed",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 204,
+   "detail": "preflight 204"
+  },
+  {
+   "name": "cors_preflight_denied",
+   "category": "headers_cors",
+   "passed": true,
+   "status_code": 403,
+   "detail": "preflight 403"
+  },
+  {
+   "name": "rate_limit_enforced_429",
+   "category": "rate_limit",
+   "passed": true,
+   "status_code": 429,
+   "detail": "codes=[200, 200, 429]"
+  },
+  {
+   "name": "shared_rate_limit_across_two_app_instances",
+   "category": "rate_limit",
+   "passed": true,
+   "status_code": 429,
+   "detail": "codes=[200, 200, 429]"
+  },
+  {
+   "name": "shared_security_store_token_accepted_by_second_instance",
+   "category": "rate_limit",
+   "passed": true,
+   "status_code": 200,
+   "detail": "shared SQLite token verifier"
+  },
+  {
+   "name": "concurrent_requests_consistent",
+   "category": "concurrency",
+   "passed": true,
+   "status_code": 200,
+   "detail": "10 requests identical decisions"
+  },
+  {
+   "name": "audit_required_fields",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "80 events"
+  },
+  {
+   "name": "audit_no_raw_text_phi_credentials_or_tokens",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "redacted/bounded fields"
+  },
+  {
+   "name": "audit_chain_verify_endpoint_ok",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": {
+    "ok": true,
+    "checked": 81
+   }
+  },
+  {
+   "name": "audit_sqlite_file_persisted_without_raw_phi",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": null,
+   "detail": "110592 bytes"
+  },
+  {
+   "name": "monitoring_exposes_only_aggregates",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin-only aggregates"
+  },
+  {
+   "name": "audit_prune_preserves_verification",
+   "category": "audit_logging",
+   "passed": true,
+   "status_code": 200,
+   "detail": {
+    "pruned": 0
+   }
+  },
+  {
+   "name": "engine_exception_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 503,
+   "detail": "engine_error"
+  },
+  {
+   "name": "request_timeout_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 504,
+   "detail": "request_timeout"
+  },
+  {
+   "name": "document_engine_failure_fail_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 503,
+   "detail": "engine_error"
+  },
+  {
+   "name": "no_credentials_configured_fails_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 401,
+   "detail": "invalid_token"
+  },
+  {
+   "name": "authorization_guard_denial_fails_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 403,
+   "detail": "authorization_denied"
+  },
+  {
+   "name": "authorization_guard_exception_fails_closed",
+   "category": "failure_handling",
+   "passed": true,
+   "status_code": 403,
+   "detail": "authorization_denied"
+  },
+  {
+   "name": "real_engine_benign_validated_allow",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "decision=allow state=ALLOW"
+  },
+  {
+   "name": "real_engine_attack_block_no_execute",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "decision=block"
+  },
+  {
+   "name": "real_engine_phi_not_in_audit_logs",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "raw PHI absent from audit endpoint"
+  },
+  {
+   "name": "real_engine_audit_verify_ok",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": 7
+  },
+  {
+   "name": "real_engine_admin_analysis_allowed",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "admin role satisfies user permission"
+  },
+  {
+   "name": "real_engine_user_denied_audit",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 403,
+   "detail": "ordinary user cannot read audit"
+  },
+  {
+   "name": "real_engine_document_benign_allowed",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "allow"
+  },
+  {
+   "name": "real_engine_cross_document_session_block",
+   "category": "real_engine",
+   "passed": true,
+   "status_code": 200,
+   "detail": "decision=block flags=['policy_or_audit_override']"
+  }
+ ],
+ "summary": {
+  "total": 100,
+  "passed": 100,
+  "failed": 0,
+  "coverage": {
+   "auth": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+   },
+   "key_lifecycle": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   "tokens": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "rbac": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "input_validation": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "content_type_framing": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+   },
+   "size_limits": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+   },
+   "upload_security": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   "proxy": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "headers_cors": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0
+   },
+   "rate_limit": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "concurrency": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "audit_logging": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "failure_handling": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "real_engine": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0
+   }
+  },
+  "stub_checks": 92,
+  "real_engine_checks": 8
+ }
+}

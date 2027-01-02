@@ -1,0 +1,4204 @@
+{
+ "schema_version": "4.5",
+ "timestamp_utc": "2027-01-02T05:41:16Z",
+ "description": "Dependency inventory, SBOM, lock file and vulnerability lookup for the measured V4.5 development environment.",
+ "python": "3.12.10",
+ "platform": "win32",
+ "installed_package_count": 108,
+ "direct_dependencies_declared": [
+  "accelerate",
+  "fastapi",
+  "httpx",
+  "joblib",
+  "ml-dtypes",
+  "numpy",
+  "onnxruntime",
+  "optimum",
+  "pillow",
+  "protobuf",
+  "psutil",
+  "pydantic",
+  "pymupdf",
+  "pypdf",
+  "pytest",
+  "rapidocr-onnxruntime",
+  "scikit-learn",
+  "scipy",
+  "sentencepiece",
+  "torch",
+  "transformers",
+  "uvicorn"
+ ],
+ "base_or_dev_required_dependencies": [
+  "core",
+  "core-cli",
+  "fastapi",
+  "httpx",
+  "joblib",
+  "numpy",
+  "psutil",
+  "pydantic",
+  "pytest",
+  "scikit-learn",
+  "scipy",
+  "tests",
+  "uvicorn"
+ ],
+ "ocr_optional_dependencies": [
+  "onnxruntime",
+  "pillow",
+  "pymupdf",
+  "pypdf",
+  "rapidocr-onnxruntime"
+ ],
+ "optional_training_dependencies_declared": [
+  "accelerate",
+  "onnxruntime",
+  "optimum",
+  "protobuf",
+  "sentencepiece",
+  "torch",
+  "transformers"
+ ],
+ "training_optional_dependencies": [
+  "accelerate",
+  "ml-dtypes",
+  "onnxruntime",
+  "optimum",
+  "protobuf",
+  "sentencepiece",
+  "torch",
+  "transformers"
+ ],
+ "transitive_dependency_count": 86,
+ "transitive_dependencies": [
+  "annotated-doc",
+  "annotated-types",
+  "anyio",
+  "boolean-py",
+  "cachecontrol",
+  "certifi",
+  "cffi",
+  "charset-normalizer",
+  "click",
+  "cloudpickle",
+  "colorama",
+  "cryptography",
+  "cyclonedx-python-lib",
+  "defusedxml",
+  "filelock",
+  "flatbuffers",
+  "fsspec",
+  "h11",
+  "httpcore",
+  "httpcore2",
+  "httptools",
+  "httpx2",
+  "huggingface-hub",
+  "idna",
+  "iniconfig",
+  "jinja2",
+  "license-expression",
+  "markdown-it-py",
+  "markupsafe",
+  "mdurl",
+  "mpmath",
+  "msgpack",
+  "narwhals",
+  "networkx",
+  "onnx",
+  "opencv-python",
+  "opentelemetry-api",
+  "optimum-onnx",
+  "packageurl-python",
+  "packaging",
+  "phonenumbers",
+  "pip",
+  "pip-api",
+  "pip-audit",
+  "pip-requirements-parser",
+  "platformdirs",
+  "pluggy",
+  "py-serializable",
+  "pyclipper",
+  "pycparser",
+  "pydantic-core",
+  "pygments",
+  "pymupdf-layout",
+  "pymupdf4llm",
+  "pyparsing",
+  "python-dotenv",
+  "python-multipart",
+  "pyyaml",
+  "regex",
+  "requests",
+  "requests-file",
+  "rich",
+  "safetensors",
+  "setuptools",
+  "shapely",
+  "shellingham",
+  "six",
+  "smart-open",
+  "sortedcontainers",
+  "starlette",
+  "sympy",
+  "tabulate",
+  "threadpoolctl",
+  "tldextract",
+  "tokenizers",
+  "tomli",
+  "tomli-w",
+  "tqdm",
+  "truststore",
+  "typer",
+  "typing-extensions",
+  "typing-inspection",
+  "urllib3",
+  "watchfiles",
+  "websockets",
+  "wrapt"
+ ],
+ "requirements_files": {
+  "requirements.txt": [
+   {
+    "name": "numpy",
+    "specifier": "numpy>=1.26"
+   },
+   {
+    "name": "scipy",
+    "specifier": "scipy>=1.11"
+   },
+   {
+    "name": "scikit-learn",
+    "specifier": "scikit-learn>=1.4"
+   },
+   {
+    "name": "joblib",
+    "specifier": "joblib>=1.3"
+   },
+   {
+    "name": "fastapi",
+    "specifier": "fastapi>=0.110"
+   },
+   {
+    "name": "uvicorn",
+    "specifier": "uvicorn>=0.29"
+   },
+   {
+    "name": "pydantic",
+    "specifier": "pydantic>=2.6"
+   },
+   {
+    "name": "psutil",
+    "specifier": "psutil>=5.9"
+   }
+  ],
+  "requirements-dev.txt": [
+   {
+    "name": "pytest",
+    "specifier": "pytest>=8.0"
+   },
+   {
+    "name": "httpx",
+    "specifier": "httpx>=0.27"
+   }
+  ],
+  "requirements-ocr.txt": [
+   {
+    "name": "pypdf",
+    "specifier": "pypdf>=7.0"
+   },
+   {
+    "name": "pymupdf",
+    "specifier": "pymupdf>=1.24"
+   },
+   {
+    "name": "pillow",
+    "specifier": "pillow>=10.0"
+   },
+   {
+    "name": "rapidocr-onnxruntime",
+    "specifier": "rapidocr-onnxruntime>=1.3"
+   },
+   {
+    "name": "onnxruntime",
+    "specifier": "onnxruntime>=1.18"
+   }
+  ],
+  "requirements-training.txt": [
+   {
+    "name": "torch",
+    "specifier": "torch>=2.2"
+   },
+   {
+    "name": "transformers",
+    "specifier": "transformers>=4.40,<5"
+   },
+   {
+    "name": "accelerate",
+    "specifier": "accelerate>=0.30"
+   },
+   {
+    "name": "optimum",
+    "specifier": "optimum[onnxruntime]>=1.20"
+   },
+   {
+    "name": "onnxruntime",
+    "specifier": "onnxruntime>=1.18"
+   },
+   {
+    "name": "ml-dtypes",
+    "specifier": "ml_dtypes  # required by onnxruntime.quantization in onnxruntime 1.32"
+   },
+   {
+    "name": "sentencepiece",
+    "specifier": "sentencepiece"
+   },
+   {
+    "name": "protobuf",
+    "specifier": "protobuf"
+   }
+  ]
+ },
+ "pyproject_direct": {
+  "dependencies": [
+   "numpy",
+   "scipy",
+   "scikit-learn",
+   "joblib",
+   "fastapi",
+   "uvicorn",
+   "pydantic",
+   "psutil"
+  ],
+  "dev": [
+   "core-cli",
+   "core",
+   "tests"
+  ],
+  "train": [
+   "torch",
+   "transformers",
+   "accelerate",
+   "optimum",
+   "onnxruntime",
+   "sentencepiece",
+   "protobuf"
+  ]
+ },
+ "missing_declared_direct": [],
+ "missing_declared_optional": [],
+ "installed": {
+  "accelerate": {
+   "name": "accelerate",
+   "version": "1.16.0",
+   "requires_dist": [
+    "numpy",
+    "packaging",
+    "psutil",
+    "pyyaml",
+    "torch",
+    "huggingface-hub",
+    "safetensors",
+    "ruff",
+    "pytest",
+    "pytest-xdist",
+    "pytest-subtests",
+    "parameterized",
+    "pytest-order",
+    "datasets",
+    "diffusers",
+    "evaluate",
+    "peft",
+    "torchdata",
+    "transformers",
+    "scipy",
+    "scikit-learn",
+    "tqdm",
+    "bitsandbytes",
+    "timm",
+    "deepspeed",
+    "rich",
+    "torchao",
+    "wandb",
+    "tensorboard",
+    "dvclive",
+    "matplotlib",
+    "swanlab",
+    "trackio",
+    "sagemaker"
+   ]
+  },
+  "annotated-doc": {
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "requires_dist": []
+  },
+  "annotated-types": {
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "requires_dist": []
+  },
+  "anyio": {
+   "name": "anyio",
+   "version": "4.16.0",
+   "requires_dist": [
+    "exceptiongroup",
+    "idna",
+    "typing-extensions",
+    "trio"
+   ]
+  },
+  "boolean-py": {
+   "name": "boolean.py",
+   "version": "5.0",
+   "requires_dist": [
+    "pytest",
+    "pytest-xdist",
+    "twine",
+    "build",
+    "black",
+    "isort",
+    "pycodestyle",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "doc8",
+    "sphinxcontrib-apidoc"
+   ]
+  },
+  "cachecontrol": {
+   "name": "CacheControl",
+   "version": "0.15.0",
+   "requires_dist": [
+    "requests",
+    "msgpack",
+    "filelock",
+    "redis"
+   ]
+  },
+  "certifi": {
+   "name": "certifi",
+   "version": "2026.11.20",
+   "requires_dist": []
+  },
+  "cffi": {
+   "name": "cffi",
+   "version": "2.1.1",
+   "requires_dist": [
+    "pycparser"
+   ]
+  },
+  "charset-normalizer": {
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "requires_dist": []
+  },
+  "click": {
+   "name": "click",
+   "version": "8.5.1",
+   "requires_dist": []
+  },
+  "cloudpickle": {
+   "name": "cloudpickle",
+   "version": "3.1.3",
+   "requires_dist": []
+  },
+  "colorama": {
+   "name": "colorama",
+   "version": "0.4.6",
+   "requires_dist": []
+  },
+  "cryptography": {
+   "name": "cryptography",
+   "version": "50.0.2",
+   "requires_dist": [
+    "cffi",
+    "typing-extensions",
+    "bcrypt"
+   ]
+  },
+  "cyclonedx-python-lib": {
+   "name": "cyclonedx-python-lib",
+   "version": "11.14.0",
+   "requires_dist": [
+    "jsonschema",
+    "license-expression",
+    "lxml",
+    "packageurl-python",
+    "py-serializable",
+    "referencing",
+    "sortedcontainers",
+    "typing-extensions"
+   ]
+  },
+  "defusedxml": {
+   "name": "defusedxml",
+   "version": "0.7.1",
+   "requires_dist": []
+  },
+  "fastapi": {
+   "name": "fastapi",
+   "version": "0.168.4",
+   "requires_dist": [
+    "starlette",
+    "anyio",
+    "pydantic",
+    "typing-extensions",
+    "typing-inspection",
+    "annotated-doc",
+    "opentelemetry-api",
+    "opentelemetry-sdk",
+    "opentelemetry-exporter-otlp-proto-http",
+    "fastapi-cli",
+    "fastar",
+    "httpx",
+    "httpx2",
+    "jinja2",
+    "python-multipart",
+    "email-validator",
+    "uvicorn",
+    "pydantic-settings",
+    "pydantic-extra-types",
+    "itsdangerous",
+    "pyyaml"
+   ]
+  },
+  "filelock": {
+   "name": "filelock",
+   "version": "4.7.0",
+   "requires_dist": []
+  },
+  "flatbuffers": {
+   "name": "flatbuffers",
+   "version": "26.12.11",
+   "requires_dist": []
+  },
+  "fsspec": {
+   "name": "fsspec",
+   "version": "2026.9.0",
+   "requires_dist": [
+    "adlfs",
+    "pyarrow",
+    "dask",
+    "distributed",
+    "pre-commit",
+    "ruff",
+    "numpydoc",
+    "sphinx",
+    "sphinx-design",
+    "sphinx-rtd-theme",
+    "yarl",
+    "dropbox",
+    "dropboxdrivefs",
+    "requests",
+    "aiohttp",
+    "fusepy",
+    "gcsfs",
+    "libarchive-c",
+    "ocifs",
+    "panel",
+    "paramiko",
+    "pygit2",
+    "s3fs",
+    "smbprotocol",
+    "tqdm",
+    "numpy",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-benchmark",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-recording",
+    "pytest-rerunfailures",
+    "aiobotocore",
+    "moto",
+    "pytest-timeout",
+    "xarray",
+    "zarr",
+    "backports-zstd",
+    "cloudpickle",
+    "fastparquet",
+    "jinja2",
+    "kerchunk",
+    "lz4",
+    "notebook",
+    "pandas",
+    "pyftpdlib",
+    "python-snappy",
+    "urllib3",
+    "zstandard"
+   ]
+  },
+  "h11": {
+   "name": "h11",
+   "version": "0.16.0",
+   "requires_dist": []
+  },
+  "httpcore": {
+   "name": "httpcore",
+   "version": "1.0.9",
+   "requires_dist": [
+    "certifi",
+    "h11",
+    "anyio",
+    "h2",
+    "socksio",
+    "trio"
+   ]
+  },
+  "httpcore2": {
+   "name": "httpcore2",
+   "version": "2.18.1",
+   "requires_dist": [
+    "h11",
+    "truststore",
+    "anyio",
+    "h2",
+    "socksio",
+    "trio"
+   ]
+  },
+  "httptools": {
+   "name": "httptools",
+   "version": "0.9.0",
+   "requires_dist": []
+  },
+  "httpx": {
+   "name": "httpx",
+   "version": "0.29.0",
+   "requires_dist": [
+    "anyio",
+    "certifi",
+    "httpcore",
+    "idna",
+    "brotli",
+    "brotlicffi",
+    "click",
+    "pygments",
+    "rich",
+    "h2",
+    "socksio",
+    "zstandard"
+   ]
+  },
+  "httpx2": {
+   "name": "httpx2",
+   "version": "2.18.1",
+   "requires_dist": [
+    "anyio",
+    "httpcore2",
+    "httpx2-jsfetch",
+    "idna",
+    "truststore",
+    "typing-extensions",
+    "brotli",
+    "brotlicffi",
+    "click",
+    "pygments",
+    "rich",
+    "h2",
+    "socksio",
+    "wsproto",
+    "backports-zstd"
+   ]
+  },
+  "huggingface-hub": {
+   "name": "huggingface_hub",
+   "version": "0.36.2",
+   "requires_dist": [
+    "filelock",
+    "fsspec",
+    "hf-xet",
+    "packaging",
+    "pyyaml",
+    "requests",
+    "tqdm",
+    "typing-extensions",
+    "inquirerpy",
+    "aiohttp",
+    "authlib",
+    "fastapi",
+    "httpx",
+    "itsdangerous",
+    "torch",
+    "safetensors",
+    "hf-transfer",
+    "toml",
+    "fastai",
+    "fastcore",
+    "tensorflow",
+    "pydot",
+    "graphviz",
+    "keras",
+    "mcp",
+    "typer",
+    "jedi",
+    "jinja2",
+    "pytest",
+    "pytest-cov",
+    "pytest-env",
+    "pytest-xdist",
+    "pytest-vcr",
+    "pytest-asyncio",
+    "pytest-rerunfailures",
+    "pytest-mock",
+    "urllib3",
+    "soundfile",
+    "pillow",
+    "gradio",
+    "numpy",
+    "types-pyyaml",
+    "types-requests",
+    "types-simplejson",
+    "types-toml",
+    "types-tqdm",
+    "types-urllib3",
+    "ruff",
+    "mypy",
+    "libcst",
+    "ty"
+   ]
+  },
+  "idna": {
+   "name": "idna",
+   "version": "3.22",
+   "requires_dist": [
+    "ruff",
+    "mypy",
+    "ty",
+    "pytest",
+    "hypothesis",
+    "coverage"
+   ]
+  },
+  "iniconfig": {
+   "name": "iniconfig",
+   "version": "2.3.1",
+   "requires_dist": []
+  },
+  "jinja2": {
+   "name": "Jinja2",
+   "version": "3.1.6",
+   "requires_dist": [
+    "markupsafe",
+    "babel"
+   ]
+  },
+  "joblib": {
+   "name": "joblib",
+   "version": "1.6.0",
+   "requires_dist": [
+    "cloudpickle",
+    "distributed",
+    "lz4",
+    "numpy",
+    "memory-profiler",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-run-parallel",
+    "pytest-timeout",
+    "threadpoolctl",
+    "numpydoc",
+    "matplotlib",
+    "pandas",
+    "psutil",
+    "sphinx",
+    "pydata-sphinx-theme",
+    "sphinx-gallery",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "tqdm"
+   ]
+  },
+  "license-expression": {
+   "name": "license-expression",
+   "version": "30.4.4",
+   "requires_dist": [
+    "boolean-py",
+    "pytest",
+    "pytest-xdist",
+    "twine",
+    "ruff",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "sphinxcontrib-apidoc",
+    "sphinx-reredirects",
+    "doc8",
+    "sphinx-autobuild",
+    "sphinx-rtd-dark-mode",
+    "sphinx-copybutton"
+   ]
+  },
+  "markdown-it-py": {
+   "name": "markdown-it-py",
+   "version": "4.4.0",
+   "requires_dist": [
+    "mdurl",
+    "psutil",
+    "pytest",
+    "pytest-benchmark",
+    "markdown",
+    "mistletoe",
+    "mistune",
+    "panflute",
+    "markdown-it-pyrs",
+    "coverage",
+    "pytest-cov",
+    "linkify-it-py",
+    "mdit-py-plugins",
+    "gprof2dot",
+    "myst-parser",
+    "pyyaml",
+    "sphinx",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-book-theme",
+    "jupyter-sphinx",
+    "ipykernel",
+    "flit-core",
+    "pytest-regressions",
+    "pytest-timeout",
+    "requests"
+   ]
+  },
+  "markupsafe": {
+   "name": "MarkupSafe",
+   "version": "3.0.4",
+   "requires_dist": []
+  },
+  "mdurl": {
+   "name": "mdurl",
+   "version": "0.1.2",
+   "requires_dist": []
+  },
+  "ml-dtypes": {
+   "name": "ml_dtypes",
+   "version": "0.7.0",
+   "requires_dist": [
+    "numpy",
+    "absl-py",
+    "pytest",
+    "pytest-xdist",
+    "pylint",
+    "pyink"
+   ]
+  },
+  "mpmath": {
+   "name": "mpmath",
+   "version": "1.3.0",
+   "requires_dist": [
+    "pytest",
+    "pycodestyle",
+    "pytest-cov",
+    "codecov",
+    "wheel",
+    "sphinx",
+    "gmpy2"
+   ]
+  },
+  "msgpack": {
+   "name": "msgpack",
+   "version": "1.2.4",
+   "requires_dist": []
+  },
+  "narwhals": {
+   "name": "narwhals",
+   "version": "2.31.0",
+   "requires_dist": [
+    "cudf-cu12",
+    "dask",
+    "narwhals-dask",
+    "duckdb",
+    "ibis-framework",
+    "packaging",
+    "pyarrow-hotfix",
+    "modin",
+    "pandas",
+    "polars",
+    "pyarrow",
+    "pyspark",
+    "narwhals",
+    "sqlparse",
+    "sqlframe"
+   ]
+  },
+  "networkx": {
+   "name": "networkx",
+   "version": "3.7",
+   "requires_dist": [
+    "asv",
+    "py-rattler",
+    "virtualenv",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "pre-commit",
+    "mypy",
+    "sphinx",
+    "pydata-sphinx-theme",
+    "sphinx-gallery",
+    "numpydoc",
+    "pillow",
+    "texext",
+    "myst-nb",
+    "intersphinx-registry",
+    "osmnx",
+    "momepy",
+    "contextily",
+    "seaborn",
+    "cairocffi",
+    "igraph",
+    "scikit-learn",
+    "iplotx",
+    "hiveplotlib",
+    "lxml",
+    "pygraphviz",
+    "pydot",
+    "sympy",
+    "build",
+    "twine",
+    "wheel",
+    "changelist",
+    "pytest",
+    "pytest-cov",
+    "pytest-xdist",
+    "pytest-mpl",
+    "pytest-randomly"
+   ]
+  },
+  "numpy": {
+   "name": "numpy",
+   "version": "2.4.6",
+   "requires_dist": []
+  },
+  "onnx": {
+   "name": "onnx",
+   "version": "1.18.0",
+   "requires_dist": [
+    "numpy",
+    "protobuf",
+    "typing-extensions",
+    "google-re2",
+    "pillow"
+   ]
+  },
+  "onnxruntime": {
+   "name": "onnxruntime",
+   "version": "1.32.0",
+   "requires_dist": [
+    "flatbuffers",
+    "numpy",
+    "packaging",
+    "protobuf",
+    "sympy",
+    "ml-dtypes"
+   ]
+  },
+  "opencv-python": {
+   "name": "opencv-python",
+   "version": "5.1.0.95",
+   "requires_dist": [
+    "numpy"
+   ]
+  },
+  "opentelemetry-api": {
+   "name": "opentelemetry-api",
+   "version": "1.46.2",
+   "requires_dist": [
+    "typing-extensions"
+   ]
+  },
+  "optimum": {
+   "name": "optimum",
+   "version": "2.1.0",
+   "requires_dist": [
+    "transformers",
+    "torch",
+    "packaging",
+    "numpy",
+    "huggingface-hub",
+    "optimum-amd",
+    "optimum-furiosa",
+    "optimum-graphcore",
+    "optimum-habana",
+    "optimum-intel",
+    "optimum-onnx",
+    "optimum-quanto",
+    "pytest",
+    "accelerate",
+    "requests",
+    "parameterized",
+    "pytest-xdist",
+    "pillow",
+    "sacremoses",
+    "torchvision",
+    "torchaudio",
+    "einops",
+    "timm",
+    "scikit-learn",
+    "sentencepiece",
+    "rjieba",
+    "hf-xet",
+    "black",
+    "ruff",
+    "optuna",
+    "tqdm",
+    "seqeval",
+    "evaluate"
+   ]
+  },
+  "optimum-onnx": {
+   "name": "optimum-onnx",
+   "version": "0.1.0",
+   "requires_dist": [
+    "optimum",
+    "transformers",
+    "onnx",
+    "onnxruntime",
+    "onnxruntime-gpu",
+    "accelerate",
+    "datasets",
+    "einops",
+    "hf-xet",
+    "parameterized",
+    "pillow",
+    "pytest-xdist",
+    "pytest",
+    "safetensors",
+    "scipy",
+    "sentencepiece",
+    "timm",
+    "onnxslim",
+    "rjieba",
+    "sacremoses",
+    "ruff"
+   ]
+  },
+  "packageurl-python": {
+   "name": "packageurl-python",
+   "version": "0.17.6",
+   "requires_dist": [
+    "isort",
+    "black",
+    "mypy",
+    "pytest",
+    "setuptools",
+    "wheel",
+    "sqlalchemy"
+   ]
+  },
+  "packaging": {
+   "name": "packaging",
+   "version": "26.4",
+   "requires_dist": []
+  },
+  "phonenumbers": {
+   "name": "phonenumbers",
+   "version": "9.0.45",
+   "requires_dist": []
+  },
+  "pillow": {
+   "name": "pillow",
+   "version": "13.0.0",
+   "requires_dist": [
+    "furo",
+    "olefile",
+    "sphinx",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-inline-tabs",
+    "sphinxext-opengraph",
+    "arro3-compute",
+    "arro3-core",
+    "nanoarrow",
+    "pyarrow",
+    "coverage",
+    "defusedxml",
+    "markdown2",
+    "packaging",
+    "psutil",
+    "pytest",
+    "pytest-cov",
+    "pytest-timeout",
+    "pytest-xdist",
+    "setuptools",
+    "trove-classifiers"
+   ]
+  },
+  "pip": {
+   "name": "pip",
+   "version": "26.3.1",
+   "requires_dist": []
+  },
+  "pip-api": {
+   "name": "pip_api",
+   "version": "0.0.35",
+   "requires_dist": [
+    "pip"
+   ]
+  },
+  "pip-audit": {
+   "name": "pip_audit",
+   "version": "2.10.1",
+   "requires_dist": [
+    "cachecontrol",
+    "cyclonedx-python-lib",
+    "packaging",
+    "pip-api",
+    "pip-requirements-parser",
+    "requests",
+    "rich",
+    "tomli",
+    "tomli-w",
+    "platformdirs",
+    "coverage",
+    "build",
+    "pip-audit",
+    "pdoc",
+    "ruff",
+    "interrogate",
+    "mypy",
+    "types-requests",
+    "types-toml",
+    "typos",
+    "pretend",
+    "pytest"
+   ]
+  },
+  "pip-requirements-parser": {
+   "name": "pip-requirements-parser",
+   "version": "32.0.1",
+   "requires_dist": [
+    "packaging",
+    "pyparsing",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "doc8",
+    "pytest",
+    "pytest-xdist",
+    "aboutcode-toolkit",
+    "black"
+   ]
+  },
+  "platformdirs": {
+   "name": "platformdirs",
+   "version": "4.16.0",
+   "requires_dist": []
+  },
+  "pluggy": {
+   "name": "pluggy",
+   "version": "1.7.0",
+   "requires_dist": []
+  },
+  "protobuf": {
+   "name": "protobuf",
+   "version": "7.37.1",
+   "requires_dist": []
+  },
+  "psutil": {
+   "name": "psutil",
+   "version": "7.2.2",
+   "requires_dist": [
+    "psleak",
+    "pytest",
+    "pytest-instafail",
+    "pytest-xdist",
+    "setuptools",
+    "abi3audit",
+    "black",
+    "check-manifest",
+    "coverage",
+    "packaging",
+    "pylint",
+    "pyperf",
+    "pypinfo",
+    "pytest-cov",
+    "requests",
+    "rstcheck",
+    "ruff",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "toml-sort",
+    "twine",
+    "validate-pyproject",
+    "virtualenv",
+    "vulture",
+    "wheel",
+    "colorama",
+    "pyreadline3",
+    "pywin32",
+    "wmi"
+   ]
+  },
+  "py-serializable": {
+   "name": "py-serializable",
+   "version": "2.2.0",
+   "requires_dist": [
+    "defusedxml"
+   ]
+  },
+  "pyclipper": {
+   "name": "pyclipper",
+   "version": "1.4.0",
+   "requires_dist": []
+  },
+  "pycparser": {
+   "name": "pycparser",
+   "version": "3.12",
+   "requires_dist": []
+  },
+  "pydantic": {
+   "name": "pydantic",
+   "version": "2.14.4",
+   "requires_dist": [
+    "annotated-types",
+    "pydantic-core",
+    "typing-extensions",
+    "typing-inspection",
+    "email-validator",
+    "tzdata"
+   ]
+  },
+  "pydantic-core": {
+   "name": "pydantic_core",
+   "version": "2.50.5",
+   "requires_dist": [
+    "typing-extensions"
+   ]
+  },
+  "pygments": {
+   "name": "Pygments",
+   "version": "2.21.0",
+   "requires_dist": [
+    "colorama"
+   ]
+  },
+  "pymupdf": {
+   "name": "pymupdf",
+   "version": "2.3",
+   "requires_dist": [
+    "networkx",
+    "numpy",
+    "onnxruntime",
+    "pyyaml",
+    "pymupdf-layout",
+    "psutil",
+    "tabulate",
+    "pymupdf4llm"
+   ]
+  },
+  "pymupdf-layout": {
+   "name": "pymupdf_layout",
+   "version": "2.3",
+   "requires_dist": [
+    "pymupdf",
+    "pymupdf4llm"
+   ]
+  },
+  "pymupdf4llm": {
+   "name": "pymupdf4llm",
+   "version": "2.3",
+   "requires_dist": [
+    "pymupdf",
+    "pymupdf-layout"
+   ]
+  },
+  "pyparsing": {
+   "name": "pyparsing",
+   "version": "3.3.4",
+   "requires_dist": [
+    "railroad-diagrams",
+    "jinja2"
+   ]
+  },
+  "pypdf": {
+   "name": "pypdf",
+   "version": "7.4.2",
+   "requires_dist": [
+    "typing-extensions",
+    "brotli",
+    "cryptography",
+    "pycryptodome",
+    "flit",
+    "pip-tools",
+    "pre-commit",
+    "pytest-cov",
+    "pytest-socket",
+    "pytest-timeout",
+    "pytest-xdist",
+    "wheel",
+    "myst-parser",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "fonttools",
+    "arabic-reshaper",
+    "pillow",
+    "python-bidi"
+   ]
+  },
+  "pytest": {
+   "name": "pytest",
+   "version": "9.2.0",
+   "requires_dist": [
+    "colorama",
+    "exceptiongroup",
+    "iniconfig",
+    "packaging",
+    "pluggy",
+    "pygments",
+    "tomli",
+    "argcomplete",
+    "asynctest",
+    "attrs",
+    "coverage",
+    "hypothesis",
+    "mock",
+    "numpy",
+    "pexpect",
+    "pytest-xdist",
+    "pyyaml",
+    "requests",
+    "setuptools",
+    "xmlschema"
+   ]
+  },
+  "python-dotenv": {
+   "name": "python-dotenv",
+   "version": "1.2.4",
+   "requires_dist": [
+    "click"
+   ]
+  },
+  "python-multipart": {
+   "name": "python-multipart",
+   "version": "0.0.37",
+   "requires_dist": []
+  },
+  "pyyaml": {
+   "name": "PyYAML",
+   "version": "6.0.5",
+   "requires_dist": []
+  },
+  "rapidocr-onnxruntime": {
+   "name": "rapidocr-onnxruntime",
+   "version": "1.4.4",
+   "requires_dist": [
+    "pyclipper",
+    "opencv-python",
+    "numpy",
+    "six",
+    "shapely",
+    "pyyaml",
+    "pillow",
+    "onnxruntime",
+    "tqdm"
+   ]
+  },
+  "regex": {
+   "name": "regex",
+   "version": "2026.12.19",
+   "requires_dist": []
+  },
+  "requests": {
+   "name": "requests",
+   "version": "2.34.2",
+   "requires_dist": [
+    "charset-normalizer",
+    "idna",
+    "urllib3",
+    "certifi",
+    "pysocks",
+    "chardet"
+   ]
+  },
+  "requests-file": {
+   "name": "requests-file",
+   "version": "3.0.1",
+   "requires_dist": [
+    "requests"
+   ]
+  },
+  "rich": {
+   "name": "rich",
+   "version": "15.0.0",
+   "requires_dist": [
+    "ipywidgets",
+    "markdown-it-py",
+    "pygments"
+   ]
+  },
+  "safetensors": {
+   "name": "safetensors",
+   "version": "0.8.0",
+   "requires_dist": [
+    "safetensors",
+    "huggingface-hub",
+    "flax",
+    "jax",
+    "jaxlib",
+    "mlx",
+    "numpy",
+    "paddlepaddle",
+    "tensorflow",
+    "ruff",
+    "h5py",
+    "setuptools-rust",
+    "pytest",
+    "pytest-benchmark",
+    "hypothesis",
+    "fsspec",
+    "s3fs",
+    "tf-nightly",
+    "torch"
+   ]
+  },
+  "scikit-learn": {
+   "name": "scikit-learn",
+   "version": "1.10.0",
+   "requires_dist": [
+    "numpy",
+    "scipy",
+    "joblib",
+    "narwhals",
+    "threadpoolctl"
+   ]
+  },
+  "scipy": {
+   "name": "scipy",
+   "version": "1.18.1",
+   "requires_dist": [
+    "numpy",
+    "pytest",
+    "pytest-cov",
+    "pytest-timeout",
+    "pytest-xdist",
+    "asv",
+    "mpmath",
+    "gmpy2",
+    "threadpoolctl",
+    "scikit-umfpack",
+    "pooch",
+    "hypothesis",
+    "array-api-strict",
+    "cython",
+    "meson",
+    "ninja",
+    "scipy-doctest",
+    "sphinx",
+    "intersphinx-registry",
+    "pydata-sphinx-theme",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "matplotlib",
+    "numpydoc",
+    "jupytext",
+    "myst-nb",
+    "jupyterlite-sphinx",
+    "jupyterlite-pyodide-kernel",
+    "linkify-it-py",
+    "tabulate",
+    "click",
+    "spin",
+    "mypy",
+    "pyrefly",
+    "typing-extensions",
+    "types-psutil",
+    "pycodestyle",
+    "ruff",
+    "cython-lint"
+   ]
+  },
+  "sentencepiece": {
+   "name": "sentencepiece",
+   "version": "0.2.3",
+   "requires_dist": [
+    "numpy",
+    "protobuf",
+    "pytest"
+   ]
+  },
+  "setuptools": {
+   "name": "setuptools",
+   "version": "84.2.1",
+   "requires_dist": [
+    "pytest",
+    "virtualenv",
+    "wheel",
+    "pip",
+    "packaging",
+    "jaraco-envs",
+    "pytest-xdist",
+    "jaraco-path",
+    "build",
+    "filelock",
+    "ini2toml",
+    "tomli-w",
+    "pytest-timeout",
+    "pytest-perf",
+    "jaraco-develop",
+    "pytest-home",
+    "pytest-subprocess",
+    "pyproject-hooks",
+    "jaraco-test",
+    "sphinx",
+    "jaraco-packaging",
+    "rst-linker",
+    "furo",
+    "sphinx-lint",
+    "jaraco-tidelift",
+    "pygments-github-lexers",
+    "sphinx-favicon",
+    "sphinx-inline-tabs",
+    "sphinx-reredirects",
+    "sphinxcontrib-towncrier",
+    "sphinx-notfound-page",
+    "towncrier",
+    "more-itertools",
+    "jaraco-text",
+    "importlib-metadata",
+    "tomli",
+    "jaraco-functools",
+    "pytest-checkdocs",
+    "pytest-ruff",
+    "ruff",
+    "pytest-cov",
+    "pytest-enabler",
+    "pytest-mypy",
+    "mypy"
+   ]
+  },
+  "shapely": {
+   "name": "shapely",
+   "version": "2.2.0",
+   "requires_dist": [
+    "numpy"
+   ]
+  },
+  "shellingham": {
+   "name": "shellingham",
+   "version": "1.5.4",
+   "requires_dist": []
+  },
+  "six": {
+   "name": "six",
+   "version": "1.17.0",
+   "requires_dist": []
+  },
+  "smart-open": {
+   "name": "smart_open",
+   "version": "10.0.5",
+   "requires_dist": [
+    "wrapt",
+    "smart-open",
+    "azure-storage-blob",
+    "azure-common",
+    "azure-core",
+    "google-cloud-storage",
+    "requests",
+    "lz4",
+    "boto3",
+    "paramiko",
+    "moto",
+    "responses",
+    "pre-commit",
+    "pytest",
+    "pytest-rerunfailures",
+    "pytest-benchmark",
+    "pytest-timeout",
+    "pytest-xdist",
+    "awscli",
+    "pyopenssl",
+    "numpy",
+    "boto3-stubs",
+    "typing-extensions",
+    "backports-zstd"
+   ]
+  },
+  "sortedcontainers": {
+   "name": "sortedcontainers",
+   "version": "2.4.0",
+   "requires_dist": []
+  },
+  "starlette": {
+   "name": "starlette",
+   "version": "1.11.2",
+   "requires_dist": [
+    "anyio",
+    "typing-extensions",
+    "httpx2",
+    "httpx",
+    "itsdangerous",
+    "jinja2",
+    "opentelemetry-api",
+    "python-multipart",
+    "pyyaml"
+   ]
+  },
+  "sympy": {
+   "name": "sympy",
+   "version": "1.14.0",
+   "requires_dist": [
+    "mpmath",
+    "pytest",
+    "hypothesis"
+   ]
+  },
+  "tabulate": {
+   "name": "tabulate",
+   "version": "0.10.0",
+   "requires_dist": [
+    "wcwidth"
+   ]
+  },
+  "threadpoolctl": {
+   "name": "threadpoolctl",
+   "version": "3.8.0",
+   "requires_dist": []
+  },
+  "tldextract": {
+   "name": "tldextract",
+   "version": "5.4.0",
+   "requires_dist": [
+    "idna",
+    "requests",
+    "requests-file",
+    "filelock"
+   ]
+  },
+  "tokenizers": {
+   "name": "tokenizers",
+   "version": "0.22.2",
+   "requires_dist": [
+    "huggingface-hub",
+    "pytest",
+    "pytest-asyncio",
+    "requests",
+    "numpy",
+    "datasets",
+    "ruff",
+    "ty",
+    "sphinx",
+    "sphinx-rtd-theme",
+    "setuptools-rust",
+    "tokenizers"
+   ]
+  },
+  "tomli": {
+   "name": "tomli",
+   "version": "2.5.0",
+   "requires_dist": []
+  },
+  "tomli-w": {
+   "name": "tomli_w",
+   "version": "1.2.0",
+   "requires_dist": []
+  },
+  "torch": {
+   "name": "torch",
+   "version": "2.16.0",
+   "requires_dist": [
+    "filelock",
+    "typing-extensions",
+    "setuptools",
+    "sympy",
+    "networkx",
+    "jinja2",
+    "fsspec",
+    "cuda-toolkit",
+    "nvidia-cublas",
+    "nvidia-cusolver",
+    "cuda-bindings",
+    "nvidia-cudnn-cu13",
+    "nvidia-cusparselt-cu13",
+    "nvidia-nccl-cu13",
+    "nvidia-nvshmem-cu13",
+    "triton",
+    "optree",
+    "opt-einsum",
+    "pyyaml"
+   ]
+  },
+  "tqdm": {
+   "name": "tqdm",
+   "version": "4.70.2",
+   "requires_dist": [
+    "colorama",
+    "requests",
+    "envwrap",
+    "slack-sdk",
+    "ipywidgets"
+   ]
+  },
+  "transformers": {
+   "name": "transformers",
+   "version": "4.57.6",
+   "requires_dist": [
+    "filelock",
+    "huggingface-hub",
+    "numpy",
+    "packaging",
+    "pyyaml",
+    "regex",
+    "requests",
+    "tokenizers",
+    "safetensors",
+    "tqdm",
+    "fugashi",
+    "ipadic",
+    "unidic-lite",
+    "unidic",
+    "sudachipy",
+    "sudachidict-core",
+    "rhoknp",
+    "scikit-learn",
+    "tensorflow",
+    "onnxconverter-common",
+    "tf2onnx",
+    "tensorflow-text",
+    "keras-nlp",
+    "keras",
+    "tensorflow-cpu",
+    "tensorflow-probability",
+    "torch",
+    "accelerate",
+    "hf-xet",
+    "faiss-cpu",
+    "datasets",
+    "jax",
+    "jaxlib",
+    "flax",
+    "optax",
+    "scipy",
+    "ftfy",
+    "onnxruntime",
+    "onnxruntime-tools",
+    "cookiecutter",
+    "sagemaker",
+    "deepspeed",
+    "optuna",
+    "ray",
+    "sigopt",
+    "kernels",
+    "openai",
+    "pydantic",
+    "uvicorn",
+    "fastapi",
+    "starlette",
+    "librosa",
+    "pyctcdecode",
+    "phonemizer",
+    "kenlm",
+    "torchaudio",
+    "pillow",
+    "timm",
+    "torchvision",
+    "natten",
+    "codecarbon",
+    "av",
+    "num2words",
+    "sentencepiece",
+    "protobuf",
+    "tiktoken",
+    "blobfile",
+    "mistral-common",
+    "jinja2",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-rich",
+    "pytest-xdist",
+    "pytest-order",
+    "pytest-rerunfailures",
+    "timeout-decorator",
+    "parameterized",
+    "psutil",
+    "dill",
+    "evaluate",
+    "pytest-timeout",
+    "ruff",
+    "rouge-score",
+    "nltk",
+    "gitpython",
+    "sacremoses",
+    "rjieba",
+    "beautifulsoup4",
+    "tensorboard",
+    "sacrebleu",
+    "libcst",
+    "urllib3",
+    "rich",
+    "pandas",
+    "importlib-metadata",
+    "optimum-benchmark",
+    "opentelemetry-api",
+    "opentelemetry-exporter-otlp",
+    "opentelemetry-sdk"
+   ]
+  },
+  "truststore": {
+   "name": "truststore",
+   "version": "0.10.5",
+   "requires_dist": []
+  },
+  "typer": {
+   "name": "typer",
+   "version": "0.29.5",
+   "requires_dist": [
+    "pydantic",
+    "shellingham",
+    "rich",
+    "annotated-doc",
+    "colorama"
+   ]
+  },
+  "typing-extensions": {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "requires_dist": []
+  },
+  "typing-inspection": {
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "requires_dist": [
+    "typing-extensions"
+   ]
+  },
+  "urllib3": {
+   "name": "urllib3",
+   "version": "2.8.1",
+   "requires_dist": [
+    "brotli",
+    "brotlicffi",
+    "h2",
+    "pysocks",
+    "backports-zstd"
+   ]
+  },
+  "uvicorn": {
+   "name": "uvicorn",
+   "version": "0.58.0",
+   "requires_dist": [
+    "click",
+    "h11",
+    "httptools",
+    "python-dotenv",
+    "pyyaml",
+    "uvloop",
+    "watchfiles",
+    "websockets"
+   ]
+  },
+  "watchfiles": {
+   "name": "watchfiles",
+   "version": "1.3.0",
+   "requires_dist": [
+    "anyio"
+   ]
+  },
+  "websockets": {
+   "name": "websockets",
+   "version": "17.4",
+   "requires_dist": []
+  },
+  "wrapt": {
+   "name": "wrapt",
+   "version": "2.5.2",
+   "requires_dist": [
+    "pytest",
+    "setuptools"
+   ]
+  }
+ },
+ "pip_check": {
+  "returncode": 0,
+  "stdout": "No broken requirements found.",
+  "stderr": "",
+  "ok": true
+ },
+ "vulnerability_lookup": {
+  "osv_querybatch": {
+   "attempted": true,
+   "available": true,
+   "vulnerabilities": [
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-3r9x-f23j-gc73",
+     "aliases": [],
+     "summary": "onnx Vulnerable to Path Traversal via Symlink",
+     "modified": "2026-11-04T03:30:50.269971Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-48m4-24cq-37qf",
+     "aliases": [],
+     "summary": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
+     "modified": "2026-10-28T21:30:05.796432Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-538c-55jv-c5g9",
+     "aliases": [],
+     "summary": "ONNX: Malicious ONNX models can crash servers by exploiting unprotected object settings.",
+     "modified": "2026-09-10T03:50:42.953592Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-6pwm-x34p-fvj2",
+     "aliases": [],
+     "summary": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
+     "modified": "2026-10-28T21:30:03.915757Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.2.1"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.2.1, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-cmw6-hcpp-c6jp",
+     "aliases": [],
+     "summary": "ONNX: Arbitrary File Read via ExternalData Hardlink Bypass in ONNX load",
+     "modified": "2026-09-10T03:50:43.899271Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-hqmj-h5c6-369m",
+     "aliases": [],
+     "summary": "ONNX Untrusted Model Repository Warnings Suppressed by silent=True in onnx.hub.load() \u2014 Silent Supply-Chain Attack",
+     "modified": "2026-09-10T03:50:39.607200Z",
+     "fixed_versions": [
+      "1.21.0rc1"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0rc1"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0rc1",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0rc1 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-hwpq-hmq9-wj77",
+     "aliases": [],
+     "summary": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
+     "modified": "2026-09-10T03:50:12.336362Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.9.0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.9.0, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-m4pr-6v3c-6fgr",
+     "aliases": [],
+     "summary": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
+     "modified": "2026-10-28T21:30:05.910692Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.4.0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.4.0, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-p433-9wv8-28xj",
+     "aliases": [],
+     "summary": "ONNX: External Data Symlink Traversal",
+     "modified": "2026-09-10T03:50:44.812731Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-p893-rvq9-2xf9",
+     "aliases": [],
+     "summary": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
+     "modified": "2026-08-04T14:41:07.048011Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.3.0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.3.0, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-q56x-g2fj-4rj6",
+     "aliases": [],
+     "summary": "ONNX: TOCTOU arbitrary file read/write in save_external_dat ",
+     "modified": "2026-09-10T12:25:40.425961Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "GHSA-q69g-f4f5-v8m7",
+     "aliases": [],
+     "summary": "ONNX: Denial of service via unchecked expansion of packed sub-byte tensors in ONNX Python APIs",
+     "modified": "2026-10-28T21:30:03.921764Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-103",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-05-20T09:19:09.914699Z",
+     "fixed_versions": [
+      "1.21.0rc1"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0rc1"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0rc1",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0rc1 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-104",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-05-20T09:19:09.984613Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-2239",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-13T07:15:50.564001Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-2240",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-13T07:15:50.515830Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-2241",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-13T07:15:50.564237Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-2689",
+     "aliases": [],
+     "summary": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
+     "modified": "2026-07-13T16:32:54.590029Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.9.0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.9.0, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-3587",
+     "aliases": [],
+     "summary": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
+     "modified": "2026-08-04T14:30:27.716013Z",
+     "fixed_versions": [
+      "1.22.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "1.3.0"
+        },
+        {
+         "fixed": "1.22.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=1.3.0, <1.22.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "onnx",
+     "version": "1.18.0",
+     "id": "PYSEC-2026-3876",
+     "aliases": [],
+     "summary": "ONNX: TOCTOU arbitrary file read/write in save_external_dat ",
+     "modified": "2026-09-10T12:15:09.122031Z",
+     "fixed_versions": [
+      "1.21.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "1.21.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<1.21.0",
+     "detail_error": null,
+     "scope": "transitive",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "pillow",
+     "version": "13.0.0",
+     "id": "GHSA-rr9w-vmjp-9cg9",
+     "aliases": [],
+     "summary": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+     "modified": "2026-12-22T00:45:13.627279Z",
+     "fixed_versions": [],
+     "severity": [
+      "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "13.0.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=0, <=13.0.0",
+     "detail_error": null,
+     "scope": "ocr_optional",
+     "unresolved": true,
+     "update_available": false,
+     "update_safe": false,
+     "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-29pf-2h5f-8g72",
+     "aliases": [],
+     "summary": "HuggingFace transformers vulnerable to remote code execution",
+     "modified": "2026-09-10T03:50:45.254378Z",
+     "fixed_versions": [
+      "5.3.0"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.3.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.3.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.3.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-69w3-r845-3855",
+     "aliases": [],
+     "summary": "HuggingFace Transformers allows for arbitrary code execution in the `Trainer` class",
+     "modified": "2026-09-10T03:50:43.300048Z",
+     "fixed_versions": [
+      "5.0.0rc3"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.0.0rc3"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.0.0rc3",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.0.0rc3 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-fgcw-684q-jj6r",
+     "aliases": [],
+     "summary": "huggingface/transformers: Arbitrary Code Execution During Model Initialization in the LightGlue Model Loading Path",
+     "modified": "2026-09-10T03:50:49.345942Z",
+     "fixed_versions": [
+      "5.5.0"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.5.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.5.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.5.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-p9cj-vqc4-6qf6",
+     "aliases": [],
+     "summary": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+     "modified": "2026-12-22T00:30:07.196618Z",
+     "fixed_versions": [
+      "5.25.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.25.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.25.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.25.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-x9r9-c232-4q39",
+     "aliases": [],
+     "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+     "modified": "2026-10-01T17:55:55.397425Z",
+     "fixed_versions": [],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "4.49.0"
+        },
+        {
+         "last_affected": "5.8.1"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=4.49.0, <=5.8.1",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": false,
+     "update_safe": false,
+     "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "GHSA-xrqw-3rrv-vx5w",
+     "aliases": [],
+     "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+     "modified": "2026-09-10T12:25:36.528730Z",
+     "fixed_versions": [
+      "5.10.0"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.10.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.10.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.10.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2025-217",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-05-21T15:00:24.271970Z",
+     "fixed_versions": [],
+     "severity": [
+      "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "5.0.0-rc0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=0, <=5.0.0-rc0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": false,
+     "update_safe": false,
+     "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2026-2288",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-13T16:45:06.516869Z",
+     "fixed_versions": [
+      "5.0.0"
+     ],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.0.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.0.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.0.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2026-2289",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-13T16:45:06.535860Z",
+     "fixed_versions": [
+      "5.3.0"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.3.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.3.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.3.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2026-2290",
+     "aliases": [],
+     "summary": "",
+     "modified": "2026-07-23T15:00:26.322865Z",
+     "fixed_versions": [],
+     "severity": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "last_affected": "5.2.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=0, <=5.2.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": false,
+     "update_safe": false,
+     "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2026-3929",
+     "aliases": [],
+     "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+     "modified": "2026-09-10T12:15:13.263552Z",
+     "fixed_versions": [
+      "5.10.0"
+     ],
+     "severity": [
+      "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "0"
+        },
+        {
+         "fixed": "5.10.0"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": "<5.10.0",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": true,
+     "update_safe": false,
+     "update_safety_note": "Not established: fixed version(s) 5.10.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+    },
+    {
+     "package": "transformers",
+     "version": "4.57.6",
+     "id": "PYSEC-2026-4174",
+     "aliases": [],
+     "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+     "modified": "2026-10-01T17:45:18.547440Z",
+     "fixed_versions": [],
+     "severity": [
+      "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+     ],
+     "affected_ranges": [
+      {
+       "type": "ECOSYSTEM",
+       "events": [
+        {
+         "introduced": "4.49.0"
+        },
+        {
+         "last_affected": "5.8.1"
+        }
+       ]
+      }
+     ],
+     "affected_version_range": ">=4.49.0, <=5.8.1",
+     "detail_error": null,
+     "scope": "training_optional",
+     "unresolved": true,
+     "update_available": false,
+     "update_safe": false,
+     "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+    }
+   ],
+   "unresolved": false,
+   "error": null
+  },
+  "pip_audit_installed": true,
+  "pip_audit_version": "pip-audit 2.10.1",
+  "pip_audit_note": "pip-audit is installed (pip-audit 2.10.1), but its online advisory lookup failed in this environment with a network connection reset (see results/v4.5/pip_audit.err). Known-vulnerability status therefore depends on the OSV querybatch result above. If OSV were unavailable, vulnerability status is unresolved and must be treated as unknown risk before deployment."
+ },
+ "update_safety": {
+  "upgrades_installed": false,
+  "note": "No dependency was upgraded during V4.5 hardening. Every advisory remains unresolved; where OSV lists fixed versions, an upgrade still requires compatibility and regression testing before use."
+ },
+ "known_vulnerabilities": [
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-3r9x-f23j-gc73",
+   "aliases": [],
+   "summary": "onnx Vulnerable to Path Traversal via Symlink",
+   "modified": "2026-11-04T03:30:50.269971Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-48m4-24cq-37qf",
+   "aliases": [],
+   "summary": "ONNX: Out-of-Bounds Read in RNN/GRU/LSTM Shape Inference (Old Opsets, Missing Rank Check)",
+   "modified": "2026-10-28T21:30:05.796432Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-538c-55jv-c5g9",
+   "aliases": [],
+   "summary": "ONNX: Malicious ONNX models can crash servers by exploiting unprotected object settings.",
+   "modified": "2026-09-10T03:50:42.953592Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-6pwm-x34p-fvj2",
+   "aliases": [],
+   "summary": "ONNX: Out-of-bounds read in ConvTranspose shape inference via undersized weight rank",
+   "modified": "2026-10-28T21:30:03.915757Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.2.1"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.2.1, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-cmw6-hcpp-c6jp",
+   "aliases": [],
+   "summary": "ONNX: Arbitrary File Read via ExternalData Hardlink Bypass in ONNX load",
+   "modified": "2026-09-10T03:50:43.899271Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-hqmj-h5c6-369m",
+   "aliases": [],
+   "summary": "ONNX Untrusted Model Repository Warnings Suppressed by silent=True in onnx.hub.load() \u2014 Silent Supply-Chain Attack",
+   "modified": "2026-09-10T03:50:39.607200Z",
+   "fixed_versions": [
+    "1.21.0rc1"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0rc1"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0rc1",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0rc1 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-hwpq-hmq9-wj77",
+   "aliases": [],
+   "summary": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
+   "modified": "2026-09-10T03:50:12.336362Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.9.0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.9.0, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-m4pr-6v3c-6fgr",
+   "aliases": [],
+   "summary": "ONNX: Null Pointer Dereference in ScanInferenceFunction Due to Missing Required Attribute",
+   "modified": "2026-10-28T21:30:05.910692Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.4.0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.4.0, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-p433-9wv8-28xj",
+   "aliases": [],
+   "summary": "ONNX: External Data Symlink Traversal",
+   "modified": "2026-09-10T03:50:44.812731Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-p893-rvq9-2xf9",
+   "aliases": [],
+   "summary": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
+   "modified": "2026-08-04T14:41:07.048011Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.3.0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.3.0, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-q56x-g2fj-4rj6",
+   "aliases": [],
+   "summary": "ONNX: TOCTOU arbitrary file read/write in save_external_dat ",
+   "modified": "2026-09-10T12:25:40.425961Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "GHSA-q69g-f4f5-v8m7",
+   "aliases": [],
+   "summary": "ONNX: Denial of service via unchecked expansion of packed sub-byte tensors in ONNX Python APIs",
+   "modified": "2026-10-28T21:30:03.921764Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-103",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-05-20T09:19:09.914699Z",
+   "fixed_versions": [
+    "1.21.0rc1"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0rc1"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0rc1",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0rc1 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-104",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-05-20T09:19:09.984613Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-2239",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-13T07:15:50.564001Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-2240",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-13T07:15:50.515830Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-2241",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-13T07:15:50.564237Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-2689",
+   "aliases": [],
+   "summary": "ONNX has Null Pointer Dereference in Upsample Version Converter Adapter (Zero Inputs)",
+   "modified": "2026-07-13T16:32:54.590029Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.9.0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.9.0, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-3587",
+   "aliases": [],
+   "summary": "ONNX: Heap-Buffer-Overflow READ in Gemm Version Converter Adapter via Undersized Input Shape",
+   "modified": "2026-08-04T14:30:27.716013Z",
+   "fixed_versions": [
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "1.3.0"
+      },
+      {
+       "fixed": "1.22.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=1.3.0, <1.22.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.22.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "onnx",
+   "version": "1.18.0",
+   "id": "PYSEC-2026-3876",
+   "aliases": [],
+   "summary": "ONNX: TOCTOU arbitrary file read/write in save_external_dat ",
+   "modified": "2026-09-10T12:15:09.122031Z",
+   "fixed_versions": [
+    "1.21.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "1.21.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<1.21.0",
+   "detail_error": null,
+   "scope": "transitive",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 1.21.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "pillow",
+   "version": "13.0.0",
+   "id": "GHSA-rr9w-vmjp-9cg9",
+   "aliases": [],
+   "summary": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "modified": "2026-12-22T00:45:13.627279Z",
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "last_affected": "13.0.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=0, <=13.0.0",
+   "detail_error": null,
+   "scope": "ocr_optional",
+   "unresolved": true,
+   "update_available": false,
+   "update_safe": false,
+   "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-29pf-2h5f-8g72",
+   "aliases": [],
+   "summary": "HuggingFace transformers vulnerable to remote code execution",
+   "modified": "2026-09-10T03:50:45.254378Z",
+   "fixed_versions": [
+    "5.3.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.3.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.3.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.3.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-69w3-r845-3855",
+   "aliases": [],
+   "summary": "HuggingFace Transformers allows for arbitrary code execution in the `Trainer` class",
+   "modified": "2026-09-10T03:50:43.300048Z",
+   "fixed_versions": [
+    "5.0.0rc3"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.0.0rc3"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.0.0rc3",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.0.0rc3 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-fgcw-684q-jj6r",
+   "aliases": [],
+   "summary": "huggingface/transformers: Arbitrary Code Execution During Model Initialization in the LightGlue Model Loading Path",
+   "modified": "2026-09-10T03:50:49.345942Z",
+   "fixed_versions": [
+    "5.5.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.5.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.5.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.5.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-p9cj-vqc4-6qf6",
+   "aliases": [],
+   "summary": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+   "modified": "2026-12-22T00:30:07.196618Z",
+   "fixed_versions": [
+    "5.25.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.25.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.25.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.25.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-x9r9-c232-4q39",
+   "aliases": [],
+   "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+   "modified": "2026-10-01T17:55:55.397425Z",
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "4.49.0"
+      },
+      {
+       "last_affected": "5.8.1"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=4.49.0, <=5.8.1",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": false,
+   "update_safe": false,
+   "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "GHSA-xrqw-3rrv-vx5w",
+   "aliases": [],
+   "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+   "modified": "2026-09-10T12:25:36.528730Z",
+   "fixed_versions": [
+    "5.10.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.10.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.10.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.10.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2025-217",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-05-21T15:00:24.271970Z",
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "last_affected": "5.0.0-rc0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=0, <=5.0.0-rc0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": false,
+   "update_safe": false,
+   "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2026-2288",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-13T16:45:06.516869Z",
+   "fixed_versions": [
+    "5.0.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.0.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.0.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.0.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2026-2289",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-13T16:45:06.535860Z",
+   "fixed_versions": [
+    "5.3.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.3.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.3.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.3.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2026-2290",
+   "aliases": [],
+   "summary": "",
+   "modified": "2026-07-23T15:00:26.322865Z",
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "last_affected": "5.2.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=0, <=5.2.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": false,
+   "update_safe": false,
+   "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2026-3929",
+   "aliases": [],
+   "summary": "Transformers save_pretrained path traversal allows arbitrary file writes through chat template names",
+   "modified": "2026-09-10T12:15:13.263552Z",
+   "fixed_versions": [
+    "5.10.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "0"
+      },
+      {
+       "fixed": "5.10.0"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": "<5.10.0",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": true,
+   "update_safe": false,
+   "update_safety_note": "Not established: fixed version(s) 5.10.0 are listed, but no upgrade was installed or regression-tested during V4.5 hardening; do not upgrade blindly."
+  },
+  {
+   "package": "transformers",
+   "version": "4.57.6",
+   "id": "PYSEC-2026-4174",
+   "aliases": [],
+   "summary": "Hugging Face Transformers downloads custom generation code before trust consent",
+   "modified": "2026-10-01T17:45:18.547440Z",
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   ],
+   "affected_ranges": [
+    {
+     "type": "ECOSYSTEM",
+     "events": [
+      {
+       "introduced": "4.49.0"
+      },
+      {
+       "last_affected": "5.8.1"
+      }
+     ]
+    }
+   ],
+   "affected_version_range": ">=4.49.0, <=5.8.1",
+   "detail_error": null,
+   "scope": "training_optional",
+   "unresolved": true,
+   "update_available": false,
+   "update_safe": false,
+   "update_safety_note": "No fixed version is listed by OSV at audit time; no safe upgrade is identified."
+  }
+ ],
+ "known_vulnerability_summary": [
+  {
+   "package": "onnx",
+   "installed_version": "1.18.0",
+   "advisory_ids": [
+    "GHSA-3r9x-f23j-gc73",
+    "GHSA-48m4-24cq-37qf",
+    "GHSA-538c-55jv-c5g9",
+    "GHSA-6pwm-x34p-fvj2",
+    "GHSA-cmw6-hcpp-c6jp",
+    "GHSA-hqmj-h5c6-369m",
+    "GHSA-hwpq-hmq9-wj77",
+    "GHSA-m4pr-6v3c-6fgr",
+    "GHSA-p433-9wv8-28xj",
+    "GHSA-p893-rvq9-2xf9",
+    "GHSA-q56x-g2fj-4rj6",
+    "GHSA-q69g-f4f5-v8m7",
+    "PYSEC-2026-103",
+    "PYSEC-2026-104",
+    "PYSEC-2026-2239",
+    "PYSEC-2026-2240",
+    "PYSEC-2026-2241",
+    "PYSEC-2026-2689",
+    "PYSEC-2026-3587",
+    "PYSEC-2026-3876"
+   ],
+   "fixed_versions": [
+    "1.21.0",
+    "1.21.0rc1",
+    "1.22.0"
+   ],
+   "severity": [
+    "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
+    "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+   ],
+   "declared_optional_training": false,
+   "scope": "transitive",
+   "declared_required": false,
+   "advisory_count": 20,
+   "unresolved": true
+  },
+  {
+   "package": "pillow",
+   "installed_version": "13.0.0",
+   "advisory_ids": [
+    "GHSA-rr9w-vmjp-9cg9"
+   ],
+   "fixed_versions": [],
+   "severity": [
+    "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   ],
+   "declared_optional_training": false,
+   "scope": "ocr_optional",
+   "declared_required": false,
+   "advisory_count": 1,
+   "unresolved": true
+  },
+  {
+   "package": "transformers",
+   "installed_version": "4.57.6",
+   "advisory_ids": [
+    "GHSA-29pf-2h5f-8g72",
+    "GHSA-69w3-r845-3855",
+    "GHSA-fgcw-684q-jj6r",
+    "GHSA-p9cj-vqc4-6qf6",
+    "GHSA-x9r9-c232-4q39",
+    "GHSA-xrqw-3rrv-vx5w",
+    "PYSEC-2025-217",
+    "PYSEC-2026-2288",
+    "PYSEC-2026-2289",
+    "PYSEC-2026-2290",
+    "PYSEC-2026-3929",
+    "PYSEC-2026-4174"
+   ],
+   "fixed_versions": [
+    "5.0.0",
+    "5.0.0rc3",
+    "5.10.0",
+    "5.25.0",
+    "5.3.0",
+    "5.5.0"
+   ],
+   "severity": [
+    "CVSS:3.0/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:L/A:H",
+    "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "CVSS:3.0/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:H/A:N",
+    "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L",
+    "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+    "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   ],
+   "declared_optional_training": true,
+   "scope": "training_optional",
+   "declared_required": false,
+   "advisory_count": 12,
+   "unresolved": true
+  }
+ ],
+ "known_vulnerability_count": 33,
+ "unresolved_advisory_count": 33,
+ "unresolved_vulnerability_status": false,
+ "fix_status": "Known advisories were found in optional/training or transitive packages (onnx, transformers) and optional OCR image library (Pillow). Package upgrades could not be installed in this offline environment (pip network connection reset); all advisories remain unresolved and must be re-checked in a networked build environment.",
+ "sbom": {
+  "path": "results/v4.5/sbom.json",
+  "sha256": "39d07d9963acc48293119084aa7c2656ad46d9d2eefb92fa0a381153bcaeec9b",
+  "components": 108,
+  "format": "CycloneDX-style 1.5 JSON"
+ },
+ "lock_file": {
+  "path": "results/v4.5/requirements_v45_dev_lock.txt",
+  "sha256": "49da35df5196b88af1c6fb09d5e8b84d544b04666b1795a8a609fee47b17204c",
+  "packages": 108
+ },
+ "artifact_hygiene": {
+  "checked_v45_files": 9,
+  "env_files_in_v45_paths": [],
+  "private_key_markers_in_v45_core": [],
+  "large_weight_files_in_v45_paths": [],
+  "note": "Existing V1-V4.4 model artifacts under models/ are historical project files; no new V4.5 model weights were trained or added."
+ },
+ "limitations": [
+  "SBOM and audit reflect the measured development environment, not a reviewed production image.",
+  "Optional OCR/training dependencies are verified in the development environment and separately in clean-install checks; the base clean environment intentionally lacks them.",
+  "Vulnerability lookup may be unavailable offline; unresolved status is reported explicitly.",
+  "No software composition analysis of native wheels or OS packages is included."
+ ]
+}

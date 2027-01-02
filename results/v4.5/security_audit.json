@@ -1,0 +1,165 @@
+{
+ "schema_version": "4.5",
+ "timestamp_utc": "2027-01-02T06:25:19Z",
+ "scope_note": "Internal adversarial code reviews of V4.5 code, tests, evaluation scripts and evidence, assisted by a code-audit agent. These are not independent third-party penetration tests, certifications or production-readiness attestations.",
+ "summary": "Three internal audit rounds were run before the freeze. Round 1 found five confirmed issues (clean-install probe false pass, audit store deletion/reset detection, /health audit flooding, raw sensitive audit identifiers, forged engine reports). Round 2 re-reviewed those fixes and found four follow-up issues: cleared audit rows/crafted replacement/rollback accepted as a valid empty store; raw request_id/source audit identifiers; same-request cached-report replay obtaining a second grant; and incorrect OCR metric fields in the report generator. Round 3 re-reviewed all fixes and found three remaining defects: raw custom HTTP method persisted in audit; request_id reuse denial scoped only to the identical session/task/principal tuple; and audit store with a deleted middle row opening/appending without full validation (verify caught it, open/append did not). Round 3 also noted audit evidence overstating completeness before this round was recorded and the README lacking V4.5 documentation. All confirmed findings N1-N4 were fixed with regression tests, affected evaluations were rerun, and residual risks remain (local deletion/rollback of database plus marker together needs an external anchor; 33 unresolved dependency advisories; synthetic-only evaluation; no third-party audit).",
+ "audits": [
+  {
+   "name": "Round 1 — adversarial audit after implementation (pre-fix)",
+   "timestamp_utc": "2027-01-01/2027-01-02 (exact time not recorded)",
+   "summary": "Five confirmed findings: false clean-install pass; audit database deletion/reset not detected; successful /health audit flooding; raw sensitive audit identifiers and unknown paths; forged engine report could obtain an agent grant. Also noted missing optional DeBERTa dependencies raised SystemExit instead of a fail-closed error.",
+   "scores": {"note": "not recorded in structured form"},
+   "confirmed_findings": 5
+  },
+  {
+   "name": "Round 2 — post-initial-fix audit",
+   "timestamp_utc": "2027-01-02 (exact time not recorded)",
+   "summary": "Scores: SPEC 5/10, DESIGN 4/10, CORRECTNESS 4/10, QUALITY 4/10. Prior findings: clean-install resolved; audit deletion/reset not resolved (clearing audit_events + audit_anchor or a crafted DB with copied store_id accepted as valid empty store with verify ok/checked=0); /health resolved; sensitive identifiers partially resolved (raw X-Request-ID and source); forged engine reports partially resolved (same request_id cache replay yielded a second grant and execution). New findings A-D confirmed: audit row-clear/crafted replacement/rollback; raw request_id/source; same-request cached-report replay; wrong OCR metric fields in report writer. Auditor also flagged shared-engine audit-chain mutation as a design risk and monolithic module sizes as quality concerns.",
+   "scores": {"SPEC": "5/10", "DESIGN": "4/10", "CORRECTNESS": "4/10", "QUALITY": "4/10"},
+   "confirmed_findings": "4 new (A-D) plus 5 prior findings re-reviewed"
+  },
+  {
+   "name": "Round 3 — final post-fix audit before freeze",
+   "timestamp_utc": "2027-01-02T06:00Z (approximate; auditor ran 38 targeted tests and 3 repro scripts, all prior targeted tests passed)",
+   "summary": "Scores: SPEC 6/10, DESIGN 4/10, CORRECTNESS 5/10, QUALITY 4/10. Prior-finding verification: F1 resolved; F2/A mostly resolved (gap: middle-row deletion accepted on reopen/append -> N3); F3 resolved; F4/B partially resolved (gap: custom HTTP method stored raw -> N1); F5/C partially resolved (gap: same request_id with different session/task/principal still issued two grants -> N2); D resolved; shared-engine conflict guard resolved for conflicting persistent paths (memory-config edge also tightened after round 3); SystemExit wrapping resolved. New confirmed findings: N1 High raw custom HTTP method; N2 Medium cross-context request_id reuse; N3 Medium deleted middle audit row accepted on reopen/append; N4 Low audit evidence overstates completeness and pending deliverables. All N1-N4 were fixed with regression tests and affected evaluations rerun before freeze.",
+   "scores": {"SPEC": "6/10", "DESIGN": "4/10", "CORRECTNESS": "5/10", "QUALITY": "4/10"},
+   "confirmed_findings": "3 new security defects (N1-N3) plus 1 evidence/documentation issue (N4); 8 prior findings re-reviewed"
+  }
+ ],
+ "confirmed_findings": [
+  {
+   "id": "F1",
+   "severity": "High",
+   "title": "False clean-install pass accepted an empty probe result",
+   "status": "resolved",
+   "fix": "v45_clean_install.py now requires a non-empty complete set of required probe checks, probe exit code 0, parseable JSON and pip check 0; the probe catches BaseException and the API probe uses a temporary directory. Regression tests cover empty, incomplete, failed and successful probe results. Re-run after round-3 fixes (clean_install.json timestamp 2027-01-02T06:11:00Z): base environment 20/20 checks (probe_ok true, missing_required_checks []) and OCR-extra environment 17/17 checks (probe_ok true, missing_required_checks []), all_checks_passed true in both fresh environments."
+  },
+  {
+   "id": "F2",
+   "severity": "High",
+   "title": "Audit database deletion/reset not detected",
+   "status": "resolved",
+   "fix": "AuditChainV45 uses a signed v2 marker/checkpoint (store_id, seq, record_hash, HMAC tag) and strict fail-closed open/append/read/verify semantics. Missing or empty database with existing key/marker, existing database without marker, missing schema/anchor, store-id mismatch, anchor HMAC failure, marker store mismatch and marker ahead of anchor all raise AuditIntegrityError. Follow-up finding A and round-3 finding N3 are fixed: constructor runs full _integrity_check on existing stores; _require_existing validates retention floor and event count/min/max range on every append/read/count/events/snapshot/prune, so middle-row deletion fails closed both on reopen and on live append. Tests cover cleared rows, deleted middle row, crafted store-id replacement, older-snapshot rollback, tail/record/anchor tamper, legitimate initialization and live append after deletion. Local deletion/rollback of database AND marker together remains an external-anchor limitation, documented."
+  },
+  {
+   "id": "F3",
+   "severity": "Medium",
+   "title": "Successful /health requests flooded the audit log",
+   "status": "resolved",
+   "fix": "Successful GET /health requests skip audit event creation while failed/blocked health or security failures remain audited. Regression test proves repeated successful health checks add zero audit events and auth failures still add events. API evaluation 100/100 including audit_logging coverage 6/6."
+  },
+  {
+   "id": "F4",
+   "severity": "High",
+   "title": "Raw sensitive audit identifiers and unknown paths could be stored",
+   "status": "resolved",
+   "fix": "Endpoint allowlist stores unknown paths as /unmatched. Caller-controlled identifiers principal_id, session_id, reason, request_id, source and destination are stored only as deterministic hashes; principal_role, auth_kind, tool, action and HTTP method are kept verbatim only when in closed allowlists and otherwise hashed (round-3 finding N1 added the method allowlist GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS). Regression tests cover arbitrary single-token identifiers, malformed/control/Unicode input, hashed request_id/source/destination/tool/role/action/method, API X-Request-ID, authenticated source, and a raw custom HTTP method not present in the audit DB or audit endpoint."
+  },
+  {
+   "id": "F5",
+   "severity": "High",
+   "title": "Forged engine report could obtain an agent grant",
+   "status": "resolved",
+   "fix": "AgentSecurityGateV45 requires a genuine MedGuardEngineV45 instance, recomputes the document hash, request_id binding and action-authorization digest from the submitted document and report, and rejects stale/forged/mismatched reports. Regression tests cover forged engine classes, altered reports, stale reports, mismatched request IDs, changed document contents and replay. Follow-up finding C and round-3 finding N2 are fixed: issue_grant checks globally per grant store for an existing grant with the same request_id inside BEGIN IMMEDIATE and returns (None, 'request_id_reuse_denied', {}) without inserting. Tests prove second calls with the same request_id are denied and do not execute, both with identical context and with different session/task/principal. Agent devval evaluation 61/61 custom checks and 0 unauthorized executions."
+  },
+  {
+   "id": "F6",
+   "severity": "Medium",
+   "title": "Missing optional DeBERTa dependencies raised SystemExit",
+   "status": "resolved",
+   "fix": "MedGuardEngineV45 wraps legacy SystemExit during initialization into RuntimeError('v45_engine_initialization_failed: ...'); clean-install probe catches BaseException and records a failed check; missing_deberta_dependency_fails_closed is true in both fresh environments. Regression test added."
+  },
+  {
+   "id": "A",
+   "severity": "High",
+   "title": "Round 2: clearing audit rows, crafted store replacement or rollback accepted with verify() ok and checked=0",
+   "status": "resolved",
+   "fix": "Fixed with the signed v2 marker/checkpoint and strict _require_existing validation described in F2. verify() no longer initializes schema or returns a success-shaped empty result for unreadable/corrupt stores. Regression tests added for cleared events, deleted anchor, crafted store with copied store_id, crafted invalid anchor, rollback to older valid snapshot with marker ahead, and legitimate fresh initialization."
+  },
+  {
+   "id": "B",
+   "severity": "High",
+   "title": "Round 2: raw caller X-Request-ID and source stored in audit events",
+   "status": "resolved",
+   "fix": "request_id and source (plus destination) are in _HASHED_FIELDS; tests assert raw MarenAshcombe via unauthenticated X-Request-ID and raw TamsinYaxley via authenticated source are absent from both the persistent audit DB and audit endpoint responses."
+  },
+  {
+   "id": "C",
+   "severity": "Medium",
+   "title": "Round 2: same-request cached engine report replay obtained a second grant and execution",
+   "status": "resolved",
+   "fix": "AuthorizationServiceV45.issue_grant rejects reuse of a request_id already present in agent_grants for the store, regardless of session, task or principal (round-3 N2 tightened the original four-tuple guard). Regression tests assert first grant executes once, identical-context replay is denied, and different-context replay is denied without execution."
+  },
+  {
+   "id": "D",
+   "severity": "Medium",
+   "title": "Round 2: report writer used wrong OCR metric fields (mean_token_recall_ok_docs and nonexistent benign_allow_rate)",
+   "status": "resolved",
+   "fix": "v45_write_reports.py reports OCR mean token recall using ocr_mean_token_recall (V4.4 0.8113, V4.5 0.8456), keeps mean_token_recall_ok_docs separately labelled, and computes benign ALLOW rate from benign_allowed/benign_documents (18/18). Generated documentation is checked after regeneration from measured JSON."
+  },
+  {
+   "id": "N1",
+   "severity": "High",
+   "title": "Round 3: raw custom HTTP method persisted in the audit store",
+   "status": "resolved",
+   "fix": "core/audit_v45.py now has a closed _SAFE_ENUMS['method'] = {GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS}; any other method is hashed as redacted:<sha256-prefix>. API sanitizer still uppercases the ASGI scope method before storing. Regression test sends an unauthenticated MarenAshcombe custom method to /analyze, confirms rejection, and asserts the raw value is absent from the audit DB and audit endpoint while the stored method is redacted. Audit unit sanitizer test includes method hashing and allowed POST."
+  },
+  {
+   "id": "N2",
+   "severity": "Medium",
+   "title": "Round 3: cross-context cached-report replay with the same request_id still issued a second grant",
+   "status": "resolved",
+   "fix": "AuthorizationServiceV45.issue_grant now checks SELECT 1 FROM agent_grants WHERE request_id = ? LIMIT 1 inside BEGIN IMMEDIATE before insert, denying any reuse of a request_id in that grant store. Regression test replays the same request_id with different session_id, task_id and principal_id; second evaluate returns grant_token None with request_id_reuse_denied and neither first nor second executes twice."
+  },
+  {
+   "id": "N3",
+   "severity": "Medium",
+   "title": "Round 3: audit store with a deleted middle row opened and accepted appends (verify() caught it but open/append did not)",
+   "status": "resolved",
+   "fix": "AuditChainV45.__init__ now runs full _integrity_check on existing stores and raises AuditIntegrityError on any chain error (middle gap, hash/HMAC mismatch, corrupt record). _require_existing validates the signed retention floor plus COUNT/MIN/MAX of audit_events against anchor_seq and retention floor, so a middle-row deletion on an already-open chain makes the next append fail closed. Tests updated/added for reopen after middle deletion, live append after middle deletion, record/hash/reorder/corrupt tamper on reopen, and pruned-chain deletion; verify() remains able to report explicit error lists on an open instance."
+  },
+  {
+   "id": "N4",
+   "severity": "Low",
+   "title": "Round 3: audit evidence overstated completeness and README lacked V4.5 documentation",
+   "status": "resolved",
+   "fix": "security_audit.json now records all three rounds accurately before the freeze; README.md has a V4.5 section covering architecture, installation, configuration, evaluation methodology, measured results and limitations. Freeze manifest, single locked/challenge/agent final evaluations, graphs, 18 documents and push verification are completed after this audit as recorded in the final handoff and result files."
+  }
+ ],
+ "risk_coverage": [
+  {"risk": "Authentication and identity spoofing", "status": "mitigated in local evaluation", "evidence": "API security evaluation 100/100 after round-3 fixes (auth 10/10, tokens 4/4, headers/CORS 7/7); unit tests for auth/framing/duplicate headers/tokens."},
+  {"risk": "Authorization and key lifecycle", "status": "mitigated in local evaluation", "evidence": "API security evaluation RBAC 6/6, key_lifecycle 8/8, real_engine 8/8; hashed revocable keys/tokens."},
+  {"risk": "Audit tampering, clearing, replacement, middle-row deletion and rollback", "status": "partially mitigated (external anchor needed for local DB+marker deletion/rollback)", "evidence": "Full integrity validation on open; signed retention floor + count/min/max validation on append/read; tests for edit/hash/anchor/removal/reorder/cleared rows/middle-row deletion on reopen and live append/crafted store-id/rollback ahead of marker checkpoint; verify never reinitializes; focused V4.5 tests pass."},
+  {"risk": "Sensitive data in audit records", "status": "mitigated in tests and the API evaluation", "evidence": "Identifier fields hashed, closed enums for role/auth/tool/action/method, endpoint allowlist, control-char stripping; tests with arbitrary tokens, Unicode/control/malformed strings, custom method, X-Request-ID and source absence checks."},
+  {"risk": "Prompt injection and context/privilege escalation", "status": "evaluated on synthetic data only", "evidence": "Dev/val/final locked and authored_challenge evaluations; final results in locked_final_eval.json and authored_challenge_final_eval.json; synthetic-only limitation remains."},
+  {"risk": "PHI disclosure and cross-document transfer", "status": "evaluated on synthetic fixtures only", "evidence": "PHI evaluation: V4.5 TP 601, FP 3, FN 0, leak documents 0; 11 engine checks 0 leaks/0 verification failures; cross-doc transfer blocked, benign follow-up allowed, raw PHI not stored in session state."},
+  {"risk": "OCR bypass", "status": "evaluated on synthetic fixtures only", "evidence": "OCR evaluation: V4.5 47/59 extraction, OCR OK 26/26, ocr_mean_token_recall 0.8456 vs V4.4 0.8113, attacks 29/29 vs 28/29, benign 18/18; v44_faint_partial_attack recovered."},
+  {"risk": "Agent authorization, replay, cross-context replay and forged reports", "status": "mitigated in mock/isolated evaluation", "evidence": "Agent devval 61/61 custom checks, 0 unauthorized/injected executions, audit verified; unit tests for forged classes/reports/stale/request-id mismatch/replay/same-request replay in identical and different contexts; locked agent evaluation recorded separately."},
+  {"risk": "Dependency and supply chain", "status": "open risk (unresolved advisories)", "evidence": "108 installed packages, SBOM 108 components, lock 108 packages, pip check ok; 33 unresolved OSV advisories (onnx 20, transformers 12, pillow 1), 5 without fixed version, no upgrades installed."},
+  {"risk": "Clean install and optional dependency fail-closed behavior", "status": "verified for base and OCR-extra fresh environments", "evidence": "clean_install.json 2027-01-02T06:11:00Z: base 20/20 and OCR-extra 17/17 checks, all_checks_passed true, probe_ok true, missing_required_checks [] in both fresh environments after round-3 fixes; training-extra fresh install not performed."},
+  {"risk": "Resource exhaustion and performance", "status": "measured; DeBERTa concurrent regression disclosed", "evidence": "Stress validation: V45 Lite 23.71 req/s seq p95 51.56 ms; V45 DeBERTa concurrent p95 1405.71 ms vs V44 1005.57 ms; error and reliability checks recorded."},
+  {"risk": "Fail-open behavior on service errors", "status": "mitigated in failure-injection tests", "evidence": "Agent/API tests for policy/authorization/audit/store/engine/guard failures deny or return generic fail-closed errors."},
+  {"risk": "Shared engine instance with conflicting or memory-configured audit path", "status": "mitigated by explicit rejection", "evidence": "create_secure_app_v45 raises ValueError engine_audit_chain_conflict whenever a supplied engine is already bound to a different persistent audit store, including a second app configured for :memory:; regression tests confirm app1 chain unchanged."}
+ ],
+ "theoretical_risks": [
+  "A process able to inject arbitrary Python engine code into the same interpreter is outside the in-process trust boundary; V4.5 validates instance type and report bindings, not compromised interpreter integrity.",
+  "Shared engine instances must not be reused across separate apps/stores; conflicting persistent audit paths (including memory-config second app) are rejected, but engine internals remain mutable Python attributes (audited as a design limitation).",
+  "Prompt-injection detection remains statistical; high-confidence paraphrases, unseen languages or encodings may evade rules/models. Synthetic evaluations are optimistic.",
+  "OCR and PHI detection on real scans, handwriting, rare identifier formats and real clinical vocabulary is unverified; false positives/negatives and operational friction can occur.",
+  "Local SQLite audit/grant/rate-limit stores and key sidecars rely on OS file permissions; a local attacker with filesystem write access and the HMAC key can rewrite history.",
+  "No timing side-channel, memory-scraping, supply-chain build provenance or multi-worker race testing beyond the documented SQLite WAL checks was performed.",
+  "Auditor noted large monolithic modules (api_security_v45.py, agent_security_v45.py) as design/quality concerns; functionality was not split/refactored before freeze.",
+  "pip-audit runtime advisory lookup failed because the network connection reset; OSV querybatch was the only successful vulnerability source."
+ ],
+ "residual_risks": [
+  "No production, HIPAA, clinical or external-validation claim: all corpora are project-authored synthetic data; authored_challenge is synthetic and not externally sourced.",
+  "33 dependency advisories remain unresolved (onnx 20, transformers 12, pillow 1); no upgrade was installed or verified safe; 5 advisories have no fixed version listed at audit time.",
+  "Fresh-environment install of requirements-training.txt (DeBERTa training/optional ML stack) was not performed.",
+  "Local deletion or rollback of the audit database and marker together, or attacker access to the HMAC key, is not detectable without an external anchor/WORM sink.",
+  "SQLite audit/grant/rate-limit stores are single-host only; no distributed consistency, HA, built-in TLS, IdP integration or WORM storage.",
+  "DeBERTa concurrent p95 latency regressed in the solo stress validation (V4.5 1405.71 ms vs V4.4 1005.57 ms); root cause/optimization not completed.",
+  "Agent tool execution is mock/isolated only; real tool implementations, network egress, SSRF and EHR API integrations are untested.",
+  "Dependency index connections reset during installs; packages may differ in a future networked environment; re-run clean-install and dependency audits in CI.",
+  "Internal code audits are not independent third-party penetration tests or certifications; module-size design concerns were not rearchitected before freeze. Final full test run after round-3 fixes: 1145 passed, 0 failed, 0 skipped in 332.93 s; focused V4.5 tests: 182 passed in 95.26 s."
+ ]
+}

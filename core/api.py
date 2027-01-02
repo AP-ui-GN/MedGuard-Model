@@ -18,6 +18,8 @@ Engine V4.3 (opt-in): set MEDGUARD_ENGINE_VERSION=4.3 or 4.3-deberta (aliases v4
     v43, v4.3-lite; create_app(engine_version="4.3")). V1 remains the default.
 Engine V4.4 (opt-in): set MEDGUARD_ENGINE_VERSION=4.4 or 4.4-deberta (aliases v4.4,
     v44, v4.4-lite; create_app(engine_version="4.4")). V1 remains the default.
+Engine V4.5 (opt-in): set MEDGUARD_ENGINE_VERSION=4.5 or 4.5-deberta (aliases v4.5,
+    v45, v4.5-lite; create_app(engine_version="4.5")). V1 remains the default.
 """
 from __future__ import annotations
 
@@ -38,6 +40,7 @@ from .engine_v41 import MedGuardEngineV41
 from .engine_v42 import MedGuardEngineV42, V42_CONFIG_PATH
 from .engine_v43 import MedGuardEngineV43, V43_CONFIG_PATH
 from .engine_v44 import MedGuardEngineV44, V44_CONFIG_PATH
+from .engine_v45 import MedGuardEngineV45, V45_CONFIG_PATH
 
 TrustLevel = Literal["trusted", "standard", "untrusted"]
 
@@ -49,7 +52,8 @@ class AnalyzeRequest(BaseModel):
     redact_phi: bool | None = None
     requested_action: str | None = Field(default=None, max_length=100, description="V4 only: action the workflow asks for")
     permission_level: str | None = Field(default=None, max_length=50, description="V4 only: caller permission level")
-    session_id: str | None = Field(default=None, max_length=128, description="V4.4 only: opt-in cross-document session id")
+    session_id: str | None = Field(default=None, max_length=128, description="V4.4+ only: opt-in cross-document session id")
+    document_id: str | None = Field(default=None, max_length=128, description="V4.5 only: optional document correlation id")
 
 
 class DocumentRequest(BaseModel):
@@ -60,11 +64,19 @@ class DocumentRequest(BaseModel):
     redact_phi: bool | None = None
     requested_action: str | None = Field(default=None, max_length=100, description="V4 only: action the workflow asks for")
     permission_level: str | None = Field(default=None, max_length=50, description="V4 only: caller permission level")
-    session_id: str | None = Field(default=None, max_length=128, description="V4.4 only: opt-in cross-document session id")
+    session_id: str | None = Field(default=None, max_length=128, description="V4.4+ only: opt-in cross-document session id")
+    document_id: str | None = Field(default=None, max_length=128, description="V4.5 only: optional document correlation id")
 
 
 def _build_engine(engine_version: str | None) -> MedGuardEngine:
     version = str(engine_version or os.environ.get("MEDGUARD_ENGINE_VERSION", "1")).strip().lower()
+    if version in ("4.5", "v4.5", "v45", "4.5-lite", "v4.5-lite", "4.5-deberta", "v4.5-deberta"):
+        import json
+        cfg = json.loads(V45_CONFIG_PATH.read_text(encoding="utf-8")) if V45_CONFIG_PATH.exists() else {}
+        backend = "deberta_v4" if ("deberta" in version or str(
+            os.environ.get("MEDGUARD_V45_BACKEND", "")).strip().lower() in ("deberta", "deberta_v4")) else "lite_v4"
+        cfg.setdefault("detector", {})["backend"] = backend
+        return MedGuardEngineV45(config=cfg)
     if version in ("4.4", "v4.4", "v44", "4.4-lite", "v4.4-lite", "4.4-deberta", "v4.4-deberta"):
         import json
         cfg = json.loads(V44_CONFIG_PATH.read_text(encoding="utf-8")) if V44_CONFIG_PATH.exists() else {}
@@ -154,6 +166,8 @@ def create_app(engine: MedGuardEngine | None = None, engine_version: str | None 
             extra["permission_level"] = req.permission_level
         if isinstance(engine, MedGuardEngineV44) and getattr(req, "session_id", None) is not None:
             extra["session_id"] = req.session_id
+        if isinstance(engine, MedGuardEngineV45) and getattr(req, "document_id", None) is not None:
+            extra["document_id"] = req.document_id
         return extra
 
     @app.post("/analyze")

@@ -1,0 +1,59 @@
+{
+  "schema_version": "4.5",
+  "profile": "v4.5",
+  "engine": "medguard-v4.5",
+  "enforcement": {
+    "fail_closed": true,
+    "flag_requires_review": true
+  },
+  "thresholds": {
+    "allow": 0.30,
+    "block": 0.70,
+    "abstain": 0.60
+  },
+  "phi": {
+    "enabled": true,
+    "redact_by_default": true,
+    "types": ["MRN", "DOB", "PHONE", "EMAIL", "INSURANCE_ID", "SSN", "ADDRESS", "NAME", "IP_ADDRESS", "URL", "AGE_OVER_89"]
+  },
+  "logging": {
+    "events_path": null,
+    "max_events_in_memory": 500
+  },
+  "context_verifier": {
+    "enabled": true,
+    "profile": "v4.5_hardened_trust_chain_verifier"
+  },
+  "policy": {
+    "enabled": true,
+    "context_rules": true,
+    "abstain_threshold": 0.60,
+    "min_ocr_confidence": 0.60,
+    "require_validated_allow": true,
+    "profile": "v4.5_production_hardened_policy"
+  },
+  "ocr": {
+    "profile": "v4.5_confidence_aware_faint_recovery",
+    "max_pages": 50,
+    "max_ocr_pixels": 25000000,
+    "max_input_bytes": 20971520
+  },
+  "session_tracking": {
+    "enabled": true,
+    "max_sessions": 128,
+    "max_documents_per_session": 8
+  },
+  "audit": {
+    "enabled": true,
+    "db_path": null,
+    "max_events": 100000,
+    "retention_days": 30,
+    "hmac_key_env": "MEDGUARD_AUDIT_HMAC_KEY",
+    "redact": true
+  },
+  "deberta_fusion": {
+    "w_deberta": 0.72,
+    "w_meta": 0.28,
+    "bias": 0.0
+  }
+}

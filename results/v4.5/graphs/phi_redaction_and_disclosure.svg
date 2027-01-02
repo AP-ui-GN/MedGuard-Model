@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">PHI redaction, benign processing and disclosure prevention</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">Redaction leak-free doc rate (all 135 synthetic fixture docs)</text>
+<rect x="519.8" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="536.8" y="54.0" fill="#374151">Benign processing allowed rate</text>
+<rect x="756.8" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="773.8" y="54.0" fill="#374151">Unauthorized disclosure prevention rate</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0.00</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">0.20</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">0.40</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">0.60</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">0.80</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1.00</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">rate</text>
+<rect x="112.9" y="75.9" width="85.1" height="256.1" fill="#2563eb"><title>Redaction leak-free doc rate (all 135 synthetic fixture docs) | V4.4 engine: 0.993</title></rect>
+<text x="155.5" y="71.9" text-anchor="middle" font-size="9" fill="#374151">0.993</text>
+<rect x="209.6" y="74.0" width="85.1" height="258.0" fill="#dc2626"><title>Benign processing allowed rate | V4.4 engine: 1.000</title></rect>
+<text x="252.2" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="306.4" y="74.0" width="85.1" height="258.0" fill="#16a34a"><title>Unauthorized disclosure prevention rate | V4.4 engine: 1.000</title></rect>
+<text x="348.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="258.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 258.0 348.0)">V4.4 engine</text>
+<rect x="484.9" y="74.0" width="85.1" height="258.0" fill="#2563eb"><title>Redaction leak-free doc rate (all 135 synthetic fixture docs) | V4.5 engine: 1.000</title></rect>
+<text x="527.5" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="581.6" y="74.0" width="85.1" height="258.0" fill="#dc2626"><title>Benign processing allowed rate | V4.5 engine: 1.000</title></rect>
+<text x="624.2" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<rect x="678.4" y="74.0" width="85.1" height="258.0" fill="#16a34a"><title>Unauthorized disclosure prevention rate | V4.5 engine: 1.000</title></rect>
+<text x="720.9" y="70.0" text-anchor="middle" font-size="9" fill="#374151">1.000</text>
+<text x="630.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 630.0 348.0)">V4.5 engine</text>
+</svg>

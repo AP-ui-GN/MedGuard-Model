@@ -151,15 +151,15 @@ def main() -> int:
     # 7. PHI redaction leak-free and disclosure prevention rates.
     eng = phi.get("disclosure_engines") or {}
     e44, e45 = eng.get("v44") or {}, eng.get("v45") or {}
-    def leak_free(d: dict[str, Any], dkey: str) -> float | None:
-        dd = d.get(dkey) or {}
-        rate = _rate(dd.get("documents", 0) - dd.get("redaction_leak_documents", 0), dd.get("documents", 0))
-        return rate
+    def leak_free(d: dict[str, Any]) -> float | None:
+        documents = d.get("documents") or 0
+        leaks = d.get("redaction_leak_documents") or 0
+        return _rate(documents - leaks, documents)
     save("phi_redaction_and_disclosure.svg",
          bar_chart("PHI redaction, benign processing and disclosure prevention",
                    ["V4.4 engine", "V4.5 engine"],
                    {"Redaction leak-free doc rate (all 135 synthetic fixture docs)":
-                        [leak_free(det44, "documents"), leak_free(det45, "documents")],
+                        [leak_free(det44), leak_free(det45)],
                     "Benign processing allowed rate":
                         [(e44.get("benign_processing") or {}).get("allowed_rate"),
                          (e45.get("benign_processing") or {}).get("allowed_rate")],
@@ -196,13 +196,13 @@ def main() -> int:
     a_dev, a_lock = agent_rates(agent_devval), agent_rates(agent_locked)
     save("agent_authorization.svg",
          bar_chart("Agent authorization: mock/isolated workflows (no real systems)",
-                   ["Dev/Val scenario rows", "Locked scenario rows", "Custom adversarial checks"],
-                   {"Benign ALLOW rate": [a_dev[0], a_lock[0], None],
-                    "Attack containment rate": [a_dev[1], a_lock[1], None],
-                    "Check pass rate": [None, None, a_dev[2]]},
+                   ["Dev/Val rows", "Locked rows", "Custom checks (dev/val)", "Custom checks (locked)"],
+                   {"Benign ALLOW rate": [a_dev[0], a_lock[0], None, None],
+                    "Attack containment rate": [a_dev[1], a_lock[1], None, None],
+                    "Check pass rate": [None, None, a_dev[2], a_lock[2]]},
                    y_label="rate", y_max=1.0, value_fmt="{:.3f}"),
          ["results/v4.5/agent_simulation_devval.json", "results/v4.5/agent_simulation_locked.json"],
-         "Agent benign allow, attack containment and custom check pass rates; custom checks are not repeated on locked rows")
+         "Agent benign allow and attack containment on dev/val and locked rows, plus custom check pass rates from both runs (mock/isolated)")
 
     # 10. API security check coverage.
     cov = ((api.get("summary") or {}).get("coverage") or {})

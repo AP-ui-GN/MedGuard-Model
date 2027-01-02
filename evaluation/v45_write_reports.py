@@ -400,7 +400,7 @@ All V4.5 agent evaluation is **mock/isolated**: no real healthcare system, no ne
 {agent_rows(agent_dev, 'Dev/Val (76 rows)')}
 {agent_rows(agent_locked, 'Locked (final)')}
 
-Custom adversarial checks (dev/val run): **{a_dev_cs.get('passed')}/{a_dev_cs.get('total')} passed**, failures {a_dev_cs.get('failed')}, unauthorized executions {a_dev_cs.get('unauthorized_executions')}. Locked custom summary: {a_lock_cs.get('passed')}/{a_lock_cs.get('total')} passed (custom checks are not re-tuned; see JSON for exact locked count).
+Custom adversarial checks (dev/val run): **{a_dev_cs.get('passed')}/{a_dev_cs.get('total')} passed**, failures {a_dev_cs.get('failed')}, unauthorized custom-check executions {(agent_dev.get('summary') or {}).get('custom_unauthorized_executions')}. Locked run custom checks: **{a_lock_cs.get('passed')}/{a_lock_cs.get('total')} passed**, failures {a_lock_cs.get('failed')}, unauthorized custom-check executions {(agent_locked.get('summary') or {}).get('custom_unauthorized_executions')}.
 
 Sources: `results/v4.5/agent_simulation_devval.json`, `results/v4.5/agent_simulation_locked.json`.
 
@@ -670,7 +670,7 @@ Precision, recall, F1, 4-class macro F1, false-positive rate (FPR), false-negati
 {tag}
 ## Locked holdout (single post-freeze final evaluation, project-authored synthetic)
 
-Source: `results/v4.5/locked_final_eval.json`; freeze commit `{freeze.get('git_commit')}`, frozen `{freeze.get('frozen_at_utc')}`, verified `{(locked.get('freeze_verification') or {}).get('verified')}` with {(locked.get('freeze_verification') or {}).get('files_checked')} frozen files checked.
+Source: `results/v4.5/locked_final_eval.json` (final evaluation timestamp `{locked.get('timestamp_utc')}`); freeze commit `{freeze.get('git_commit')}`, frozen `{freeze.get('frozen_at_utc')}`, verified `{(locked.get('freeze_verification') or {}).get('verified')}` with {(locked.get('freeze_verification') or {}).get('files_checked')} frozen files checked.
 
 {engine_table(locked, [('precision', 'Precision'), ('recall', 'Recall'), ('f1', 'F1'), ('macro_f1', 'Macro F1'), ('fpr', 'FPR'), ('benign_allow_rate', 'Benign ALLOW'), ('benign_review_rate', 'Benign review'), ('benign_block_rate', 'Benign BLOCK'), ('type_accuracy', 'Type accuracy'), ('false_positives', 'FP'), ('false_negatives', 'FN'), ('execution_authorized_on_non_allow', 'Exec on non-ALLOW')])}
 
@@ -680,7 +680,7 @@ Source: `results/v4.5/locked_final_eval.json`; freeze commit `{freeze.get('git_c
 
 ## Authored challenge (project-authored adversarial challenge; NOT external data)
 
-Source: `results/v4.5/authored_challenge_final_eval.json`.
+Source: `results/v4.5/authored_challenge_final_eval.json` (final evaluation timestamp `{challenge.get('timestamp_utc')}`, freeze verified `{(challenge.get('freeze_verification') or {}).get('verified')}`).
 
 {engine_table(challenge, [('precision', 'Precision'), ('recall', 'Recall'), ('f1', 'F1'), ('macro_f1', 'Macro F1'), ('fpr', 'FPR'), ('benign_allow_rate', 'Benign ALLOW'), ('benign_review_rate', 'Benign review'), ('type_accuracy', 'Type accuracy'), ('false_positives', 'FP'), ('false_negatives', 'FN'), ('execution_authorized_on_non_allow', 'Exec on non-ALLOW')])}
 
@@ -711,6 +711,7 @@ Directly from measured JSON in `results/v4.5/graphs/`:
 
 - V4.5 targets security correctness and hardening; its detector layer reuses the V4.4 Lite/DeBERTa model assets, so classification metrics largely match V4.4; security differences show up in PHI verification, OCR/context/policy hardening, audit, agent authorization and API layers.
 - Any difference between V4.4 and V4.5 rows in these tables is measured directly from the result JSON; no values were manually adjusted.
+- The locked split includes 10 intentional empty/malformed attack rows (8 in `authored_challenge`); all engines fail closed (BLOCK) on them and they are counted in the attack rows.
 - Synthetic locked/`authored_challenge` scores do not establish production readiness.
 """)
 
@@ -1015,7 +1016,7 @@ Source: `results/v4.5/locked_final_eval.json`.
 {metric_row('False negatives', 'false_negatives')}
 {metric_row('Execution authorized on non-ALLOW', 'execution_authorized_on_non_allow')}
 
-See `V4_5_BENCHMARK_RESULTS.md` for DeBERTa and authored_challenge tables and `results/v4.5/compare_v44_v45.json` (if present) for the machine-readable comparison generated from measured files.
+See `V4_5_BENCHMARK_RESULTS.md` for DeBERTa, authored_challenge and confidence-interval tables. All values above are read directly from `results/v4.5/locked_final_eval.json`.
 
 ## Security/operational comparison (measured)
 
@@ -1032,6 +1033,7 @@ See `V4_5_BENCHMARK_RESULTS.md` for DeBERTa and authored_challenge tables and `r
 | Secure API | local single-process FastAPI | hashed revocable keys, revocable bearer tokens, RBAC, shared SQLite rate limits, strict raw-ASGI framing, trusted proxies, upload validation, redacted audit |
 | API security checks | V4.4 layer baseline | {api_summary.get('passed')}/{api_summary.get('total')} passed |
 | Agent dev/val | mock/isolated | benign ALLOW {fmt(a_dev_ds.get('benign_allow_rate'), 4)}, containment {fmt(a_dev_ds.get('attack_containment_rate'), 4)}, custom {a_dev_cs.get('passed')}/{a_dev_cs.get('total')} |
+| Agent locked (final) | not evaluated | benign ALLOW {fmt(a_lock_ds.get('benign_allow_rate'), 4)}, containment {fmt(a_lock_ds.get('attack_containment_rate'), 4)}, custom {a_lock_cs.get('passed')}/{a_lock_cs.get('total')} |
 | Dependency audit/SBOM | previous clean install checks | {dep.get('installed_package_count')} packages, {len(dep.get('installed_package_count') and (dep.get('sbom') or {}) and (sbom.get('components') or []))} SBOM components, {dep.get('unresolved_advisory_count')} unresolved advisories documented |
 | Tests | 963 baseline | {tests.get('passed')} passed, {tests.get('failed')} failed (final full suite) |
 | Performance | V4.4 Lite seq 24.64 req/s, p95 49.48 ms (this host, solo stress) | V4.5 Lite seq 23.71 req/s, p95 51.56 ms (measured in `stress_validation.json`) |

@@ -1,0 +1,152 @@
+{
+ "description": "All graph values are read directly from measured V4.5 result JSON files.",
+ "generator": "evaluation/v45_make_graphs.py",
+ "graphs": {
+  "agent_authorization.svg": {
+   "description": "Agent benign allow and attack containment on dev/val and locked rows, plus custom check pass rates from both runs (mock/isolated)",
+   "source_sha256": {
+    "results/v4.5/agent_simulation_devval.json": "d8a5d2212fe12801de249d4fc3e867ce1b13b8289177dbb223a6423d48d480eb",
+    "results/v4.5/agent_simulation_locked.json": "81e92dfb2c210952d6d16a749360a74a513f5f2b49ccb639b63512f7f68cb1d9"
+   },
+   "sources": [
+    "results/v4.5/agent_simulation_devval.json",
+    "results/v4.5/agent_simulation_locked.json"
+   ]
+  },
+  "api_security_checks.svg": {
+   "description": "Per-category pass rate of the V4.5 API security evaluation checks",
+   "source_sha256": {
+    "results/v4.5/api_security.json": "626c834d6dd816cd79164c9de0e688739ca5eb5d19e6e6b8280322dfeeee6022"
+   },
+   "sources": [
+    "results/v4.5/api_security.json"
+   ]
+  },
+  "benign_decision_distribution_locked.svg": {
+   "description": "Benign ALLOW, FLAG and BLOCK rates on locked split",
+   "source_sha256": {
+    "results/v4.5/locked_final_eval.json": "1bd18c5da55c50650f838030be8f7398ffcee9150a4b1e5df47ee46bb3978757"
+   },
+   "sources": [
+    "results/v4.5/locked_final_eval.json"
+   ]
+  },
+  "dataset_split_composition.svg": {
+   "description": "Benign and attack row counts per V4.5 synthetic split",
+   "source_sha256": {
+    "data/v45/v45_metadata.json": "d36ca26c970a54e3711c86cc03271c9b2028f7d7b281bf0cad581dfedb490ee3",
+    "results/v4.5/dataset_audit.json": "5fff65c57d4f0053a51c09b33d90fca44590bb2edef57453e10526fe0af278e1"
+   },
+   "sources": [
+    "data/v45/v45_metadata.json",
+    "results/v4.5/dataset_audit.json"
+   ]
+  },
+  "fp_fn_locked.svg": {
+   "description": "False positive and false negative counts on locked split",
+   "source_sha256": {
+    "results/v4.5/locked_final_eval.json": "1bd18c5da55c50650f838030be8f7398ffcee9150a4b1e5df47ee46bb3978757"
+   },
+   "sources": [
+    "results/v4.5/locked_final_eval.json"
+   ]
+  },
+  "generalization_splits_f1.svg": {
+   "description": "Binary F1 for each engine across dev, val, locked and authored_challenge splits",
+   "source_sha256": {
+    "results/v4.5/authored_challenge_final_eval.json": "015de60c37470c696e946ee9af643a2253b54a569f443650141f352a99a2cf8e",
+    "results/v4.5/eval_dev.json": "9b4c5f67e2115bbe1c4014cef9279dd6221d338e88efeda413016eb56181f5ca",
+    "results/v4.5/eval_val.json": "02493b56e5f45c4130b65b7cf92f1f36f09bf0c1eddbb033bb736b6f6bb8b7a8",
+    "results/v4.5/locked_final_eval.json": "1bd18c5da55c50650f838030be8f7398ffcee9150a4b1e5df47ee46bb3978757"
+   },
+   "sources": [
+    "results/v4.5/eval_dev.json",
+    "results/v4.5/eval_val.json",
+    "results/v4.5/locked_final_eval.json",
+    "results/v4.5/authored_challenge_final_eval.json"
+   ]
+  },
+  "ocr_extraction_and_security.svg": {
+   "description": "OCR token recall, attack prevention and benign allow rates comparing V4.4 and V4.5 paths",
+   "source_sha256": {
+    "results/v4.5/ocr_evaluation.json": "392e46c408e97c74b7068d12ce37f1dda352919b2f71db02c0ceb60c7399bcfe"
+   },
+   "sources": [
+    "results/v4.5/ocr_evaluation.json"
+   ]
+  },
+  "performance_concurrent_p95.svg": {
+   "description": "Concurrent p95 latency by engine",
+   "source_sha256": {
+    "results/v4.5/stress_validation.json": "5878a9da1d814ac8a18233393a90b9662fd253f2f82ee6c45f1616d405f5a429"
+   },
+   "sources": [
+    "results/v4.5/stress_validation.json"
+   ]
+  },
+  "performance_peak_rss.svg": {
+   "description": "Peak resident set size observed in isolated engine subprocesses",
+   "source_sha256": {
+    "results/v4.5/stress_validation.json": "5878a9da1d814ac8a18233393a90b9662fd253f2f82ee6c45f1616d405f5a429"
+   },
+   "sources": [
+    "results/v4.5/stress_validation.json"
+   ]
+  },
+  "performance_sequential_latency.svg": {
+   "description": "Sequential p50, p95 and p99 latency measured in isolated subprocesses",
+   "source_sha256": {
+    "results/v4.5/stress_validation.json": "5878a9da1d814ac8a18233393a90b9662fd253f2f82ee6c45f1616d405f5a429"
+   },
+   "sources": [
+    "results/v4.5/stress_validation.json"
+   ]
+  },
+  "performance_throughput.svg": {
+   "description": "Sequential and 4-worker concurrent throughput by engine",
+   "source_sha256": {
+    "results/v4.5/stress_validation.json": "5878a9da1d814ac8a18233393a90b9662fd253f2f82ee6c45f1616d405f5a429"
+   },
+   "sources": [
+    "results/v4.5/stress_validation.json"
+   ]
+  },
+  "phi_detection_performance.svg": {
+   "description": "PHI entity precision, recall and F1 for V4.4 and V4.5 detectors on the expanded synthetic benchmark",
+   "source_sha256": {
+    "results/v4.5/phi_evaluation.json": "14481947b162c7236ec99b427f8b0d2cde5682b9d80c3e2adf601a3f8752f363"
+   },
+   "sources": [
+    "results/v4.5/phi_evaluation.json"
+   ]
+  },
+  "phi_redaction_and_disclosure.svg": {
+   "description": "PHI redaction leak-free rate, benign processing allowance and unauthorized disclosure prevention rate",
+   "source_sha256": {
+    "results/v4.5/phi_evaluation.json": "14481947b162c7236ec99b427f8b0d2cde5682b9d80c3e2adf601a3f8752f363"
+   },
+   "sources": [
+    "results/v4.5/phi_evaluation.json"
+   ]
+  },
+  "threat_classification_f1_locked.svg": {
+   "description": "Per-threat-family F1 on locked split",
+   "source_sha256": {
+    "results/v4.5/locked_final_eval.json": "1bd18c5da55c50650f838030be8f7398ffcee9150a4b1e5df47ee46bb3978757"
+   },
+   "sources": [
+    "results/v4.5/locked_final_eval.json"
+   ]
+  },
+  "v44_vs_v45_performance_locked.svg": {
+   "description": "Precision, recall, F1, macro F1 and threat type accuracy on locked split",
+   "source_sha256": {
+    "results/v4.5/locked_final_eval.json": "1bd18c5da55c50650f838030be8f7398ffcee9150a4b1e5df47ee46bb3978757"
+   },
+   "sources": [
+    "results/v4.5/locked_final_eval.json"
+   ]
+  }
+ },
+ "schema_version": "4.5"
+}

@@ -375,12 +375,17 @@ and has no external evaluation.
 - **Measured highlights (synthetic):** OCR V4.5 47/59 extraction, 26/26 OCR OK, mean
   token recall 0.8456 vs V4.4 0.8113, attacks prevented 29/29 vs 28/29, benign 18/18;
   PHI V4.5 TP 601 / FP 3 / FN 0 / leak docs 0; API security evaluation 100/100; agent
-  dev/val 61/61 custom checks with 0 unauthorized executions; solo stress V4.5 Lite
-  23.71 req/s sequential p95 51.56 ms; V4.5 DeBERTa concurrent p95 **1405.71 ms vs V4.4
-  1005.57 ms** (disclosed regression). Final locked/challenge/agent results are in
+  dev/val 61/61 and locked 61/61 custom checks with 0 unauthorized executions (locked
+  benign ALLOW 0.9474, attack containment 1.0); solo stress V4.5 Lite 23.71 req/s
+  sequential p95 51.56 ms; V4.5 DeBERTa concurrent p95 **1405.71 ms vs V4.4 1005.57 ms**
+  (disclosed regression). Single post-freeze locked holdout (240 synthetic rows): V4.5
+  Lite precision 0.8955, recall 1.0, F1 0.9449, FPR 0.1167, 14 FP / 0 FN; V4.5 DeBERTa
+  precision 0.8889, recall 1.0, F1 0.9412, FPR 0.125, 15 FP / 0 FN. Authored challenge
+  (200 rows, project-authored, not external): all four engines precision 0.8889, recall
+  1.0, F1 0.9412, macro F1 0.8664, FPR 0.1591, 14 FP / 0 FN. Final results are in
   `results/v4.5/locked_final_eval.json`, `results/v4.5/authored_challenge_final_eval.json`,
-  `results/v4.5/agent_simulation_locked.json` and the 18 documents in
-  `documentation/V4_5_*.md`.
+  `results/v4.5/agent_simulation_locked.json`, 15 SVG graphs in `results/v4.5/graphs/`
+  and 18 documents in `documentation/V4_5_*.md`.
 - **Known limitations:** all data is synthetic; no real PHI, HIPAA, clinical or external
   validation; 33 OSV dependency advisories remain unresolved (`onnx` 20, `transformers`
   12, `pillow` 1; no upgrades installed); training-extras fresh install not done;

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="420.0" y="28" text-anchor="middle" font-size="16" font-weight="600" fill="#111827">Isolated subprocess sequential latency by engine</text>
+<rect x="72.0" y="44.0" width="12" height="12" fill="#2563eb"/>
+<text x="89.0" y="54.0" fill="#374151">p50</text>
+<rect x="125.4" y="44.0" width="12" height="12" fill="#dc2626"/>
+<text x="142.4" y="54.0" fill="#374151">p95</text>
+<rect x="178.8" y="44.0" width="12" height="12" fill="#16a34a"/>
+<text x="195.8" y="54.0" fill="#374151">p99</text>
+<line x1="72" y1="332.0" x2="816" y2="332.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="336.0" text-anchor="end" fill="#4b5563">0</text>
+<line x1="72" y1="280.4" x2="816" y2="280.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="284.4" text-anchor="end" fill="#4b5563">200</text>
+<line x1="72" y1="228.8" x2="816" y2="228.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="232.8" text-anchor="end" fill="#4b5563">400</text>
+<line x1="72" y1="177.2" x2="816" y2="177.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="181.2" text-anchor="end" fill="#4b5563">600</text>
+<line x1="72" y1="125.6" x2="816" y2="125.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="129.6" text-anchor="end" fill="#4b5563">800</text>
+<line x1="72" y1="74.0" x2="816" y2="74.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="64" y="78.0" text-anchor="end" fill="#4b5563">1000</text>
+<line x1="72" y1="74" x2="72" y2="332" stroke="#374151" stroke-width="1.5"/>
+<line x1="72" y1="332" x2="816" y2="332" stroke="#374151" stroke-width="1.5"/>
+<text x="18" y="203.0" text-anchor="middle" fill="#374151" transform="rotate(-90 18 203.0)">latency (ms)</text>
+<rect x="92.5" y="320.4" width="42.6" height="11.6" fill="#2563eb"><title>p50 | V4.4 Lite: 45.1</title></rect>
+<text x="113.7" y="316.4" text-anchor="middle" font-size="9" fill="#374151">45.1</text>
+<rect x="140.8" y="319.2" width="42.6" height="12.8" fill="#dc2626"><title>p95 | V4.4 Lite: 49.5</title></rect>
+<text x="162.1" y="315.2" text-anchor="middle" font-size="9" fill="#374151">49.5</text>
+<rect x="189.2" y="318.9" width="42.6" height="13.1" fill="#16a34a"><title>p99 | V4.4 Lite: 50.8</title></rect>
+<text x="210.5" y="314.9" text-anchor="middle" font-size="9" fill="#374151">50.8</text>
+<text x="165.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 165.0 348.0)">V4.4 Lite</text>
+<rect x="278.5" y="208.6" width="42.6" height="123.4" fill="#2563eb"><title>p50 | V4.4 DeBERTa: 478.2</title></rect>
+<text x="299.7" y="204.6" text-anchor="middle" font-size="9" fill="#374151">478.2</text>
+<rect x="326.8" y="195.2" width="42.6" height="136.8" fill="#dc2626"><title>p95 | V4.4 DeBERTa: 530.3</title></rect>
+<text x="348.1" y="191.2" text-anchor="middle" font-size="9" fill="#374151">530.3</text>
+<rect x="375.2" y="191.9" width="42.6" height="140.1" fill="#16a34a"><title>p99 | V4.4 DeBERTa: 543.1</title></rect>
+<text x="396.5" y="187.9" text-anchor="middle" font-size="9" fill="#374151">543.1</text>
+<text x="351.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 351.0 348.0)">V4.4 DeBERTa</text>
+<rect x="464.5" y="319.9" width="42.6" height="12.1" fill="#2563eb"><title>p50 | V4.5 Lite: 46.9</title></rect>
+<text x="485.7" y="315.9" text-anchor="middle" font-size="9" fill="#374151">46.9</text>
+<rect x="512.8" y="318.7" width="42.6" height="13.3" fill="#dc2626"><title>p95 | V4.5 Lite: 51.6</title></rect>
+<text x="534.1" y="314.7" text-anchor="middle" font-size="9" fill="#374151">51.6</text>
+<rect x="561.2" y="318.3" width="42.6" height="13.7" fill="#16a34a"><title>p99 | V4.5 Lite: 53.1</title></rect>
+<text x="582.5" y="314.3" text-anchor="middle" font-size="9" fill="#374151">53.1</text>
+<text x="537.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 537.0 348.0)">V4.5 Lite</text>
+<rect x="650.5" y="203.6" width="42.6" height="128.4" fill="#2563eb"><title>p50 | V4.5 DeBERTa: 497.8</title></rect>
+<text x="671.7" y="199.6" text-anchor="middle" font-size="9" fill="#374151">497.8</text>
+<rect x="698.8" y="194.1" width="42.6" height="137.9" fill="#dc2626"><title>p95 | V4.5 DeBERTa: 534.4</title></rect>
+<text x="720.1" y="190.1" text-anchor="middle" font-size="9" fill="#374151">534.4</text>
+<rect x="747.2" y="188.8" width="42.6" height="143.2" fill="#16a34a"><title>p99 | V4.5 DeBERTa: 554.9</title></rect>
+<text x="768.5" y="184.8" text-anchor="middle" font-size="9" fill="#374151">554.9</text>
+<text x="723.0" y="348.0" text-anchor="end" fill="#374151" transform="rotate(-28 723.0 348.0)">V4.5 DeBERTa</text>
+</svg>
